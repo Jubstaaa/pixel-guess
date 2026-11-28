@@ -28,7 +28,7 @@
         "knip": "knip"
     },
     "devDependencies": {
-        "@jubstaa/config": "^2.1.0",
+        "@jubstaa/config": "^3.2.0",
         "@typescript/native": "npm:typescript@^7.0.2",
         "dependency-cruiser": "^18.8.0",
         "eslint": "^10.15.0",
