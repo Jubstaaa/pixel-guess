@@ -1,7 +1,7 @@
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'fs'
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import PQueue from 'p-queue'
 import pRetry, { AbortError } from 'p-retry'
-import { join } from 'path'
 import sharp from 'sharp'
 
 import type { CategoryModuleEntry } from './data-modules'

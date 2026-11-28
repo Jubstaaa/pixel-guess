@@ -1,5 +1,5 @@
 const toCssVariable = (name: string) =>
-    `--color-${name.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)}`
+    `--color-${name.replaceAll(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)}`
 
 export const renderThemeCss = (
     colors: Readonly<Record<string, string>>

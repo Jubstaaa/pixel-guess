@@ -3,8 +3,8 @@ export function toFileName(name: string): string {
         name
             .toLowerCase()
             .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .replace(/[^a-z0-9]+/g, '-')
-            .replace(/^-+|-+$/g, '') || 'unnamed'
+            .replaceAll(/[\u0300-\u036f]/g, '')
+            .replaceAll(/[^a-z0-9]+/g, '-')
+            .replaceAll(/^-+|-+$/g, '') || 'unnamed'
     )
 }

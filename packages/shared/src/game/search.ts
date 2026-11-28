@@ -4,8 +4,8 @@ const normalize = (str: string): string =>
     (str || '')
         .toLowerCase()
         .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]/g, '')
+        .replaceAll(/[\u0300-\u036f]/g, '')
+        .replaceAll(/[^a-z0-9]/g, '')
 
 const matchScore = (name: string, search: string): number => {
     if (name === search) return 1

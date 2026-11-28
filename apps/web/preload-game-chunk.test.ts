@@ -8,7 +8,7 @@ import { preloadGameChunk } from './preload-game-chunk'
 const transform = (bundle: IndexHtmlTransformContext['bundle']) => {
     const { transformIndexHtml } = preloadGameChunk()
     if (typeof transformIndexHtml !== 'object')
-        throw new Error('expected an ordered hook')
+        throw new TypeError('expected an ordered hook')
     return transformIndexHtml.handler.call({} as never, '<html></html>', {
         ...(bundle ? { bundle } : {}),
         filename: 'index.html',

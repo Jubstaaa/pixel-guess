@@ -4,10 +4,10 @@ import {
     PutObjectCommand,
     S3Client,
 } from '@aws-sdk/client-s3'
-import { createHash } from 'crypto'
-import { readdirSync, readFileSync, statSync } from 'fs'
+import { createHash } from 'node:crypto'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { join, relative } from 'node:path'
 import PQueue from 'p-queue'
-import { join, relative } from 'path'
 
 const IMAGES_DIR = join(import.meta.dir, '../assets/images')
 const REGION = 'fra1'
