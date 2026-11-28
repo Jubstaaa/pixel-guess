@@ -79,6 +79,6 @@ export function serializeCharacters(
 
 function serializeString(s: string): string {
     if (s.includes("'"))
-        return `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`
-    return `'${s.replace(/\\/g, '\\\\')}'`
+        return `"${s.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}"`
+    return `'${s.replaceAll('\\', '\\\\')}'`
 }

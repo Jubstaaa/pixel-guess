@@ -35,13 +35,13 @@ export function toPokemonCharacters(
     payload: z.output<typeof pokemonListSchema>
 ): CharacterEntry[] {
     return payload.results.slice(0, FIRST_GENERATION).map(({ name, url }) => ({
-        name: name.charAt(0).toUpperCase() + name.slice(1).replace(/-/g, ' '),
+        name: name.charAt(0).toUpperCase() + name.slice(1).replaceAll('-', ' '),
         remoteUrl: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${pokemonId(url)}.png`,
     }))
 }
 
 function pokemonId(resourceUrl: string): string {
-    const id = new URL(resourceUrl).pathname.split('/').filter(Boolean).at(-1)
+    const id = new URL(resourceUrl).pathname.split('/').findLast(Boolean)
     if (!id) throw new Error(`Pokémon resource URL has no id: ${resourceUrl}`)
     return id
 }
