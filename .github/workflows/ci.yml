@@ -11,7 +11,12 @@ concurrency:
     cancel-in-progress: true
 
 jobs:
-    check:
+    gate:
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@8ee51da13cf7b97f4434c8fe03082f108606dbd5 # v2.5.0
+        with:
+            build: false
+
+    web:
         runs-on: ubuntu-latest
         timeout-minutes: 20
         steps:
@@ -22,23 +27,6 @@ jobs:
               with:
                   bun-version-file: package.json
             - run: bun install --frozen-lockfile
-            - run: bun run format:check
-            - run: bun run lint
-            - run: bun run typecheck
-            - run: bun run test
-            - run: bun run audit
-            - run: bun run knip
-            - run: bun run jscpd
-            - run: bun run depcruise
-            - name: Trivy (vulnerabilities, secrets, misconfiguration)
-              uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-              with:
-                  scan-type: fs
-                  scan-ref: .
-                  scanners: vuln,secret,misconfig
-                  severity: HIGH,CRITICAL
-                  ignore-unfixed: true
-                  exit-code: '1'
             - name: Expo SDK versions
               working-directory: apps/mobile
               run: bunx expo install --check
@@ -54,5 +42,14 @@ jobs:
                       echo "::error::character data leaked into the entry chunk"
                       exit 1
                   fi
-            - name: actionlint
-              run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color
+
+    check:
+        needs: [gate, web]
+        if: ${{ !cancelled() }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - env:
+                  GATE_RESULT: ${{ needs.gate.result }}
+                  WEB_RESULT: ${{ needs.web.result }}
+              run: test "$GATE_RESULT" = success && test "$WEB_RESULT" = success
