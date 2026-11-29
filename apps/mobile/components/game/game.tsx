@@ -5,11 +5,10 @@ import {
     charactersByCategory,
     COLORS,
     filterCharacters,
-    getImageUrl,
     useGameRound,
 } from '@pixel-guess/shared'
 import { SkipForward } from 'lucide-react-native'
-import React, { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import {
     ActivityIndicator,
     Keyboard,
@@ -24,9 +23,9 @@ import {
 import ConfettiCannon from 'react-native-confetti-cannon'
 
 import { useInterstitialAd } from '@/hooks/use-interstitial-ad'
-import { Image } from '@/lib/image'
 
 import { PixelatedImage } from '../pixelated-image/pixelated-image'
+import { CharacterDropdown } from './character-dropdown'
 
 interface GameProps {
     categorySlug: string
@@ -165,51 +164,11 @@ export const Game = ({ categorySlug, levelType }: GameProps) => {
                             value={input}
                         />
 
-                        {showDropdown && filteredCharacters.length > 0 && (
-                            <View
-                                className="absolute bottom-full left-0 right-0 z-20 mb-2 overflow-hidden rounded-2xl border border-border bg-surface"
-                                style={{
-                                    elevation: 8,
-                                    shadowColor: '#000',
-                                    shadowOffset: { height: -4, width: 0 },
-                                    shadowOpacity: 0.4,
-                                    shadowRadius: 12,
-                                }}>
-                                {filteredCharacters.map(
-                                    ({ character, index }, i) => (
-                                        <React.Fragment key={index}>
-                                            <TouchableOpacity
-                                                className="flex-row items-center gap-3 px-4 py-3.5"
-                                                onPress={() => {
-                                                    handleSelect(
-                                                        character,
-                                                        index
-                                                    )
-                                                }}>
-                                                <Image
-                                                    contentFit="cover"
-                                                    source={getImageUrl(
-                                                        character.imageUrl
-                                                    )}
-                                                    style={{
-                                                        borderRadius: 8,
-                                                        height: 40,
-                                                        width: 40,
-                                                    }}
-                                                />
-                                                <Text className="text-[15px] font-medium text-foreground">
-                                                    {character.name}
-                                                </Text>
-                                            </TouchableOpacity>
-                                            {i <
-                                                filteredCharacters.length -
-                                                    1 && (
-                                                <View className="border-b border-border/50" />
-                                            )}
-                                        </React.Fragment>
-                                    )
-                                )}
-                            </View>
+                        {showDropdown && (
+                            <CharacterDropdown
+                                characters={filteredCharacters}
+                                onSelect={handleSelect}
+                            />
                         )}
                     </View>
                 </View>

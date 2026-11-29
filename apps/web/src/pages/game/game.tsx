@@ -71,30 +71,9 @@ const GameContent = ({
                 name="description"
             />
 
-            {}
             <div className={hasSidebarAds ? 'relative min-h-168' : undefined}>
                 <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-4 pt-4 pb-8">
-                    <div className="flex w-full items-center gap-3 rounded-2xl border border-border bg-surface px-3 py-3">
-                        <Link
-                            aria-label="Back to categories"
-                            className="rounded-xl border border-border bg-surface-hover p-2 transition-opacity hover:opacity-80"
-                            to="/">
-                            <ChevronLeft
-                                aria-hidden="true"
-                                className="h-[18px] w-[18px] text-foreground"
-                            />
-                        </Link>
-                        <img
-                            alt=""
-                            className="h-[22px] w-[22px] rounded-lg object-contain"
-                            height={22}
-                            src={getImageUrl(category.icon)}
-                            width={22}
-                        />
-                        <span className="flex-1 truncate text-[14px] font-semibold text-foreground">
-                            {category.name}
-                        </span>
-                    </div>
+                    <CategoryHeader category={category} />
 
                     <div className="relative w-full max-w-xs overflow-hidden rounded-2xl border border-border shadow-lg">
                         <PixelatedCanvas
@@ -132,19 +111,45 @@ const GameContent = ({
                         />
                     )}
                 </div>
-                {hasSidebarAds && (
-                    <Fragment>
-                        <AdSlot
-                            className="absolute top-4 left-[calc(25%-12rem)]"
-                            placement={adPlacements.gameSidebar}
-                        />
-                        <AdSlot
-                            className="absolute top-4 right-[calc(25%-12rem)]"
-                            placement={adPlacements.gameSidebar}
-                        />
-                    </Fragment>
-                )}
+                {hasSidebarAds && <SidebarAds />}
             </div>
         </Fragment>
     )
 }
+
+const CategoryHeader = ({ category }: { category: Category }) => (
+    <div className="flex w-full items-center gap-3 rounded-2xl border border-border bg-surface px-3 py-3">
+        <Link
+            aria-label="Back to categories"
+            className="rounded-xl border border-border bg-surface-hover p-2 transition-opacity hover:opacity-80"
+            to="/">
+            <ChevronLeft
+                aria-hidden="true"
+                className="h-[18px] w-[18px] text-foreground"
+            />
+        </Link>
+        <img
+            alt=""
+            className="h-[22px] w-[22px] rounded-lg object-contain"
+            height={22}
+            src={getImageUrl(category.icon)}
+            width={22}
+        />
+        <span className="flex-1 truncate text-[14px] font-semibold text-foreground">
+            {category.name}
+        </span>
+    </div>
+)
+
+const SidebarAds = () => (
+    <Fragment>
+        <AdSlot
+            className="absolute top-4 left-[calc(25%-12rem)]"
+            placement={adPlacements.gameSidebar}
+        />
+        <AdSlot
+            className="absolute top-4 right-[calc(25%-12rem)]"
+            placement={adPlacements.gameSidebar}
+        />
+    </Fragment>
+)
