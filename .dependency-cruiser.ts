@@ -1,4 +1,10 @@
-module.exports = {
+import type { IConfiguration } from 'dependency-cruiser'
+
+type BuiltInModules = NonNullable<
+    NonNullable<IConfiguration['options']>['builtInModules']
+>
+
+const config: IConfiguration = {
     extends: '@jubstaa/config/dependency-cruiser',
     forbidden: [
         {
@@ -51,10 +57,12 @@ module.exports = {
                 'undici',
                 'ws',
             ],
-        },
+        } as BuiltInModules,
         detectProcessBuiltinModuleCalls: true,
         exclude: {
             path: ['(^|/)(\\.expo|dist|coverage)/'],
         },
     },
 }
+
+export default config
