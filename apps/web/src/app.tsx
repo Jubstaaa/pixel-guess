@@ -26,27 +26,27 @@ const router = createBrowserRouter([
             { element: <HomePage />, path: '/' },
             {
                 lazy: async () => ({
-                    Component: (await import('./pages/about')).AboutPage,
+                    Component: (await import('./pages/info/about')).AboutPage,
                 }),
                 path: '/about',
             },
             {
                 lazy: async () => ({
-                    Component: (await import('./pages/how-to-play'))
+                    Component: (await import('./pages/info/how-to-play'))
                         .HowToPlayPage,
                 }),
                 path: '/how-to-play',
             },
             {
                 lazy: async () => ({
-                    Component: (await import('./pages/privacy-policy'))
+                    Component: (await import('./pages/legal/privacy-policy'))
                         .PrivacyPolicyPage,
                 }),
                 path: '/privacy-policy',
             },
             {
                 lazy: async () => ({
-                    Component: (await import('./pages/terms-of-service'))
+                    Component: (await import('./pages/legal/terms-of-service'))
                         .TermsOfServicePage,
                 }),
                 path: '/terms-of-service',
