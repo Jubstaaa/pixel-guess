@@ -57,7 +57,7 @@ Code lives next to the only place that uses it.
 
 ### Game data and images
 
-Character data and images come from external APIs:
+Character data and images come from external APIs. Copy `packages/shared/.env.example` to `packages/shared/.env` and fill in the keys; Bun loads it for both scripts (`DO_API_TOKEN` is optional and only enables the CDN purge after `sync:images`):
 
 ```bash
 # Requires TMDB_API_KEY and FOOTBALL_DATA_API_KEY in packages/shared/.env
