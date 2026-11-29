@@ -1,34 +1,34 @@
 {
     "name": "pixel-guess",
-    "license": "MIT",
+    "private": true,
     "repository": {
         "type": "git",
         "url": "git+https://github.com/Jubstaaa/pixel-guess.git"
     },
-    "private": true,
+    "license": "MIT",
     "type": "module",
     "workspaces": [
         "apps/*",
         "packages/*"
     ],
     "scripts": {
-        "generate": "turbo run generate --filter=@pixel-guess/shared",
-        "dev": "turbo run dev",
-        "dev:web": "turbo run dev --filter=@pixel-guess/web",
-        "dev:mobile": "turbo run dev --filter=@pixel-guess/mobile",
+        "audit": "bun audit --audit-level=high",
         "build": "turbo run build",
-        "lint": "turbo run lint",
+        "depcruise": "depcruise --config .dependency-cruiser.ts apps/web/src packages/shared/src packages/shared/scripts --ts-config apps/web/tsconfig.json && depcruise --config .dependency-cruiser.ts apps/mobile --ts-config apps/mobile/tsconfig.json",
+        "dev": "turbo run dev",
+        "dev:mobile": "turbo run dev --filter=@pixel-guess/mobile",
+        "dev:web": "turbo run dev --filter=@pixel-guess/web",
         "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
         "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
-        "typecheck": "turbo run type-check",
-        "test": "turbo run test",
-        "audit": "bun audit --audit-level=high",
-        "depcruise": "depcruise --config .dependency-cruiser.ts apps/web/src packages/shared/src packages/shared/scripts --ts-config apps/web/tsconfig.json && depcruise --config .dependency-cruiser.ts apps/mobile --ts-config apps/mobile/tsconfig.json",
+        "generate": "turbo run generate --filter=@pixel-guess/shared",
         "jscpd": "jscpd",
-        "knip": "knip"
+        "knip": "knip",
+        "lint": "turbo run lint",
+        "test": "turbo run test",
+        "typecheck": "turbo run type-check"
     },
     "devDependencies": {
-        "@jubstaa/config": "^3.5.1",
+        "@jubstaa/config": "^3.7.0",
         "@typescript/native": "npm:typescript@^7.0.2",
         "dependency-cruiser": "^18.8.0",
         "eslint": "^10.15.0",
