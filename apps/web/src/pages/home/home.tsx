@@ -2,10 +2,11 @@ import { categories } from '@pixel-guess/shared'
 import { Fragment } from 'react'
 import { Link } from 'react-router'
 
-import { adPlacements } from '../../ads/ad-placements'
-import { AdSlot } from '../../ads/ad-slot'
-import { useMediaQuery } from '../../ads/use-media-query'
-import { APP_STORE_URL } from '../../site'
+import { adPlacements } from '@/ads/ad-placements'
+import { AdSlot } from '@/ads/ad-slot'
+import { useMediaQuery } from '@/ads/use-media-query'
+import { APP_STORE_URL } from '@/site'
+
 import { CategoryCard } from './category-card'
 
 export const AD_EVERY_N_CATEGORIES = 4

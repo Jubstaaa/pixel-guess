@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const dragonBallCharacters: Character[] = [
     { imageUrl: 'dragon-ball/android-13.webp', name: 'Android 13' },

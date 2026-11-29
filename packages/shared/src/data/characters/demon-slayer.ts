@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const demonSlayerCharacters: Character[] = [
     { imageUrl: 'demon-slayer/aoi-kanzaki.webp', name: 'Aoi Kanzaki' },

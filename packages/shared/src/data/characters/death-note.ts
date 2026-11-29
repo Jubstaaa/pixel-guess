@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const deathNoteCharacters: Character[] = [
     { imageUrl: 'death-note/anthony-carter.webp', name: 'Anthony Carter' },

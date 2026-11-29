@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const narutoCharacters: Character[] = [
     { imageUrl: 'naruto/a-fourth-raikage.webp', name: 'A (Fourth Raikage)' },

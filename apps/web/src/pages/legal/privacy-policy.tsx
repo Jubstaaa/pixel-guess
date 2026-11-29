@@ -1,11 +1,6 @@
 import { Link } from 'react-router'
 
-import {
-    ContentPage,
-    MailLink,
-    Paragraph,
-    Section,
-} from '../../components/prose'
+import { ContentPage, MailLink, Paragraph, Section } from '@/components/prose'
 
 export const PrivacyPolicyPage = () => (
     <ContentPage

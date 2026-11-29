@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const brandCharacters: Character[] = [
     { imageUrl: 'brands/adidas.webp', name: 'Adidas' },

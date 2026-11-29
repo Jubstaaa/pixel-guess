@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const genshinCharacters: Character[] = [
     { imageUrl: 'genshin-impact/aino.webp', name: 'Aino' },

@@ -10,9 +10,10 @@ import { ChevronLeft, SkipForward } from 'lucide-react'
 import { Fragment } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 
-import { adPlacements } from '../../ads/ad-placements'
-import { AdSlot } from '../../ads/ad-slot'
-import { useMediaQuery } from '../../ads/use-media-query'
+import { adPlacements } from '@/ads/ad-placements'
+import { AdSlot } from '@/ads/ad-slot'
+import { useMediaQuery } from '@/ads/use-media-query'
+
 import { CharacterSearch } from './character-search'
 import { triggerConfetti } from './confetti'
 import { PixelatedCanvas } from './pixelated-canvas'

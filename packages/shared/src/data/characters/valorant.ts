@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const valorantCharacters: Character[] = [
     { imageUrl: 'valorant/astra.webp', name: 'Astra' },

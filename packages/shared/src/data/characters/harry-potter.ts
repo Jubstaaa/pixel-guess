@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const harryPotterCharacters: Character[] = [
     { imageUrl: 'harry-potter/argus-filch.webp', name: 'Argus Filch' },

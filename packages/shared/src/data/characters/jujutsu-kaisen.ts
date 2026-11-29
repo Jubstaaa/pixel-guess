@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const jujutsuKaisenCharacters: Character[] = [
     { imageUrl: 'jujutsu-kaisen/akari-nitta.webp', name: 'Akari Nitta' },

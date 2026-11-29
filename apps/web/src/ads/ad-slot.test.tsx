@@ -1,11 +1,16 @@
 import { act, fireEvent, render } from '@testing-library/react'
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
 import { mockAllIsIntersecting } from 'react-intersection-observer/test-utils'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 import type { AdSize, AdSlot as AdSlotComponent } from './ad-slot'
 
-import html from '../../index.html?raw'
+const html = readFileSync(
+    path.resolve(import.meta.dirname, '../../index.html'),
+    'utf8'
+)
 
 declare global {
     interface Window {

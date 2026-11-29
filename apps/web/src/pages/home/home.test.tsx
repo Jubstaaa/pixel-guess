@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { AD_EVERY_N_CATEGORIES, HomePage } from './home'
 
-vi.mock('../../ads/ad-placements', () => ({
+vi.mock('@/ads/ad-placements', () => ({
     adPlacements: {
         homeListMobile: { size: 'largeMobileBanner', slot: '1111111111' },
         homeListWide: { size: 'banner', slot: '2222222222' },

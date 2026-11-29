@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { GamePage } from './game'
 
 vi.mock('./confetti', () => ({ triggerConfetti: vi.fn() }))
-vi.mock('../../ads/ad-placements', () => ({
+vi.mock('@/ads/ad-placements', () => ({
     adPlacements: {
         gameMobile: { size: 'mobileBanner', slot: '2222222222' },
         gameSidebar: { size: 'wideSkyscraper', slot: '1111111111' },
