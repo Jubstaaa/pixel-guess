@@ -63,18 +63,25 @@ export function serializeCharacters(
     const header = `${HEADER}import type { Character } from '../../types'
 
 `
-    const items = chars.map(({ localKey, name }) => {
-        const nameStr = serializeString(name)
-        const urlStr = serializeString(localKey)
-        const urlLine = `        imageUrl: ${urlStr},`
-        const urlFormatted =
-            urlLine.length > PRINT_WIDTH
-                ? `        imageUrl:\n            ${urlStr},`
-                : urlLine
-        return `    {\n        name: ${nameStr},\n${urlFormatted}\n    }`
-    })
+    const items = chars.map(({ localKey, name }) =>
+        serializeCharacter(localKey, name)
+    )
     const array = items.length === 0 ? '[]' : `[\n${items.join(',\n')},\n]`
     return header + `export const ${exportName}: Character[] = ${array}\n`
+}
+
+function serializeCharacter(localKey: string, name: string): string {
+    const nameStr = serializeString(name)
+    const urlStr = serializeString(localKey)
+    const compact = `    { imageUrl: ${urlStr}, name: ${nameStr} }`
+    if (compact.length + 1 <= PRINT_WIDTH) return compact
+
+    const urlLine = `        imageUrl: ${urlStr},`
+    const urlFormatted =
+        urlLine.length > PRINT_WIDTH
+            ? `        imageUrl:\n            ${urlStr},`
+            : urlLine
+    return `    {\n${urlFormatted}\n        name: ${nameStr},\n    }`
 }
 
 function serializeString(s: string): string {

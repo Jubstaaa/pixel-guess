@@ -67,6 +67,107 @@ const DifficultyCard = ({
     </div>
 )
 
+const BasicRules = () => (
+    <Section title="Basic Rules">
+        <ol className="mb-6 list-inside list-decimal space-y-3 text-[15px] leading-relaxed text-muted">
+            <li>
+                <Lead>Choose a category</Lead> — Pick from {categories.length}{' '}
+                categories including anime characters, game heroes, movie
+                posters, football clubs, country flags, and more.
+            </li>
+            <li>
+                <Lead>Select a difficulty</Lead> — Easy mode shows color images
+                with moderate pixelation. Hard mode uses grayscale with extreme
+                pixelation.
+            </li>
+            <li>
+                <Lead>Guess the image</Lead> — A heavily pixelated image appears
+                on screen. Type your guess in the search bar and select from the
+                suggestions.
+            </li>
+            <li>
+                <Lead>6 attempts per round</Lead> — Each wrong guess makes the
+                image slightly clearer. After 6 attempts, the full image is
+                revealed.
+            </li>
+        </ol>
+    </Section>
+)
+
+const DifficultyModes = () => (
+    <Section title="Difficulty Modes Explained">
+        <div className="mb-6 space-y-4">
+            <DifficultyCard title="Easy Mode" titleClassName="text-success">
+                <li>Full color images</li>
+                <li>Moderate starting pixelation</li>
+                <li>Larger pixel blocks that reveal more detail quickly</li>
+                <li>Recommended for beginners or unfamiliar categories</li>
+            </DifficultyCard>
+
+            <DifficultyCard title="Hard Mode" titleClassName="text-warning">
+                <li>Grayscale images (no color hints)</li>
+                <li>Extreme starting pixelation</li>
+                <li>
+                    Smaller pixel blocks that keep the image challenging longer
+                </li>
+                <li>For experts who know their category well</li>
+            </DifficultyCard>
+        </div>
+    </Section>
+)
+
+const Tips = () => (
+    <Section title="Tips & Strategies">
+        <UnorderedList>
+            <li>
+                <Lead>Look at colors first</Lead> — In Easy mode, distinctive
+                colors can give away the character even when heavily pixelated.
+                A blue and yellow blur might be Wolverine!
+            </li>
+            <li>
+                <Lead>Pay attention to shapes</Lead> — Even at high pixelation,
+                the overall silhouette and proportions can help narrow down your
+                guess.
+            </li>
+            <li>
+                <Lead>Use the search wisely</Lead> — The search bar filters
+                characters as you type. If you&apos;re not sure, type a partial
+                name to browse the options.
+            </li>
+            <li>
+                <Lead>Skip strategically</Lead> — If you&apos;re completely
+                stuck, use the skip button to move to the next image and keep
+                your momentum going.
+            </li>
+            <li>
+                <Lead>Start with Easy</Lead> — If you&apos;re new to a category,
+                play Easy mode first to learn the characters before attempting
+                Hard mode.
+            </li>
+            <li>
+                <Lead>Recognize patterns</Lead> — Football crests often have
+                distinctive shapes. Flags have unique color combinations. Anime
+                characters have recognizable hair colors.
+            </li>
+        </UnorderedList>
+    </Section>
+)
+
+const Faq = () => (
+    <Section title="Frequently Asked Questions">
+        <div className="mb-6 space-y-4">
+            {faqs.map(({ answer, question }) => (
+                <div key={question}>
+                    <h3 className="mb-1 font-bold text-foreground">
+                        {question}
+                    </h3>
+                    <p className="text-[15px] text-muted">{answer}</p>
+                </div>
+            ))}
+        </div>
+    </Section>
+)
+
 export const HowToPlayPage = () => (
     <ContentPage
         description="Learn how to play Pixel Guess, the free image guessing game. Understand the rules, scoring, difficulty modes, and get tips to improve your guessing skills."
@@ -77,88 +178,11 @@ export const HowToPlayPage = () => (
             everything you need to know to start playing.
         </Paragraph>
 
-        <Section title="Basic Rules">
-            <ol className="mb-6 list-inside list-decimal space-y-3 text-[15px] leading-relaxed text-muted">
-                <li>
-                    <Lead>Choose a category</Lead> — Pick from{' '}
-                    {categories.length} categories including anime characters,
-                    game heroes, movie posters, football clubs, country flags,
-                    and more.
-                </li>
-                <li>
-                    <Lead>Select a difficulty</Lead> — Easy mode shows color
-                    images with moderate pixelation. Hard mode uses grayscale
-                    with extreme pixelation.
-                </li>
-                <li>
-                    <Lead>Guess the image</Lead> — A heavily pixelated image
-                    appears on screen. Type your guess in the search bar and
-                    select from the suggestions.
-                </li>
-                <li>
-                    <Lead>6 attempts per round</Lead> — Each wrong guess makes
-                    the image slightly clearer. After 6 attempts, the full image
-                    is revealed.
-                </li>
-            </ol>
-        </Section>
+        <BasicRules />
 
-        <Section title="Difficulty Modes Explained">
-            <div className="mb-6 space-y-4">
-                <DifficultyCard title="Easy Mode" titleClassName="text-success">
-                    <li>Full color images</li>
-                    <li>Moderate starting pixelation</li>
-                    <li>Larger pixel blocks that reveal more detail quickly</li>
-                    <li>Recommended for beginners or unfamiliar categories</li>
-                </DifficultyCard>
+        <DifficultyModes />
 
-                <DifficultyCard title="Hard Mode" titleClassName="text-warning">
-                    <li>Grayscale images (no color hints)</li>
-                    <li>Extreme starting pixelation</li>
-                    <li>
-                        Smaller pixel blocks that keep the image challenging
-                        longer
-                    </li>
-                    <li>For experts who know their category well</li>
-                </DifficultyCard>
-            </div>
-        </Section>
-
-        <Section title="Tips & Strategies">
-            <UnorderedList>
-                <li>
-                    <Lead>Look at colors first</Lead> — In Easy mode,
-                    distinctive colors can give away the character even when
-                    heavily pixelated. A blue and yellow blur might be
-                    Wolverine!
-                </li>
-                <li>
-                    <Lead>Pay attention to shapes</Lead> — Even at high
-                    pixelation, the overall silhouette and proportions can help
-                    narrow down your guess.
-                </li>
-                <li>
-                    <Lead>Use the search wisely</Lead> — The search bar filters
-                    characters as you type. If you&apos;re not sure, type a
-                    partial name to browse the options.
-                </li>
-                <li>
-                    <Lead>Skip strategically</Lead> — If you&apos;re completely
-                    stuck, use the skip button to move to the next image and
-                    keep your momentum going.
-                </li>
-                <li>
-                    <Lead>Start with Easy</Lead> — If you&apos;re new to a
-                    category, play Easy mode first to learn the characters
-                    before attempting Hard mode.
-                </li>
-                <li>
-                    <Lead>Recognize patterns</Lead> — Football crests often have
-                    distinctive shapes. Flags have unique color combinations.
-                    Anime characters have recognizable hair colors.
-                </li>
-            </UnorderedList>
-        </Section>
+        <Tips />
 
         <Section title="Scoring">
             <Paragraph>
@@ -168,18 +192,7 @@ export const HowToPlayPage = () => (
             </Paragraph>
         </Section>
 
-        <Section title="Frequently Asked Questions">
-            <div className="mb-6 space-y-4">
-                {faqs.map(({ answer, question }) => (
-                    <div key={question}>
-                        <h3 className="mb-1 font-bold text-foreground">
-                            {question}
-                        </h3>
-                        <p className="text-[15px] text-muted">{answer}</p>
-                    </div>
-                ))}
-            </div>
-        </Section>
+        <Faq />
 
         <div className="mt-8 text-center">
             <Link

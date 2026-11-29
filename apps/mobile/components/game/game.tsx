@@ -8,7 +8,14 @@ import {
     useGameRound,
 } from '@pixel-guess/shared'
 import { SkipForward } from 'lucide-react-native'
-import { useCallback, useMemo, useRef, useState } from 'react'
+import {
+    type ComponentProps,
+    type RefObject,
+    useCallback,
+    useMemo,
+    useRef,
+    useState,
+} from 'react'
 import {
     ActivityIndicator,
     Keyboard,
@@ -33,6 +40,108 @@ interface GameProps {
 }
 
 const CONFETTI_COLORS = [COLORS.primary, '#a855f7', '#10b981', '#f43f5e']
+
+interface ImagePanelProps {
+    displayCount: number
+    imageType: ComponentProps<typeof PixelatedImage>['imageType']
+    imageUrl: string
+    isRevealed: boolean
+    levelType: number
+    onSkip: () => void
+}
+
+interface SearchFieldProps {
+    editable: boolean
+    onChangeText: (value: string) => void
+    onFocus: () => void
+    value: string
+}
+
+function ConfettiLayer({
+    cannonRef,
+}: {
+    cannonRef: RefObject<ConfettiCannon | null>
+}) {
+    return (
+        <View className="pointer-events-none absolute inset-0 z-50">
+            <ConfettiCannon
+                autoStart={false}
+                colors={CONFETTI_COLORS}
+                count={80}
+                fadeOut
+                origin={{ x: 0, y: 0 }}
+                ref={cannonRef}
+            />
+        </View>
+    )
+}
+
+function DismissOverlay({ onPress }: { onPress: () => void }) {
+    return (
+        <Pressable
+            onPress={onPress}
+            style={{
+                bottom: 0,
+                left: 0,
+                position: 'absolute',
+                right: 0,
+                top: 0,
+                zIndex: 9,
+            }}
+        />
+    )
+}
+
+function ImagePanel({
+    displayCount,
+    imageType,
+    imageUrl,
+    isRevealed,
+    levelType,
+    onSkip,
+}: ImagePanelProps) {
+    return (
+        <View className="relative overflow-hidden rounded-3xl border border-border bg-surface shadow-2xl">
+            <PixelatedImage
+                count={displayCount}
+                imageType={imageType}
+                imageUrl={imageUrl}
+                key={imageUrl}
+                levelType={levelType}
+                size={320}
+            />
+            <TouchableOpacity
+                activeOpacity={0.7}
+                className="absolute right-3 top-3 flex-row items-center gap-1.5 rounded-xl border border-border/50 bg-background/80 px-3 py-1.5"
+                disabled={isRevealed}
+                onPress={onSkip}>
+                <SkipForward color={COLORS.muted} size={14} />
+                <Text className="text-xs font-medium text-muted">Skip</Text>
+            </TouchableOpacity>
+        </View>
+    )
+}
+
+function SearchField({
+    editable,
+    onChangeText,
+    onFocus,
+    value,
+}: SearchFieldProps) {
+    return (
+        <TextInput
+            autoCapitalize="none"
+            autoCorrect={false}
+            className="h-[56px] w-full rounded-2xl border border-border bg-surface px-5 text-[16px] text-foreground"
+            editable={editable}
+            onChangeText={onChangeText}
+            onFocus={onFocus}
+            placeholder="Search character..."
+            placeholderTextColor={COLORS.muted}
+            value={value}
+        />
+    )
+}
 
 export const Game = ({ categorySlug, levelType }: GameProps) => {
     const confettiRef = useRef<ConfettiCannon>(null)
@@ -95,62 +204,26 @@ export const Game = ({ categorySlug, levelType }: GameProps) => {
 
     return (
         <>
-            {showDropdown && (
-                <Pressable
-                    onPress={handleDismissDropdown}
-                    style={{
-                        bottom: 0,
-                        left: 0,
-                        position: 'absolute',
-                        right: 0,
-                        top: 0,
-                        zIndex: 9,
-                    }}
-                />
-            )}
+            {showDropdown && <DismissOverlay onPress={handleDismissDropdown} />}
 
-            <View className="pointer-events-none absolute inset-0 z-50">
-                <ConfettiCannon
-                    autoStart={false}
-                    colors={CONFETTI_COLORS}
-                    count={80}
-                    fadeOut
-                    origin={{ x: 0, y: 0 }}
-                    ref={confettiRef}
-                />
-            </View>
+            <ConfettiLayer cannonRef={confettiRef} />
 
             <KeyboardAvoidingView
                 behavior={Platform.OS === 'ios' ? 'padding' : undefined}
                 className="flex-1 bg-background"
                 keyboardVerticalOffset={Platform.OS === 'ios' ? 100 : 0}>
                 <View className="flex-1 items-center gap-4 px-4 pt-4">
-                    <View className="relative overflow-hidden rounded-3xl border border-border bg-surface shadow-2xl">
-                        <PixelatedImage
-                            count={displayCount}
-                            imageType={category?.imageType}
-                            imageUrl={state.currentCharacter.imageUrl}
-                            key={state.currentCharacter.imageUrl}
-                            levelType={levelType}
-                            size={320}
-                        />
-                        <TouchableOpacity
-                            activeOpacity={0.7}
-                            className="absolute right-3 top-3 flex-row items-center gap-1.5 rounded-xl border border-border/50 bg-background/80 px-3 py-1.5"
-                            disabled={isRevealed}
-                            onPress={skip}>
-                            <SkipForward color={COLORS.muted} size={14} />
-                            <Text className="text-xs font-medium text-muted">
-                                Skip
-                            </Text>
-                        </TouchableOpacity>
-                    </View>
+                    <ImagePanel
+                        displayCount={displayCount}
+                        imageType={category?.imageType}
+                        imageUrl={state.currentCharacter.imageUrl}
+                        isRevealed={isRevealed}
+                        levelType={levelType}
+                        onSkip={skip}
+                    />
 
                     <View className="w-full" style={{ zIndex: 10 }}>
-                        <TextInput
-                            autoCapitalize="none"
-                            autoCorrect={false}
-                            className="h-[56px] w-full rounded-2xl border border-border bg-surface px-5 text-[16px] text-foreground"
+                        <SearchField
                             editable={!isRevealed}
                             onChangeText={v => {
                                 setInput(v)
@@ -159,8 +232,6 @@ export const Game = ({ categorySlug, levelType }: GameProps) => {
                             onFocus={() => {
                                 setShowDropdown(true)
                             }}
-                            placeholder="Search character..."
-                            placeholderTextColor={COLORS.muted}
                             value={input}
                         />
 
