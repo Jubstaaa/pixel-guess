@@ -73,6 +73,20 @@ jest.mock('react-native-google-mobile-ads', () => ({
     }),
 }))
 
+jest.mock('expo-constants', () => ({
+    __esModule: true,
+    default: {
+        expoConfig: {
+            extra: {
+                interstitialUnitIds: {
+                    android: 'ca-app-pub-5250650495212334/2343600377',
+                    ios: 'ca-app-pub-5250650495212334/6351511966',
+                },
+            },
+        },
+    },
+}))
+
 jest.mock('expo-tracking-transparency', () => ({
     requestTrackingPermissionsAsync: () => {
         mockCalls.push('requestTracking')
@@ -131,9 +145,14 @@ describe('initializeAds', () => {
 
     test('still starts the SDK on a gather error when the previous session allows ads', async () => {
         mockConsent.gatherFails = true
+        const warn = jest.spyOn(console, 'warn').mockImplementation(() => {})
 
         const state = await loadAds().initializeAds()
 
+        expect(warn).toHaveBeenCalledWith(
+            'Ad consent gathering failed',
+            expect.any(Error)
+        )
         expect(state.canRequestAds).toBe(true)
         expect(mockCalls).toContain('initialize')
     })

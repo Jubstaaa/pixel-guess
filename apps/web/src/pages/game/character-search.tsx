@@ -128,7 +128,7 @@ export const CharacterSearch = ({
                     id={listboxId}
                     role="listbox">
                     {filteredCharacters.map(({ character, index }, i) => (
-                        // eslint-disable-next-line jsx-a11y/click-events-have-key-events
+                        // eslint-disable-next-line jsx-a11y/click-events-have-key-events -- options are driven by the focused combobox input via aria-activedescendant, so they are never focused themselves
                         <li
                             aria-selected={i === selectedIndex}
                             className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-3 transition-colors ${
