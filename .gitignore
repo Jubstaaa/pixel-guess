@@ -16,3 +16,5 @@ apps/mobile/android
 # working directory: `bun run generate` writes into it and `bun run sync:images`
 # publishes it. See IMAGE_CDN_BASE_URL in packages/shared/src/cdn/image-url.ts.
 packages/shared/assets/images/
+.mcp.json
+.claude
