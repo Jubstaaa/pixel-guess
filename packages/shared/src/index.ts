@@ -22,5 +22,6 @@ export {
 } from './game/game-engine'
 export { computeBlockSize } from './game/pixelation'
 export { checkGuess, filterCharacters } from './game/search'
+export { useGameRound } from './game/use-game-round'
 export { COLORS, type ThemeColors } from './theme/colors'
 export * from './types'

@@ -1,20 +1,14 @@
-import type { Character, GameState } from '@pixel-guess/shared'
+import type { Character } from '@pixel-guess/shared'
 
 import {
-    advanceToNextCharacter,
     categories,
     charactersByCategory,
-    checkGuess,
     COLORS,
-    createInitialState,
     filterCharacters,
-    getImageUrl,
-    getNextState,
-    getSkipState,
-    MAX_COUNT,
+    useGameRound,
 } from '@pixel-guess/shared'
 import { SkipForward } from 'lucide-react-native'
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import {
     ActivityIndicator,
     Keyboard,
@@ -29,16 +23,14 @@ import {
 import ConfettiCannon from 'react-native-confetti-cannon'
 
 import { useInterstitialAd } from '@/hooks/use-interstitial-ad'
-import { Image } from '@/lib/image'
 
 import { PixelatedImage } from '../pixelated-image/pixelated-image'
+import { CharacterDropdown } from './character-dropdown'
 
 interface GameProps {
     categorySlug: string
     levelType: number
 }
-
-const REVEAL_DURATION_MS = 2000
 
 const CONFETTI_COLORS = [COLORS.primary, '#a855f7', '#10b981', '#f43f5e']
 
@@ -46,11 +38,17 @@ export const Game = ({ categorySlug, levelType }: GameProps) => {
     const confettiRef = useRef<ConfettiCannon>(null)
 
     const { onCorrectGuess } = useInterstitialAd()
-
     const [input, setInput] = useState('')
     const [showDropdown, setShowDropdown] = useState(false)
-    const [guessedIndices, setGuessedIndices] = useState<number[]>([])
-    const [isRevealed, setIsRevealed] = useState(false)
+
+    const handleCorrect = useCallback(() => {
+        confettiRef.current?.start()
+        onCorrectGuess()
+    }, [onCorrectGuess])
+
+    const handleRoundEnd = useCallback(() => {
+        setInput('')
+    }, [])
 
     const category = useMemo(
         () => categories.find(c => c.slug === categorySlug),
@@ -62,26 +60,11 @@ export const Game = ({ categorySlug, levelType }: GameProps) => {
         [categorySlug]
     )
 
-    const [state, setState] = useState<GameState>(() =>
-        createInitialState(characters)
-    )
-
-    useEffect(() => {
-        if (!isRevealed) return
-
-        const timeout = setTimeout(() => {
-            setIsRevealed(false)
-            setGuessedIndices([])
-            setInput('')
-            setState(current =>
-                advanceToNextCharacter(characters, getSkipState(current))
-            )
-        }, REVEAL_DURATION_MS)
-
-        return () => {
-            clearTimeout(timeout)
-        }
-    }, [isRevealed, characters])
+    const { displayCount, guessedIndices, isRevealed, select, skip, state } =
+        useGameRound(characters, {
+            onCorrect: handleCorrect,
+            onRoundEnd: handleRoundEnd,
+        })
 
     const handleDismissDropdown = useCallback(() => {
         setShowDropdown(false)
@@ -90,39 +73,17 @@ export const Game = ({ categorySlug, levelType }: GameProps) => {
 
     const handleSelect = useCallback(
         (character: Character, index: number) => {
-            if (!state.currentCharacter || isRevealed) return
+            if (!select(character, index)) return
             Keyboard.dismiss()
             setShowDropdown(false)
-            setGuessedIndices(prev => [...prev, index])
-
-            const isCorrect = checkGuess(
-                character.name,
-                state.currentCharacter.name
-            )
-            const nextState = getNextState(state, isCorrect)
-            setState(nextState)
-
-            if (isCorrect) {
-                confettiRef.current?.start()
-                onCorrectGuess()
-            }
-            if (isCorrect || nextState.count >= MAX_COUNT) {
-                setIsRevealed(true)
-            }
         },
-        [state, isRevealed, onCorrectGuess]
+        [select]
     )
-
-    const handleSkip = useCallback(() => {
-        setIsRevealed(true)
-    }, [])
 
     const filteredCharacters = useMemo(
         () => filterCharacters(characters, input, guessedIndices),
         [characters, input, guessedIndices]
     )
-
-    const displayCount = isRevealed ? MAX_COUNT : state.count
 
     if (!state.currentCharacter) {
         return (
@@ -177,7 +138,7 @@ export const Game = ({ categorySlug, levelType }: GameProps) => {
                             activeOpacity={0.7}
                             className="absolute right-3 top-3 flex-row items-center gap-1.5 rounded-xl border border-border/50 bg-background/80 px-3 py-1.5"
                             disabled={isRevealed}
-                            onPress={handleSkip}>
+                            onPress={skip}>
                             <SkipForward color={COLORS.muted} size={14} />
                             <Text className="text-xs font-medium text-muted">
                                 Skip
@@ -203,51 +164,11 @@ export const Game = ({ categorySlug, levelType }: GameProps) => {
                             value={input}
                         />
 
-                        {showDropdown && filteredCharacters.length > 0 && (
-                            <View
-                                className="absolute bottom-full left-0 right-0 z-20 mb-2 overflow-hidden rounded-2xl border border-border bg-surface"
-                                style={{
-                                    elevation: 8,
-                                    shadowColor: '#000',
-                                    shadowOffset: { height: -4, width: 0 },
-                                    shadowOpacity: 0.4,
-                                    shadowRadius: 12,
-                                }}>
-                                {filteredCharacters.map(
-                                    ({ character, index }, i) => (
-                                        <React.Fragment key={index}>
-                                            <TouchableOpacity
-                                                className="flex-row items-center gap-3 px-4 py-3.5"
-                                                onPress={() => {
-                                                    handleSelect(
-                                                        character,
-                                                        index
-                                                    )
-                                                }}>
-                                                <Image
-                                                    contentFit="cover"
-                                                    source={getImageUrl(
-                                                        character.imageUrl
-                                                    )}
-                                                    style={{
-                                                        borderRadius: 8,
-                                                        height: 40,
-                                                        width: 40,
-                                                    }}
-                                                />
-                                                <Text className="text-[15px] font-medium text-foreground">
-                                                    {character.name}
-                                                </Text>
-                                            </TouchableOpacity>
-                                            {i <
-                                                filteredCharacters.length -
-                                                    1 && (
-                                                <View className="border-b border-border/50" />
-                                            )}
-                                        </React.Fragment>
-                                    )
-                                )}
-                            </View>
+                        {showDropdown && (
+                            <CharacterDropdown
+                                characters={filteredCharacters}
+                                onSelect={handleSelect}
+                            />
                         )}
                     </View>
                 </View>
