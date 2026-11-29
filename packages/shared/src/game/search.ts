@@ -1,11 +1,9 @@
 import type { Character } from '../types'
 
+import { stripDiacritics } from '../text/strip-diacritics'
+
 const normalize = (str: string): string =>
-    (str || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replaceAll(/[\u0300-\u036f]/g, '')
-        .replaceAll(/[^a-z0-9]/g, '')
+    stripDiacritics((str || '').toLowerCase()).replaceAll(/[^a-z0-9]/g, '')
 
 const matchScore = (name: string, search: string): number => {
     if (name === search) return 1
@@ -21,9 +19,10 @@ export const filterCharacters = (
     excludeIndices: number[] = [],
     limit = 5
 ): { character: Character; index: number }[] => {
+    const excluded = new Set(excludeIndices)
     const available = characters
         .map((c, i) => ({ character: c, index: i }))
-        .filter(({ index }) => !excludeIndices.includes(index))
+        .filter(({ index }) => !excluded.has(index))
 
     const search = normalize(query)
     if (!search) return available.slice(0, limit)
