@@ -64,7 +64,7 @@ export const useCanvasPixelation = (
         }
 
         try {
-            drawRound(canvas, ctx, image, count, difficulty, imageType)
+            drawRound({ canvas, count, ctx, difficulty, image, imageType })
         } catch (error) {
             if (!(error instanceof DOMException)) throw error
             // eslint-disable-next-line react-hooks/set-state-in-effect -- canvas taint is only detectable while drawing, so the failure has to be reported from this effect
@@ -87,14 +87,31 @@ export const useCanvasPixelation = (
     }
 }
 
-const drawRound = (
-    canvas: HTMLCanvasElement,
-    ctx: CanvasRenderingContext2D,
-    image: HTMLImageElement,
-    count: number,
-    difficulty: Difficulty,
+interface DrawRoundOptions {
+    canvas: HTMLCanvasElement
+    count: number
+    ctx: CanvasRenderingContext2D
+    difficulty: Difficulty
+    image: HTMLImageElement
     imageType: ImageType
-) => {
+}
+
+interface PixelationOptions {
+    blockSize: number
+    ctx: CanvasRenderingContext2D
+    grayscale: boolean
+    height: number
+    width: number
+}
+
+const drawRound = ({
+    canvas,
+    count,
+    ctx,
+    difficulty,
+    image,
+    imageType,
+}: DrawRoundOptions) => {
     const maxSize = 400
     const aspect = image.width / image.height
     const width = aspect >= 1 ? maxSize : Math.round(maxSize * aspect)
@@ -118,7 +135,7 @@ const drawRound = (
         Math.min(width, height),
         imageType
     )
-    applyPixelation(ctx, width, height, blockSize, grayscale)
+    applyPixelation({ blockSize, ctx, grayscale, height, width })
 }
 
 const applyGrayscale = (
@@ -136,13 +153,13 @@ const applyGrayscale = (
     ctx.putImageData(imageData, 0, 0)
 }
 
-const applyPixelation = (
-    ctx: CanvasRenderingContext2D,
-    width: number,
-    height: number,
-    blockSize: number,
-    grayscale: boolean
-) => {
+const applyPixelation = ({
+    blockSize,
+    ctx,
+    grayscale,
+    height,
+    width,
+}: PixelationOptions) => {
     const imageData = ctx.getImageData(0, 0, width, height)
     const { data } = imageData
 

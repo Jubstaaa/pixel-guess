@@ -1,6 +1,8 @@
 import { Coffee, Mail } from 'lucide-react'
 import { Link } from 'react-router'
 
+import { APP_STORE_URL, CONTACT_EMAIL } from '../site'
+
 export const Footer = () => (
     <footer className="mt-12 border-t border-border pb-8 pt-8">
         <div className="mx-auto flex max-w-2xl flex-col items-center justify-between gap-4 px-4 sm:flex-row">
@@ -58,7 +60,7 @@ export const Footer = () => (
 
             <div className="flex flex-col items-center gap-3 sm:items-end">
                 <a
-                    href="https://apps.apple.com/app/pixel-guess/id6760237625"
+                    href={APP_STORE_URL}
                     rel="noopener noreferrer"
                     target="_blank">
                     <img
@@ -73,7 +75,7 @@ export const Footer = () => (
                     <a
                         aria-label="Email"
                         className="flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-[13px] text-muted transition-colors hover:border-primary/50 hover:text-foreground"
-                        href="mailto:ilkerbalcilartr@gmail.com">
+                        href={`mailto:${CONTACT_EMAIL}`}>
                         <Mail aria-hidden="true" className="h-4 w-4" />
                     </a>
                     <a

@@ -5,11 +5,11 @@ import { render } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, test, vi } from 'vitest'
 
-import { AboutPage } from './about'
 import { HomePage } from './home/home'
-import { HowToPlayPage } from './how-to-play'
+import { AboutPage } from './info/about'
+import { HowToPlayPage } from './info/how-to-play'
+import { TermsOfServicePage } from './legal/terms-of-service'
 import { NotFoundPage } from './not-found'
-import { TermsOfServicePage } from './terms-of-service'
 
 vi.mock('../ads/ad-placements', () => ({
     adPlacements: {

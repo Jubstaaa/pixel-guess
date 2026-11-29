@@ -13,6 +13,7 @@ import {
     renderCharactersByCategoryModule,
     serializeCharacters,
 } from './data-modules'
+import { type DownloadTask, type ImagePlan, planImages } from './image-plan'
 import {
     type CategoryOutcome,
     requireAllCategories,
@@ -38,7 +39,6 @@ import {
     fetchTvShows,
 } from './sources/tmdb'
 import { fetchValorant } from './sources/valorant'
-import { toFileName } from './to-file-name'
 
 const OUT_DIR = join(import.meta.dir, '../src/data/characters')
 
@@ -49,12 +49,6 @@ const MAX_IMAGE_SIZE = 400
 const IMAGE_QUALITY = 80
 
 const JIKAN_DELAY_MS = 1000
-
-interface DownloadTask {
-    localKey: string
-    outPath: string
-    url: string
-}
 
 async function downloadBatch(tasks: DownloadTask[]): Promise<DownloadTask[]> {
     const failed: DownloadTask[] = []
@@ -154,12 +148,23 @@ async function downloadAll(tasks: DownloadTask[]): Promise<Set<string>> {
     return new Set(remaining.map(t => t.localKey))
 }
 
-async function main() {
-    const tmdbApiKey = process.env.TMDB_API_KEY
-    if (!tmdbApiKey) throw new Error('TMDB_API_KEY env variable is required')
-    const footballApiKey = process.env.FOOTBALL_DATA_API_KEY
-    if (!footballApiKey)
-        throw new Error('FOOTBALL_DATA_API_KEY env variable is required')
+async function downloadImages(tasks: DownloadTask[]): Promise<Set<string>> {
+    const tasksToDownload = FRESH
+        ? tasks
+        : tasks.filter(t => !existsSync(t.outPath))
+    const cached = tasks.length - tasksToDownload.length
+    console.log(
+        `\nDownloading ${tasksToDownload.length} images${cached > 0 ? ` (${cached} cached)` : ''}...`
+    )
+
+    return tasksToDownload.length > 0
+        ? downloadAll(tasksToDownload)
+        : new Set<string>()
+}
+
+async function fetchAllCategories(): Promise<CategoryResult[]> {
+    const tmdbApiKey = requireEnv('TMDB_API_KEY')
+    const footballApiKey = requireEnv('FOOTBALL_DATA_API_KEY')
 
     console.log('Fetching character data...\n')
 
@@ -182,106 +187,61 @@ async function main() {
         fetchCategory('Anime Series', () => fetchAnimeSeries(tmdbApiKey)),
         fetchCategory('Harry Potter', fetchHarryPotter),
     ])
+    const jikanOutcomes = await fetchJikanOutcomes()
 
-    const jikanOutcomes: CategoryOutcome[] = []
+    return orderCategories(
+        requireAllCategories([...parallelOutcomes, ...jikanOutcomes])
+    )
+}
+
+async function fetchJikanOutcomes(): Promise<CategoryOutcome[]> {
+    const outcomes: CategoryOutcome[] = []
     for (const category of JIKAN_CATEGORIES) {
-        jikanOutcomes.push(
+        outcomes.push(
             await fetchCategory(category.label, () =>
                 fetchJikanCategory(category)
             )
         )
         await Bun.sleep(JIKAN_DELAY_MS)
     }
+    return outcomes
+}
 
-    const allResults = orderCategories(
-        requireAllCategories([...parallelOutcomes, ...jikanOutcomes])
-    )
-
+async function main() {
+    const allResults = await fetchAllCategories()
     console.log(`\n${allResults.length} categories fetched successfully`)
 
     console.log('\nPreparing image downloads...')
-
-    if (FRESH && existsSync(IMAGES_DIR)) rmSync(IMAGES_DIR, { recursive: true })
-    mkdirSync(IMAGES_DIR, { recursive: true })
-
-    const downloadTasks: DownloadTask[] = []
-    const characterLocalKeys = new Map<
-        CategoryResult,
-        { localKey: string; name: string }[]
-    >()
-
-    for (const result of allResults) {
-        const dir = join(IMAGES_DIR, result.meta.slug)
-        mkdirSync(dir, { recursive: true })
-
-        const usedNames = new Map<string, number>()
-        const keyed: { localKey: string; name: string }[] = []
-
-        for (const char of result.characters) {
-            let fileName = toFileName(char.name)
-            const count = usedNames.get(fileName) ?? 0
-            if (count > 0) fileName = `${fileName}-${count}`
-            usedNames.set(toFileName(char.name), count + 1)
-
-            const localKey = `${result.meta.slug}/${fileName}.webp`
-            keyed.push({ localKey, name: char.name })
-
-            downloadTasks.push({
-                localKey,
-                outPath: join(IMAGES_DIR, localKey),
-                url: char.remoteUrl,
-            })
-        }
-
-        characterLocalKeys.set(result, keyed)
-    }
-
-    const categoriesDir = join(IMAGES_DIR, 'categories')
-    mkdirSync(categoriesDir, { recursive: true })
-
-    for (const result of allResults) {
-        const iconKey = `categories/${result.meta.slug}.webp`
-        downloadTasks.push({
-            localKey: iconKey,
-            outPath: join(IMAGES_DIR, iconKey),
-            url: result.meta.iconUrl,
-        })
-    }
-
-    const tasksToDownload = FRESH
-        ? downloadTasks
-        : downloadTasks.filter(t => !existsSync(t.outPath))
-    const cached = downloadTasks.length - tasksToDownload.length
-    console.log(
-        `\nDownloading ${tasksToDownload.length} images${cached > 0 ? ` (${cached} cached)` : ''}...`
-    )
-    const failed =
-        tasksToDownload.length > 0
-            ? await downloadAll(tasksToDownload)
-            : new Set<string>()
+    prepareImageDirs(allResults)
+    const { keyedCharacters, tasks } = planImages(allResults, IMAGES_DIR)
+    const failed = await downloadImages(tasks)
 
     console.log('\nWriting data files...')
-
-    if (existsSync(OUT_DIR)) rmSync(OUT_DIR, { recursive: true })
-    mkdirSync(OUT_DIR, { recursive: true })
-
-    const moduleEntries: CategoryModuleEntry[] = []
-    for (const result of allResults) {
-        const chars = (characterLocalKeys.get(result) ?? []).filter(
-            c => !failed.has(c.localKey)
-        )
-
-        const content = serializeCharacters(result.meta.exportName, chars)
-        writeFileSync(join(OUT_DIR, `${result.meta.slug}.ts`), content)
-        moduleEntries.push({ characterCount: chars.length, meta: result.meta })
-    }
-
+    const moduleEntries = writeCharacterModules(
+        allResults,
+        keyedCharacters,
+        failed
+    )
     writeCharactersIndex(allResults)
-
     writeCategoryModules(moduleEntries)
 
     console.log('\nDone!')
     console.log('Run `bun run sync:images` to publish the images to the CDN.')
+}
+
+function prepareImageDirs(results: CategoryResult[]) {
+    if (FRESH && existsSync(IMAGES_DIR)) rmSync(IMAGES_DIR, { recursive: true })
+    mkdirSync(IMAGES_DIR, { recursive: true })
+    for (const { meta } of results) {
+        mkdirSync(join(IMAGES_DIR, meta.slug), { recursive: true })
+    }
+    mkdirSync(join(IMAGES_DIR, 'categories'), { recursive: true })
+}
+
+function requireEnv(name: string): string {
+    const value = process.env[name]
+    if (!value) throw new Error(`${name} env variable is required`)
+    return value
 }
 
 function writeCategoryModules(entries: CategoryModuleEntry[]) {
@@ -297,6 +257,24 @@ function writeCategoryModules(entries: CategoryModuleEntry[]) {
     console.log(
         'Written: src/data/categories.ts, src/data/characters-by-category.ts'
     )
+}
+
+function writeCharacterModules(
+    results: CategoryResult[],
+    keyedCharacters: ImagePlan['keyedCharacters'],
+    failed: Set<string>
+): CategoryModuleEntry[] {
+    if (existsSync(OUT_DIR)) rmSync(OUT_DIR, { recursive: true })
+    mkdirSync(OUT_DIR, { recursive: true })
+
+    return results.map(result => {
+        const chars = (keyedCharacters.get(result) ?? []).filter(
+            c => !failed.has(c.localKey)
+        )
+        const content = serializeCharacters(result.meta.exportName, chars)
+        writeFileSync(join(OUT_DIR, `${result.meta.slug}.ts`), content)
+        return { characterCount: chars.length, meta: result.meta }
+    })
 }
 
 function writeCharactersIndex(results: CategoryResult[]) {
