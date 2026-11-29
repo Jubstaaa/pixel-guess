@@ -67,7 +67,7 @@ export const useCanvasPixelation = (
             drawRound({ canvas, count, ctx, difficulty, image, imageType })
         } catch (error) {
             if (!(error instanceof DOMException)) throw error
-            // eslint-disable-next-line react-hooks/set-state-in-effect
+            // eslint-disable-next-line react-hooks/set-state-in-effect -- canvas taint is only detectable while drawing, so the failure has to be reported from this effect
             setFailedUrl(url)
         }
     }, [current, count, difficulty, imageType])
