@@ -28,16 +28,28 @@ interface TmdbImage {
     path: null | string | undefined
 }
 
+interface TmdbPagesRequest<Item extends z.ZodType> {
+    apiKey: string
+    endpoint: string
+    item: Item
+    pages: number
+    params: Record<string, string>
+}
+
 export async function fetchAnimeSeries(
     apiKey: string
 ): Promise<CategoryResult> {
-    const shows = await fetchTmdbPages(
-        'discover/tv',
+    const shows = await fetchTmdbPages({
         apiKey,
-        4,
-        { ...POPULAR_FIRST, with_genres: '16', with_original_language: 'ja' },
-        tmdbShowSchema
-    )
+        endpoint: 'discover/tv',
+        item: tmdbShowSchema,
+        pages: 4,
+        params: {
+            ...POPULAR_FIRST,
+            with_genres: '16',
+            with_original_language: 'ja',
+        },
+    })
     const characters = toTmdbCharacters(
         shows.map(s => ({ name: s.name, path: s.poster_path })),
         80
@@ -58,18 +70,18 @@ export async function fetchAnimeSeries(
 }
 
 export async function fetchMovies(apiKey: string): Promise<CategoryResult> {
-    const movies = await fetchTmdbPages(
-        'discover/movie',
+    const movies = await fetchTmdbPages({
         apiKey,
-        5,
-        {
+        endpoint: 'discover/movie',
+        item: tmdbMovieSchema,
+        pages: 5,
+        params: {
             ...ENGLISH,
             ...POPULAR_FIRST,
             'vote_count.gte': '1000',
             'with_original_language': 'en',
         },
-        tmdbMovieSchema
-    )
+    })
     const characters = toTmdbCharacters(
         movies.map(m => ({ name: m.title, path: m.poster_path }))
     )
@@ -89,13 +101,13 @@ export async function fetchMovies(apiKey: string): Promise<CategoryResult> {
 }
 
 export async function fetchPeople(apiKey: string): Promise<CategoryResult> {
-    const people = await fetchTmdbPages(
-        'person/popular',
+    const people = await fetchTmdbPages({
         apiKey,
-        3,
-        ENGLISH,
-        tmdbPersonSchema
-    )
+        endpoint: 'person/popular',
+        item: tmdbPersonSchema,
+        pages: 3,
+        params: ENGLISH,
+    })
     const characters = toTmdbCharacters(
         people.map(p => ({ name: p.name, path: p.profile_path })),
         50
@@ -116,18 +128,18 @@ export async function fetchPeople(apiKey: string): Promise<CategoryResult> {
 }
 
 export async function fetchTvShows(apiKey: string): Promise<CategoryResult> {
-    const shows = await fetchTmdbPages(
-        'discover/tv',
+    const shows = await fetchTmdbPages({
         apiKey,
-        5,
-        {
+        endpoint: 'discover/tv',
+        item: tmdbShowSchema,
+        pages: 5,
+        params: {
             ...ENGLISH,
             ...POPULAR_FIRST,
             'vote_count.gte': '500',
             'with_original_language': 'en',
         },
-        tmdbShowSchema
-    )
+    })
     const characters = toTmdbCharacters(
         shows.map(s => ({ name: s.name, path: s.poster_path }))
     )
@@ -165,13 +177,13 @@ export function tmdbPageUrl(
     return url
 }
 
-async function fetchTmdbPages<Item extends z.ZodType>(
-    endpoint: string,
-    apiKey: string,
-    pages: number,
-    params: Record<string, string>,
-    item: Item
-): Promise<z.output<Item>[]> {
+async function fetchTmdbPages<Item extends z.ZodType>({
+    apiKey,
+    endpoint,
+    item,
+    pages,
+    params,
+}: TmdbPagesRequest<Item>): Promise<z.output<Item>[]> {
     const schema = tmdbPageSchema(item)
     const responses = await Promise.all(
         Array.from({ length: pages }, (_, i) =>
