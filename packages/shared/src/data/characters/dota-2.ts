@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const dota2Characters: Character[] = [
     { imageUrl: 'dota-2/abaddon.webp', name: 'Abaddon' },

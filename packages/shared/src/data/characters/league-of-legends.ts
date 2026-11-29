@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const leagueOfLegendsCharacters: Character[] = [
     { imageUrl: 'league-of-legends/aatrox.webp', name: 'Aatrox' },

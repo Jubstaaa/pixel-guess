@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const movieCharacters: Character[] = [
     { imageUrl: 'movies/a-minecraft-movie.webp', name: 'A Minecraft Movie' },

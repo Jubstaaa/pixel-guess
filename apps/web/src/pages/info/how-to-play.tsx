@@ -11,8 +11,8 @@ import {
     Paragraph,
     Section,
     UnorderedList,
-} from '../../components/prose'
-import { APP_STORE_URL, GITHUB_URL } from '../../site'
+} from '@/components/prose'
+import { APP_STORE_URL, GITHUB_URL } from '@/site'
 
 interface Faq {
     answer: ReactNode

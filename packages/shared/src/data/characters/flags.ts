@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const flagCharacters: Character[] = [
     { imageUrl: 'flags/afghanistan.webp', name: 'Afghanistan' },

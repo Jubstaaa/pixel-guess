@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const rickAndMortyCharacters: Character[] = [
     { imageUrl: 'rick-and-morty/aqua-rick.webp', name: 'Aqua Rick' },

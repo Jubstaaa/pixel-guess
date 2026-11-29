@@ -60,7 +60,7 @@ export function serializeCharacters(
     exportName: string,
     chars: { localKey: string; name: string }[]
 ): string {
-    const header = `${HEADER}import type { Character } from '../../types'
+    const header = `${HEADER}import type { Character } from '#types'
 
 `
     const items = chars.map(({ localKey, name }) =>

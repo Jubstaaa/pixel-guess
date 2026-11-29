@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const hunterXHunterCharacters: Character[] = [
     { imageUrl: 'hunter-x-hunter/alluka-zoldyck.webp', name: 'Alluka Zoldyck' },

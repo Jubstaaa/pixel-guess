@@ -1,4 +1,4 @@
-import type { Character } from '../../types'
+import type { Character } from '#types'
 
 export const myHeroAcademiaCharacters: Character[] = [
     { imageUrl: 'my-hero-academia/all-for-one.webp', name: 'All For One' },
