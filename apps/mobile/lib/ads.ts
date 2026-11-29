@@ -1,19 +1,21 @@
 import type * as GoogleMobileAds from 'react-native-google-mobile-ads'
 import type { AdsConsentInfo } from 'react-native-google-mobile-ads'
 
+import Constants from 'expo-constants'
 import { requestTrackingPermissionsAsync } from 'expo-tracking-transparency'
 import { AppState, Platform } from 'react-native'
 
 const TEST_INTERSTITIAL_UNIT_ID = 'ca-app-pub-3940256099942544/4411468910'
-const INTERSTITIAL_UNIT_IDS = {
-    android: 'ca-app-pub-5250650495212334/2343600377',
-    ios: 'ca-app-pub-5250650495212334/6351511966',
-}
 
 export interface AdsConsentState {
     canRequestAds: boolean
     isPersonalizationAllowed: boolean
     isPrivacyOptionsRequired: boolean
+}
+
+interface InterstitialUnitIds {
+    android: string
+    ios: string
 }
 
 const NO_ADS: AdsConsentState = {
@@ -25,13 +27,15 @@ const NO_ADS: AdsConsentState = {
 let consentPromise: null | Promise<AdsConsentState> = null
 let sdkStart: null | Promise<boolean> = null
 
-export const getInterstitialAdUnitId = () =>
-    __DEV__
-        ? TEST_INTERSTITIAL_UNIT_ID
-        : Platform.select({
-              android: INTERSTITIAL_UNIT_IDS.android,
-              default: INTERSTITIAL_UNIT_IDS.ios,
-          })
+export const getInterstitialAdUnitId = () => {
+    if (__DEV__) return TEST_INTERSTITIAL_UNIT_ID
+
+    const unitIds = Constants.expoConfig?.extra?.interstitialUnitIds as
+        InterstitialUnitIds | undefined
+    if (!unitIds) throw new Error('interstitialUnitIds missing from app config')
+
+    return Platform.select({ android: unitIds.android, default: unitIds.ios })
+}
 
 const loadNativeAds = () => {
     try {
@@ -60,7 +64,9 @@ const waitUntilActive = () =>
 const gatherConsent = async ({ AdsConsent }: typeof GoogleMobileAds) => {
     try {
         await AdsConsent.gatherConsent()
-    } catch {}
+    } catch (error) {
+        console.warn('Ad consent gathering failed', error)
+    }
 
     return AdsConsent.getConsentInfo()
 }

@@ -54,6 +54,10 @@
             "typedRoutes": true
         },
         "extra": {
+            "interstitialUnitIds": {
+                "android": "ca-app-pub-5250650495212334/2343600377",
+                "ios": "ca-app-pub-5250650495212334/6351511966"
+            },
             "router": {},
             "eas": {
                 "projectId": "ad8c6bb8-7005-4ce7-9ea1-67cfbe1028c0"
