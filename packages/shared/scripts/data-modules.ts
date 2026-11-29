@@ -38,7 +38,7 @@ export function renderCharactersByCategoryModule(
     const imports = entries.map(({ meta }) => `    ${meta.exportName},`)
 
     const pairs = entries.map(({ meta }) => {
-        const key = /^[A-Za-z_$][\w$]*$/.test(meta.slug)
+        const key = /^[a-z_$][\w$]*$/i.test(meta.slug)
             ? meta.slug
             : `'${meta.slug}'`
         return `    ${key}: ${meta.exportName},`
