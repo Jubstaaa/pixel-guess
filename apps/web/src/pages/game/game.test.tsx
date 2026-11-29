@@ -127,7 +127,7 @@ describe.each([1440, 1920])('GamePage ads at %ipx', width => {
         renderGame()
         expect(ads()).toHaveLength(2)
         const gutters = ads().map(ad =>
-            [...ad.classList].find(c => /^(left|right)-/.test(c))
+            [...ad.classList].find(c => /^(?:left|right)-/.test(c))
         )
         expect(gutters.map(c => c?.split('-')[0]).sort()).toEqual([
             'left',
