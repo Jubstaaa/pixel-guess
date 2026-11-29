@@ -2,7 +2,7 @@ import { charactersByCategory } from '@pixel-guess/shared'
 import { useLocalSearchParams } from 'expo-router'
 import { Text, View } from 'react-native'
 
-import { Game } from '../game/game'
+import { Game } from './game'
 
 interface GameScreenProps {
     levelType: number

@@ -52,7 +52,7 @@ CI runs all of these in the `check` job, which every pull request needs green be
 
 Code lives next to the only place that uses it.
 
-- `packages/shared/src`: `game/` (rules, search, pixelation maths, config), `cdn/` (image URLs), `theme/`, `types.ts`, and `data/` (generated, do not edit by hand). `index.ts` is the package's public API.
+- `packages/shared/src`: `game/` (rules, the round state machine and its `useGameRound` hook shared by web and mobile, search, pixelation maths, config), `text/` (diacritic stripping), `cdn/` (image URLs), `theme/`, `types.ts`, and `data/` (generated, do not edit by hand). `index.ts` is the package's public API.
 - `apps/web/src`: `pages/<route>` holds each route with the components and hooks only it uses (`pages/game/`, `pages/home/`), and `layout/` holds the site-wide footer.
 
 ### Game data and images

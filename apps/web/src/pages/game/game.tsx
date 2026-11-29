@@ -1,23 +1,13 @@
-import type {
-    Category,
-    Character,
-    Difficulty,
-    GameState,
-} from '@pixel-guess/shared'
+import type { Category, Character, Difficulty } from '@pixel-guess/shared'
 
 import {
-    advanceToNextCharacter,
     categories,
     charactersByCategory,
-    checkGuess,
-    createInitialState,
     getImageUrl,
-    getNextState,
-    getSkipState,
-    MAX_COUNT,
+    useGameRound,
 } from '@pixel-guess/shared'
 import { ChevronLeft, SkipForward } from 'lucide-react'
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
+import { Fragment } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 
 import { adPlacements } from '../../ads/ad-placements'
@@ -68,77 +58,9 @@ const GameContent = ({
     characters,
     difficulty,
 }: GameContentProps) => {
-    const timeoutRef = useRef<ReturnType<typeof setTimeout>>(null)
-    const [isRevealed, setIsRevealed] = useState(false)
-    const [guessedIndices, setGuessedIndices] = useState<number[]>([])
+    const { displayCount, guessedIndices, isRevealed, select, skip, state } =
+        useGameRound(characters, { onCorrect: triggerConfetti })
 
-    const [state, setState] = useState<GameState>(() =>
-        createInitialState(characters)
-    )
-
-    const pickNext = useCallback(
-        (newState: GameState) => {
-            setState(advanceToNextCharacter(characters, newState))
-        },
-        [characters]
-    )
-
-    useEffect(() => {
-        return () => {
-            if (timeoutRef.current) clearTimeout(timeoutRef.current)
-        }
-    }, [])
-
-    const handleSelect = useCallback(
-        (character: Character, index: number) => {
-            if (!state.currentCharacter || isRevealed) return
-            setGuessedIndices(prev => [...prev, index])
-
-            const isCorrect = checkGuess(
-                character.name,
-                state.currentCharacter.name
-            )
-            const nextState = getNextState(state, isCorrect)
-
-            if (isCorrect) {
-                triggerConfetti()
-                setIsRevealed(true)
-                setState(nextState)
-                timeoutRef.current = setTimeout(() => {
-                    setIsRevealed(false)
-                    setGuessedIndices([])
-                    pickNext(nextState)
-                }, 2000)
-            } else {
-                if (nextState.count >= MAX_COUNT) {
-                    setIsRevealed(true)
-                    setState(nextState)
-                    timeoutRef.current = setTimeout(() => {
-                        setIsRevealed(false)
-                        setGuessedIndices([])
-                        const skipped = getSkipState(nextState)
-                        pickNext(skipped)
-                    }, 2000)
-                } else {
-                    setState(nextState)
-                }
-            }
-        },
-        [state, isRevealed, pickNext]
-    )
-
-    const handleSkip = useCallback(() => {
-        setIsRevealed(true)
-        const nextState = getSkipState(state)
-        setState(nextState)
-        timeoutRef.current = setTimeout(() => {
-            setIsRevealed(false)
-            setGuessedIndices([])
-            pickNext(nextState)
-        }, 2000)
-    }, [state, pickNext])
-
-    const displayCount = isRevealed ? MAX_COUNT : state.count
     const hasSidebarAds = useMediaQuery(SIDEBAR_ADS_QUERY)
 
     return (
@@ -184,7 +106,7 @@ const GameContent = ({
                         <button
                             className="absolute right-2 top-2 flex items-center gap-1.5 rounded-xl border border-border/50 bg-background/80 px-3 py-1.5 text-xs font-medium text-muted backdrop-blur-sm transition-opacity hover:opacity-80 disabled:opacity-50"
                             disabled={isRevealed}
-                            onClick={handleSkip}
+                            onClick={skip}
                             type="button">
                             <SkipForward
                                 aria-hidden="true"
@@ -199,7 +121,7 @@ const GameContent = ({
                             characters={characters}
                             disabled={isRevealed}
                             excludeIndices={guessedIndices}
-                            onSelect={handleSelect}
+                            onSelect={select}
                         />
                     </div>
 
