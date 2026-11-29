@@ -6,9 +6,10 @@ export const getRandomCharacter = (
     characters: Character[],
     seenIndices: number[]
 ): null | { character: Character; index: number } => {
+    const seen = new Set(seenIndices)
     const available = characters
         .map((c, i) => ({ c, i }))
-        .filter(({ i }) => !seenIndices.includes(i))
+        .filter(({ i }) => !seen.has(i))
 
     const pick = available[Math.floor(Math.random() * available.length)]
     if (!pick) return null

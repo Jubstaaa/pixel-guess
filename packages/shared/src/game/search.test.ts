@@ -43,6 +43,16 @@ describe('filterCharacters', () => {
         ).toEqual([0, 1])
     })
 
+    test('skips excluded indices with and without a query', () => {
+        expect(
+            filterCharacters(characters, '', [0, 2]).map(r => r.index)
+        ).toEqual([1])
+        expect(filterCharacters(characters, 'sakura', [2])).toEqual([])
+        expect(
+            filterCharacters(characters, 'sa', [1]).map(r => r.index)
+        ).toEqual([2])
+    })
+
     test('treats a query of only punctuation as empty', () => {
         expect(filterCharacters(characters, '  -!', [], 5)).toHaveLength(3)
     })
