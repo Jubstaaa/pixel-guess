@@ -18,3 +18,4 @@ apps/mobile/android
 packages/shared/assets/images/
 .mcp.json
 .claude
+.lighthouseci
