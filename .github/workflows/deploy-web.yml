@@ -38,7 +38,7 @@ jobs:
               with:
                   node-version-file: .node-version
             - run: bun install --frozen-lockfile
-            - run: bun run build --filter=@pixel-guess/web
+            - run: bun run build:web
             - uses: Jubstaaa/deploy-actions/ssh@d635ffd5b122794733a51119d9b2a4cd92805b3c # v3.1.1
               with:
                   host: ${{ secrets.DO_HOST }}

@@ -43,10 +43,11 @@ bun run format:check
 bun run lint
 bun run typecheck
 bun run test     # bun test in packages/shared, Vitest in apps/web
-bun run build --filter=@pixel-guess/web
+bun run build:web
+bun run --cwd apps/web lighthouse   # Lighthouse CI against apps/web/dist (after build:web)
 ```
 
-CI runs all of these in the `check` job, which every pull request needs green before it can merge.
+CI runs all of these in the `check` job, which every pull request needs green before it can merge. Lighthouse CI (`apps/web/lighthouserc.json`) audits the home, how-to-play and about pages and fails below 0.9 for performance, 0.95 for accessibility and best practices, and 1 for SEO; CI runs it through the shared `lighthouse` workflow of deploy-actions, one parallel job per page.
 
 ### Layout
 
