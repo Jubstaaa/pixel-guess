@@ -39,13 +39,13 @@ jobs:
                   node-version-file: .node-version
             - run: bun install --frozen-lockfile
             - run: bun run build:web
-            - uses: Jubstaaa/deploy-actions/ssh@d635ffd5b122794733a51119d9b2a4cd92805b3c # v3.1.1
+            - uses: Jubstaaa/deploy-actions/ssh@c1e9773e588c3ab0488d8118cfce3474cd0d54d2 # v4.0.0
               with:
                   host: ${{ secrets.DO_HOST }}
                   user: ${{ secrets.DO_USER }}
                   key: ${{ secrets.DO_SSH_KEY }}
                   known-hosts: ${{ secrets.DO_KNOWN_HOSTS }}
-            - uses: Jubstaaa/deploy-actions/static@d635ffd5b122794733a51119d9b2a4cd92805b3c # v3.1.1
+            - uses: Jubstaaa/deploy-actions/static@c1e9773e588c3ab0488d8118cfce3474cd0d54d2 # v4.0.0
               with:
                   source-dir: apps/web/dist
                   health-url: https://pixelguessgame.com/
