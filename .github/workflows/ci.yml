@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@f523a09e5fcc321adf5c7c5ede0f888af6592e2a # v3.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@c1e9773e588c3ab0488d8118cfce3474cd0d54d2 # v4.0.0
         with:
             build: false
             node-version-file: .node-version
@@ -48,7 +48,7 @@ jobs:
                   fi
 
     lighthouse:
-        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@f523a09e5fcc321adf5c7c5ede0f888af6592e2a # v3.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@c1e9773e588c3ab0488d8118cfce3474cd0d54d2 # v4.0.0
         with:
             node-version-file: .node-version
             app-directory: apps/web
@@ -56,13 +56,11 @@ jobs:
             output-path: apps/web/dist
 
     check:
+        if: always()
         needs: [gate, web, lighthouse]
-        if: ${{ !cancelled() }}
         runs-on: ubuntu-latest
-        timeout-minutes: 5
+        timeout-minutes: 2
         steps:
-            - env:
-                  GATE_RESULT: ${{ needs.gate.result }}
-                  WEB_RESULT: ${{ needs.web.result }}
-                  LIGHTHOUSE_RESULT: ${{ needs.lighthouse.result }}
-              run: test "$GATE_RESULT" = success && test "$WEB_RESULT" = success && test "$LIGHTHOUSE_RESULT" = success
+            - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
+              with:
+                  jobs: ${{ toJSON(needs) }}
