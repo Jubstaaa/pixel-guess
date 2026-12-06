@@ -55,9 +55,16 @@ jobs:
             build-script: build:web
             output-path: apps/web/dist
 
+    visual:
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-visual.yml@1dcf2e36708c4df814748ddbdec76d06e2617975 # v4.3.1
+        with:
+            node-version-file: .node-version
+            app-directory: apps/web
+            build-script: build:web
+
     check:
         if: always()
-        needs: [gate, web, lighthouse]
+        needs: [gate, web, lighthouse, visual]
         runs-on: ubuntu-latest
         timeout-minutes: 2
         steps:
