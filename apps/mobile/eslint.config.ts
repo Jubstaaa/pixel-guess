@@ -7,4 +7,17 @@ export default defineConfig([
         files: ['**/*.{ts,tsx}'],
         rules: { '@typescript-eslint/no-require-imports': 'off' },
     },
+    {
+        files: ['app/_layout.tsx'],
+        rules: {
+            'react-refresh/only-export-components': [
+                'error',
+                {
+                    allowCompoundComponents: true,
+                    allowConstantExport: true,
+                    extraHOCs: ['wrap'],
+                },
+            ],
+        },
+    },
 ])

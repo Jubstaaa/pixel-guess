@@ -14,7 +14,9 @@
     },
     "dependencies": {
         "@ctrl/react-adsense": "^3.0.0",
+        "@jubstaa/glitchtip": "^1.0.1",
         "@pixel-guess/shared": "workspace:*",
+        "@sentry/react": "^11.23.0",
         "canvas-confetti": "^1.9.3",
         "lucide-react": "^1.76.0",
         "react": "19.3.1",

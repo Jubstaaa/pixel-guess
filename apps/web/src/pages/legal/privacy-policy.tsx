@@ -32,6 +32,17 @@ export const PrivacyPolicyPage = () => (
             </Paragraph>
         </Section>
 
+        <Section title="Error Reports">
+            <Paragraph>
+                When the website or the app hits an error, an error report goes
+                to our own self-hosted error tracker (GlitchTip): the error
+                message and where in the code it happened, the page or screen,
+                and the browser or device model and operating system version.
+                Reports carry no IP address, advertising identifier, cookies or
+                account data, and are used only to fix bugs.
+            </Paragraph>
+        </Section>
+
         <Section title="Third-Party Services">
             <Paragraph>
                 Our website may contain links to third-party websites. We are

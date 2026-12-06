@@ -20,7 +20,8 @@
             "autoIncrement": true,
             "distribution": "store",
             "env": {
-                "EXPO_NO_DOCTOR": "1"
+                "EXPO_NO_DOCTOR": "1",
+                "SENTRY_DISABLE_AUTO_UPLOAD": "true"
             }
         }
     },
