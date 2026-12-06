@@ -23,7 +23,7 @@
         ]
     },
     "dependencies": {
-        "@jubstaa/glitchtip": "^1.0.0",
+        "@jubstaa/glitchtip": "^1.0.1",
         "@pixel-guess/shared": "workspace:*",
         "@sentry/react-native": "~8.28.1",
         "@shopify/react-native-skia": "2.14.0",
