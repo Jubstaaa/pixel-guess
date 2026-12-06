@@ -15,10 +15,17 @@
         "web": "expo start --web"
     },
     "jest": {
-        "preset": "jest-expo"
+        "preset": "jest-expo",
+        "transformIgnorePatterns": [
+            "/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|@jubstaa/glitchtip|native-base|standard-navigation))",
+            "/node_modules/react-native-reanimated/plugin/",
+            "/node_modules/@react-native/babel-preset/"
+        ]
     },
     "dependencies": {
+        "@jubstaa/glitchtip": "^1.0.0",
         "@pixel-guess/shared": "workspace:*",
+        "@sentry/react-native": "~8.28.1",
         "@shopify/react-native-skia": "2.14.0",
         "expo": "~58.1.1",
         "expo-constants": "~58.0.16",

@@ -90,6 +90,14 @@ bunx expo export --platform ios --platform android --platform web
 
 Then read that SDK's changelog for breaking changes. The workspace installs with Bun's hoisted linker (`bunfig.toml`): the isolated linker installs the Expo packages that peer on each other more than once, and expo-doctor rejects duplicate native modules.
 
+## Error reporting
+
+Both apps report errors to the self-hosted GlitchTip (project `pixel-guess`) with the shared privacy options of [`@jubstaa/glitchtip`](https://www.npmjs.com/package/@jubstaa/glitchtip): no IP, user, cookies, request details or breadcrumbs, no sessions or tracing. Without a DSN nothing is sent.
+
+- **Web:** `@sentry/react`, initialised in `apps/web/src/main.tsx` from `VITE_GLITCHTIP_DSN`, which `deploy-web.yml` reads from the repository variable; `release` is the commit SHA.
+- **Mobile:** `@sentry/react-native` with its Expo config plugin, initialised in `apps/mobile/app/_layout.tsx` from `EXPO_PUBLIC_GLITCHTIP_DSN`, an EAS environment variable of the `production` environment. `SENTRY_DISABLE_AUTO_UPLOAD` keeps EAS builds from uploading source maps, which GlitchTip does not need for these reports.
+- The store privacy answers list crash data and diagnostics (App Store privacy label, Play Data safety); keep them in step when what is sent changes.
+
 ## Deployment
 
 Pushes to `main` that touch the web app or the shared package run `deploy-web.yml`. It first runs the full CI check, then builds `apps/web/dist` and releases it atomically to the droplet's static `pixelguess` site behind Caddy and Cloudflare. If the site doesn't answer afterwards, the deploy switches back to the previous release. The mobile app ships separately through EAS.

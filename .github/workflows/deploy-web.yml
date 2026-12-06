@@ -39,6 +39,9 @@ jobs:
                   node-version-file: .node-version
             - run: bun install --frozen-lockfile
             - run: bun run build:web
+              env:
+                  VITE_GLITCHTIP_DSN: ${{ vars.VITE_GLITCHTIP_DSN }}
+                  VITE_GIT_SHA: ${{ github.sha }}
             - uses: Jubstaaa/deploy-actions/ssh@c1e9773e588c3ab0488d8118cfce3474cd0d54d2 # v4.0.0
               with:
                   host: ${{ secrets.DO_HOST }}
