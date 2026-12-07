@@ -1,5 +1,5 @@
 import { categories } from '@pixel-guess/shared'
-import { ScrollView, View } from 'react-native'
+import { Text as NativeText, ScrollView, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { CategoryCard } from '@/components/category-card/category-card'
@@ -33,7 +33,7 @@ const HomeScreen = () => {
                     />
                     <Text className="text-[48px] font-[900] tracking-[-2px] text-foreground">
                         Pixel
-                        <Text className="text-primary"> Guess</Text>
+                        <NativeText className="text-primary"> Guess</NativeText>
                     </Text>
                     <Text className="mt-2 max-w-[280px] text-center text-[14px] leading-[21px] text-muted-foreground">
                         Pick a category and guess the hidden character pixel by
