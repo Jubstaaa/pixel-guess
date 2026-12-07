@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Alert, Text, TouchableOpacity } from 'react-native'
+import { Alert } from 'react-native'
 
+import { Button } from '@/components/ui/button'
+import { Text } from '@/components/ui/text'
 import { initializeAds, showPrivacyOptions } from '@/lib/ads'
 
 export const PrivacyOptionsLink = () => {
@@ -30,14 +32,13 @@ export const PrivacyOptionsLink = () => {
     if (!isRequired) return null
 
     return (
-        <TouchableOpacity
-            accessibilityRole="button"
-            activeOpacity={0.7}
-            className="mt-8 self-center px-4 py-3"
-            onPress={handlePress}>
-            <Text className="text-[13px] text-muted underline">
+        <Button
+            className="mt-8 h-auto self-center px-4 py-3"
+            onPress={handlePress}
+            variant="link">
+            <Text className="text-[13px] text-muted-foreground underline">
                 Privacy options
             </Text>
-        </TouchableOpacity>
+        </Button>
     )
 }

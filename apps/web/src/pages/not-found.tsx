@@ -12,7 +12,7 @@ export const NotFoundPage = () => (
             <p className="mt-4 text-[18px] font-semibold text-foreground">
                 Page not found
             </p>
-            <p className="mt-2 text-[14px] text-muted">
+            <p className="mt-2 text-[14px] text-muted-foreground">
                 The page you're looking for doesn't exist or has been moved.
             </p>
             <Link

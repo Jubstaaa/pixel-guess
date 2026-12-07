@@ -4,8 +4,11 @@ import { COLORS, getImageUrl } from '@pixel-guess/shared'
 import { useRouter } from 'expo-router'
 import { ChevronLeft } from 'lucide-react-native'
 import { useCallback } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { View } from 'react-native'
 
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Text } from '@/components/ui/text'
 import { Image } from '@/lib/image'
 
 interface HeaderProps {
@@ -19,14 +22,16 @@ export const Header = ({ category }: HeaderProps) => {
     }, [router])
 
     return (
-        <View className="flex-row items-center justify-between rounded-2xl border border-border bg-surface px-3 py-3">
+        <Card className="flex-row items-center justify-between gap-0 rounded-2xl px-3 py-3 shadow-none">
             <View className="flex-1 flex-row items-center gap-3">
-                <TouchableOpacity
-                    activeOpacity={0.7}
-                    className="rounded-xl border border-border bg-surface-hover p-2"
-                    onPress={handleBack}>
+                <Button
+                    accessibilityLabel="Back"
+                    className="h-auto w-auto rounded-xl border border-border bg-surface-hover p-2"
+                    onPress={handleBack}
+                    size="icon"
+                    variant="ghost">
                     <ChevronLeft color={COLORS.foreground} size={18} />
-                </TouchableOpacity>
+                </Button>
                 <View className="rounded-xl bg-primary/10 p-2">
                     <Image
                         contentFit="contain"
@@ -40,6 +45,6 @@ export const Header = ({ category }: HeaderProps) => {
                     {category.name}
                 </Text>
             </View>
-        </View>
+        </Card>
     )
 }

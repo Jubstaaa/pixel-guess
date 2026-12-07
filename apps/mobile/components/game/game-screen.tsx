@@ -1,6 +1,8 @@
 import { charactersByCategory } from '@pixel-guess/shared'
 import { useLocalSearchParams } from 'expo-router'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
+
+import { Text } from '@/components/ui/text'
 
 import { Game } from './game'
 
@@ -14,7 +16,7 @@ export const GameScreen = ({ levelType }: GameScreenProps) => {
     if (!categorySlug || !charactersByCategory[categorySlug]) {
         return (
             <View className="flex-1 items-center justify-center bg-background">
-                <Text className="text-[16px] text-muted">
+                <Text className="text-[16px] text-muted-foreground">
                     Category not found.
                 </Text>
             </View>

@@ -4,5 +4,8 @@
         "@typescript/native",
         "eslint-plugin-jsx-a11y",
         "expo-updates"
-    ]
+    ],
+    "ignoreIssues": {
+        "apps/mobile/components/ui/**": ["exports", "types"]
+    }
 }

@@ -84,7 +84,7 @@ const GameContent = ({
                             imageUrl={state.currentCharacter?.imageUrl ?? null}
                         />
                         <button
-                            className="absolute right-2 top-2 flex items-center gap-1.5 rounded-xl border border-border/50 bg-background/80 px-3 py-1.5 text-xs font-medium text-muted backdrop-blur-sm transition-opacity hover:opacity-80 disabled:opacity-50"
+                            className="absolute right-2 top-2 flex items-center gap-1.5 rounded-xl border border-border/50 bg-background/80 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur-sm transition-opacity hover:opacity-80 disabled:opacity-50"
                             disabled={isRevealed}
                             onClick={skip}
                             type="button">

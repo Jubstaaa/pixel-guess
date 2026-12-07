@@ -1,15 +1,34 @@
+const BLACK = '#000000'
+const WHITE = '#ffffff'
+const AMBER = '#f59e0b'
+const RED = '#f31260'
+const LINE = '#222222'
+const RAISED = '#111111'
+const HOVER = '#1a1a1a'
+
 export const COLORS = {
-    background: '#000000',
-    border: '#222222',
-    danger: '#f31260',
-    foreground: '#ffffff',
-    muted: '#888888',
-    mutedForeground: '#666666',
-    primary: '#f59e0b',
-    primaryForeground: '#ffffff',
+    accent: HOVER,
+    accentForeground: WHITE,
+    background: BLACK,
+    border: LINE,
+    card: RAISED,
+    cardForeground: WHITE,
+    danger: RED,
+    destructive: RED,
+    foreground: WHITE,
+    input: LINE,
+    muted: HOVER,
+    mutedForeground: '#888888',
+    popover: RAISED,
+    popoverForeground: WHITE,
+    primary: AMBER,
+    primaryForeground: WHITE,
+    ring: AMBER,
+    secondary: HOVER,
+    secondaryForeground: WHITE,
     success: '#17c964',
-    surface: '#111111',
-    surfaceHover: '#1a1a1a',
+    surface: RAISED,
+    surfaceHover: HOVER,
     warning: '#f5a524',
 } as const
 

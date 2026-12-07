@@ -19,7 +19,7 @@ export const Footer = () => (
                         PIXEL GUESS
                     </span>
                     <span className="text-border">|</span>
-                    <span className="text-[13px] text-muted">
+                    <span className="text-[13px] text-muted-foreground">
                         Made by{' '}
                         <a
                             className="text-foreground underline underline-offset-2"
@@ -30,28 +30,28 @@ export const Footer = () => (
                         </a>
                     </span>
                 </div>
-                <p className="text-[12px] text-muted">
+                <p className="text-[12px] text-muted-foreground">
                     &copy; {new Date().getFullYear()} Pixel Guess. All rights
                     reserved.
                 </p>
                 <div className="flex items-center gap-3">
                     <Link
-                        className="text-[12px] text-muted transition-colors hover:text-foreground"
+                        className="text-[12px] text-muted-foreground transition-colors hover:text-foreground"
                         to="/about">
                         About
                     </Link>
                     <Link
-                        className="text-[12px] text-muted transition-colors hover:text-foreground"
+                        className="text-[12px] text-muted-foreground transition-colors hover:text-foreground"
                         to="/how-to-play">
                         How to Play
                     </Link>
                     <Link
-                        className="text-[12px] text-muted transition-colors hover:text-foreground"
+                        className="text-[12px] text-muted-foreground transition-colors hover:text-foreground"
                         to="/privacy-policy">
                         Privacy Policy
                     </Link>
                     <Link
-                        className="text-[12px] text-muted transition-colors hover:text-foreground"
+                        className="text-[12px] text-muted-foreground transition-colors hover:text-foreground"
                         to="/terms-of-service">
                         Terms
                     </Link>
@@ -74,12 +74,12 @@ export const Footer = () => (
                 <div className="flex items-center gap-2">
                     <a
                         aria-label="Email"
-                        className="flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-[13px] text-muted transition-colors hover:border-primary/50 hover:text-foreground"
+                        className="flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-[13px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
                         href={`mailto:${CONTACT_EMAIL}`}>
                         <Mail aria-hidden="true" className="h-4 w-4" />
                     </a>
                     <a
-                        className="flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-[13px] text-muted transition-colors hover:border-primary/50 hover:text-foreground"
+                        className="flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-[13px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
                         href="https://buymeacoffee.com/jubstaa"
                         rel="noopener noreferrer"
                         target="_blank">

@@ -39,7 +39,7 @@ const HomeHero = () => (
         <h1 className="mb-2 text-[48px] font-[900] tracking-[-2px] text-foreground">
             Pixel<span className="text-primary"> Guess</span>
         </h1>
-        <p className="mx-auto mt-2 max-w-[320px] text-[14px] leading-[21px] text-muted">
+        <p className="mx-auto mt-2 max-w-[320px] text-[14px] leading-[21px] text-muted-foreground">
             The free image guessing game. Pick a category, guess the hidden
             image pixel by pixel, in as few guesses as you can!
         </p>
@@ -77,7 +77,7 @@ const CategoryGrid = () => (
 )
 
 const AboutGame = () => (
-    <div className="mt-16 space-y-8 text-[15px] leading-relaxed text-muted">
+    <div className="mt-16 space-y-8 text-[15px] leading-relaxed text-muted-foreground">
         <div>
             <h2 className="mb-3 text-xl font-bold text-foreground">
                 What is Pixel Guess?

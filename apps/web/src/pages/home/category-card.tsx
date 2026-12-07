@@ -36,7 +36,7 @@ export const CategoryCard = ({ item }: CategoryCardProps) => (
                     </Link>
                 </div>
             </div>
-            <span className="text-[13px] text-muted">
+            <span className="text-[13px] text-muted-foreground">
                 {item.characterCount}
             </span>
         </div>

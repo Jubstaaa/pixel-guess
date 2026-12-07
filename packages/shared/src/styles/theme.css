@@ -1,13 +1,24 @@
 /* Generated from src/theme/colors.ts by `bun run generate:theme`. */
 @theme {
+    --color-accent: #1a1a1a;
+    --color-accent-foreground: #ffffff;
     --color-background: #000000;
     --color-border: #222222;
+    --color-card: #111111;
+    --color-card-foreground: #ffffff;
     --color-danger: #f31260;
+    --color-destructive: #f31260;
     --color-foreground: #ffffff;
-    --color-muted: #888888;
-    --color-muted-foreground: #666666;
+    --color-input: #222222;
+    --color-muted: #1a1a1a;
+    --color-muted-foreground: #888888;
+    --color-popover: #111111;
+    --color-popover-foreground: #ffffff;
     --color-primary: #f59e0b;
     --color-primary-foreground: #ffffff;
+    --color-ring: #f59e0b;
+    --color-secondary: #1a1a1a;
+    --color-secondary-foreground: #ffffff;
     --color-success: #17c964;
     --color-surface: #111111;
     --color-surface-hover: #1a1a1a;
