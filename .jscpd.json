@@ -9,7 +9,8 @@
         "**/node_modules/**",
         "**/.expo/**",
         "**/src/data/**",
-        "**/bun.lock"
+        "**/bun.lock",
+        "**/components/ui/**"
     ],
     "path": ["apps/web/src", "apps/mobile", "packages/shared"]
 }

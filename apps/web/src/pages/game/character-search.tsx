@@ -142,7 +142,7 @@ function SearchInput({
             aria-controls={listboxId}
             aria-expanded={expanded}
             autoComplete="off"
-            className="h-14 w-full rounded-2xl border border-border bg-surface pl-12 pr-4 text-[16px] text-foreground placeholder-muted focus:border-primary/50 focus:ring-4 focus:ring-primary/10 transition-all outline-none disabled:opacity-50"
+            className="h-14 w-full rounded-2xl border border-border bg-surface pl-12 pr-4 text-[16px] text-foreground placeholder-muted-foreground focus:border-primary/50 focus:ring-4 focus:ring-primary/10 transition-all outline-none disabled:opacity-50"
             disabled={disabled}
             id={inputId}
             onChange={e => {
@@ -250,7 +250,7 @@ export const CharacterSearch = ({
                 Guess the character
             </label>
             <div className="relative group">
-                <div className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted transition-colors group-focus-within:text-primary">
+                <div className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary">
                     <Search aria-hidden="true" className="h-5 w-5" />
                 </div>
                 <SearchInput

@@ -17,7 +17,7 @@
     "jest": {
         "preset": "jest-expo",
         "transformIgnorePatterns": [
-            "/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|@jubstaa/glitchtip|native-base|standard-navigation))",
+            "/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|@jubstaa/glitchtip|@rn-primitives|native-base|standard-navigation))",
             "/node_modules/react-native-reanimated/plugin/",
             "/node_modules/@react-native/babel-preset/"
         ]
@@ -25,8 +25,12 @@
     "dependencies": {
         "@jubstaa/glitchtip": "^1.0.1",
         "@pixel-guess/shared": "workspace:*",
+        "@rn-primitives/separator": "^1.5.2",
+        "@rn-primitives/slot": "^1.5.2",
         "@sentry/react-native": "~8.28.1",
         "@shopify/react-native-skia": "2.14.0",
+        "class-variance-authority": "^0.7.1",
+        "clsx": "^2.1.1",
         "expo": "~58.1.1",
         "expo-constants": "~58.0.16",
         "expo-image": "~58.0.19",
@@ -48,6 +52,7 @@
         "react-native-svg": "15.16.0",
         "react-native-web": "^0.21.2",
         "react-native-worklets": "0.13.0",
+        "tailwind-merge": "^3.7.3",
         "tailwindcss": "^4.2.1",
         "uniwind": "^1.14.0"
     },

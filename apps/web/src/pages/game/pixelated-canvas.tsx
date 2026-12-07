@@ -34,7 +34,7 @@ export const PixelatedCanvas = ({
                 <div
                     className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-surface px-6 text-center"
                     role="alert">
-                    <p className="text-sm text-muted">
+                    <p className="text-sm text-muted-foreground">
                         This image could not be loaded.
                     </p>
                     <button

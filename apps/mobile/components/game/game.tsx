@@ -22,13 +22,14 @@ import {
     KeyboardAvoidingView,
     Platform,
     Pressable,
-    Text,
-    TextInput,
-    TouchableOpacity,
     View,
 } from 'react-native'
 import ConfettiCannon from 'react-native-confetti-cannon'
 
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Text } from '@/components/ui/text'
 import { useInterstitialAd } from '@/hooks/use-interstitial-ad'
 
 import { PixelatedImage } from '../pixelated-image/pixelated-image'
@@ -101,7 +102,7 @@ function ImagePanel({
     onSkip,
 }: ImagePanelProps) {
     return (
-        <View className="relative overflow-hidden rounded-3xl border border-border bg-surface shadow-2xl">
+        <Card className="relative gap-0 overflow-hidden rounded-3xl py-0 shadow-2xl">
             <PixelatedImage
                 count={displayCount}
                 imageType={imageType}
@@ -110,15 +111,17 @@ function ImagePanel({
                 levelType={levelType}
                 size={320}
             />
-            <TouchableOpacity
-                activeOpacity={0.7}
-                className="absolute right-3 top-3 flex-row items-center gap-1.5 rounded-xl border border-border/50 bg-background/80 px-3 py-1.5"
+            <Button
+                className="absolute right-3 top-3 h-auto gap-1.5 rounded-xl border border-border/50 bg-background/80 px-3 py-1.5 opacity-100"
                 disabled={isRevealed}
-                onPress={onSkip}>
-                <SkipForward color={COLORS.muted} size={14} />
-                <Text className="text-xs font-medium text-muted">Skip</Text>
-            </TouchableOpacity>
-        </View>
+                onPress={onSkip}
+                variant="ghost">
+                <SkipForward color={COLORS.mutedForeground} size={14} />
+                <Text className="text-xs font-medium text-muted-foreground">
+                    Skip
+                </Text>
+            </Button>
+        </Card>
     )
 }
 
@@ -129,15 +132,15 @@ function SearchField({
     value,
 }: SearchFieldProps) {
     return (
-        <TextInput
+        <Input
             autoCapitalize="none"
             autoCorrect={false}
-            className="h-[56px] w-full rounded-2xl border border-border bg-surface px-5 text-[16px] text-foreground"
+            className="h-[56px] rounded-2xl border-border bg-surface px-5 text-[16px] opacity-100 shadow-none"
             editable={editable}
             onChangeText={onChangeText}
             onFocus={onFocus}
             placeholder="Search character..."
-            placeholderTextColor={COLORS.muted}
+            placeholderTextColor={COLORS.mutedForeground}
             value={value}
         />
     )

@@ -61,7 +61,7 @@ const DifficultyCard = ({
 }) => (
     <div className="rounded-xl border border-border bg-surface p-4">
         <h3 className={`mb-2 font-bold ${titleClassName}`}>{title}</h3>
-        <ul className="list-inside list-disc space-y-1 text-[15px] text-muted">
+        <ul className="list-inside list-disc space-y-1 text-[15px] text-muted-foreground">
             {children}
         </ul>
     </div>
@@ -69,7 +69,7 @@ const DifficultyCard = ({
 
 const BasicRules = () => (
     <Section title="Basic Rules">
-        <ol className="mb-6 list-inside list-decimal space-y-3 text-[15px] leading-relaxed text-muted">
+        <ol className="mb-6 list-inside list-decimal space-y-3 text-[15px] leading-relaxed text-muted-foreground">
             <li>
                 <Lead>Choose a category</Lead> — Pick from {categories.length}{' '}
                 categories including anime characters, game heroes, movie
@@ -161,7 +161,9 @@ const Faq = () => (
                     <h3 className="mb-1 font-bold text-foreground">
                         {question}
                     </h3>
-                    <p className="text-[15px] text-muted">{answer}</p>
+                    <p className="text-[15px] text-muted-foreground">
+                        {answer}
+                    </p>
                 </div>
             ))}
         </div>

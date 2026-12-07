@@ -38,7 +38,7 @@ export const AdSlot = ({
         <aside
             aria-label="Advertisement"
             className={`flex flex-col items-center justify-center gap-1 ${className}`}>
-            <span className="text-[11px] leading-none uppercase tracking-wide text-muted">
+            <span className="text-[11px] leading-none uppercase tracking-wide text-muted-foreground">
                 Advertisement
             </span>
             {}

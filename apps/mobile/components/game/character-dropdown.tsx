@@ -2,8 +2,11 @@ import type { Character } from '@pixel-guess/shared'
 
 import { getImageUrl } from '@pixel-guess/shared'
 import React from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
 
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Separator } from '@/components/ui/separator'
+import { Text } from '@/components/ui/text'
 import { Image } from '@/lib/image'
 
 interface CharacterDropdownProps {
@@ -18,8 +21,8 @@ export const CharacterDropdown = ({
     if (characters.length === 0) return null
 
     return (
-        <View
-            className="absolute bottom-full left-0 right-0 z-20 mb-2 overflow-hidden rounded-2xl border border-border bg-surface"
+        <Card
+            className="absolute bottom-full left-0 right-0 z-20 mb-2 gap-0 overflow-hidden rounded-2xl py-0"
             style={{
                 elevation: 8,
                 shadowColor: '#000',
@@ -29,11 +32,12 @@ export const CharacterDropdown = ({
             }}>
             {characters.map(({ character, index }, i) => (
                 <React.Fragment key={index}>
-                    <TouchableOpacity
-                        className="flex-row items-center gap-3 px-4 py-3.5"
+                    <Button
+                        className="h-auto justify-start gap-3 rounded-none px-4 py-3.5"
                         onPress={() => {
                             onSelect(character, index)
-                        }}>
+                        }}
+                        variant="ghost">
                         <Image
                             contentFit="cover"
                             source={getImageUrl(character.imageUrl)}
@@ -42,12 +46,12 @@ export const CharacterDropdown = ({
                         <Text className="text-[15px] font-medium text-foreground">
                             {character.name}
                         </Text>
-                    </TouchableOpacity>
+                    </Button>
                     {i < characters.length - 1 && (
-                        <View className="border-b border-border/50" />
+                        <Separator className="bg-border/50" />
                     )}
                 </React.Fragment>
             ))}
-        </View>
+        </Card>
     )
 }

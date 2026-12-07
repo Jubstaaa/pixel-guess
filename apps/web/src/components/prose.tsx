@@ -68,7 +68,7 @@ export const MailLink = () => (
 
 export const Paragraph = ({ children, gap = 'normal' }: ParagraphProps) => (
     <p
-        className={`${gap === 'small' ? 'mb-4' : 'mb-6'} text-[15px] leading-relaxed text-muted`}>
+        className={`${gap === 'small' ? 'mb-4' : 'mb-6'} text-[15px] leading-relaxed text-muted-foreground`}>
         {children}
     </p>
 )
@@ -81,7 +81,7 @@ export const Section = ({ children, title }: SectionProps) => (
 )
 
 export const UnorderedList = ({ children }: { children: ReactNode }) => (
-    <ul className="mb-6 list-inside list-disc space-y-2 text-[15px] leading-relaxed text-muted">
+    <ul className="mb-6 list-inside list-disc space-y-2 text-[15px] leading-relaxed text-muted-foreground">
         {children}
     </ul>
 )
