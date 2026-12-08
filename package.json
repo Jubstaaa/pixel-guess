@@ -26,7 +26,8 @@
         "knip": "knip",
         "lint": "turbo run lint",
         "test": "turbo run test",
-        "typecheck": "turbo run type-check"
+        "typecheck": "turbo run type-check",
+        "verify": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run knip && bun run jscpd && bun run depcruise && bun run build"
     },
     "devDependencies": {
         "@jubstaa/config": "^3.19.0",
@@ -38,6 +39,7 @@
         "eslint-plugin-react-refresh": "^0.5.0",
         "jscpd": "^5.4.3",
         "knip": "^6.46.1",
+        "lefthook": "^2.3.2",
         "prettier": "^3.10.1",
         "turbo": "^2.11.13",
         "typescript": "npm:@typescript/typescript6@^6.0.2"
@@ -45,5 +47,8 @@
     "packageManager": "bun@1.4.5",
     "engines": {
         "node": ">=26"
-    }
+    },
+    "trustedDependencies": [
+        "lefthook"
+    ]
 }
