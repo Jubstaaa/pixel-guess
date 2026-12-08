@@ -42,13 +42,13 @@ jobs:
               env:
                   VITE_GLITCHTIP_DSN: ${{ vars.VITE_GLITCHTIP_DSN }}
                   VITE_GIT_SHA: ${{ github.sha }}
-            - uses: Jubstaaa/deploy-actions/ssh@e36bf09109fff85c36fce6cb92fadce51d5adacc # v4.8.0
+            - uses: Jubstaaa/deploy-actions/ssh@5e150264384c1658b750b02ae6e191ee8c8cf92f # v4.9.1
               with:
                   host: ${{ secrets.DO_HOST }}
                   user: ${{ secrets.DO_USER }}
                   key: ${{ secrets.DO_SSH_KEY }}
                   known-hosts: ${{ secrets.DO_KNOWN_HOSTS }}
-            - uses: Jubstaaa/deploy-actions/static@e36bf09109fff85c36fce6cb92fadce51d5adacc # v4.8.0
+            - uses: Jubstaaa/deploy-actions/static@5e150264384c1658b750b02ae6e191ee8c8cf92f # v4.9.1
               with:
                   source-dir: apps/web/dist
                   health-url: https://pixelguessgame.com/
