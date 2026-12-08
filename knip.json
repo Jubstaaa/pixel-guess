@@ -1,10 +1,6 @@
 {
     "$schema": "https://unpkg.com/knip@6/schema.json",
-    "ignoreDependencies": [
-        "@typescript/native",
-        "eslint-plugin-jsx-a11y",
-        "expo-updates"
-    ],
+    "ignoreDependencies": ["@typescript/native", "eslint-plugin-jsx-a11y"],
     "ignoreIssues": {
         "apps/mobile/components/ui/**": ["exports", "types"],
         "apps/web/src/components/ui/**": ["exports", "types"]
