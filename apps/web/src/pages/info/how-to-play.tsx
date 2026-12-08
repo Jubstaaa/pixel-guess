@@ -12,6 +12,8 @@ import {
     Section,
     UnorderedList,
 } from '@/components/prose'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
 import { APP_STORE_URL, GITHUB_URL } from '@/site'
 
 interface Faq {
@@ -59,12 +61,12 @@ const DifficultyCard = ({
     title: string
     titleClassName: string
 }) => (
-    <div className="rounded-xl border border-border bg-surface p-4">
+    <Card className="gap-0 rounded-xl bg-surface p-4">
         <h3 className={`mb-2 font-bold ${titleClassName}`}>{title}</h3>
         <ul className="list-inside list-disc space-y-1 text-[15px] text-muted-foreground">
             {children}
         </ul>
-    </div>
+    </Card>
 )
 
 const BasicRules = () => (
@@ -197,11 +199,9 @@ export const HowToPlayPage = () => (
         <Faq />
 
         <div className="mt-8 text-center">
-            <Link
-                className="inline-block rounded-xl bg-primary px-8 py-3 font-bold text-background transition-opacity hover:opacity-90"
-                to="/">
-                Start Playing Now
-            </Link>
+            <Button asChild className="rounded-xl px-8 font-bold" size="lg">
+                <Link to="/">Start Playing Now</Link>
+            </Button>
         </div>
     </ContentPage>
 )

@@ -22,8 +22,10 @@ export default defineConfig({
                     include: [
                         '@ctrl/react-adsense',
                         '@testing-library/react',
+                        'cmdk',
                         'lucide-react',
                         'react-intersection-observer',
+                        'radix-ui',
                         'react-router',
                     ],
                 },

@@ -13,6 +13,8 @@ import { Link, Navigate, useParams } from 'react-router'
 import { adPlacements } from '@/ads/ad-placements'
 import { AdSlot } from '@/ads/ad-slot'
 import { useMediaQuery } from '@/ads/use-media-query'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
 
 import { CharacterSearch } from './character-search'
 import { triggerConfetti } from './confetti'
@@ -83,17 +85,16 @@ const GameContent = ({
                             imageType={category.imageType}
                             imageUrl={state.currentCharacter?.imageUrl ?? null}
                         />
-                        <button
-                            className="absolute right-2 top-2 flex items-center gap-1.5 rounded-xl border border-border/50 bg-background/80 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur-sm transition-opacity hover:opacity-80 disabled:opacity-50"
+                        <Button
+                            className="absolute top-2 right-2 rounded-xl border-border/50 bg-background/80 text-xs text-muted-foreground backdrop-blur-sm"
                             disabled={isRevealed}
                             onClick={skip}
-                            type="button">
-                            <SkipForward
-                                aria-hidden="true"
-                                className="h-3.5 w-3.5"
-                            />
+                            size="sm"
+                            type="button"
+                            variant="outline">
+                            <SkipForward aria-hidden="true" />
                             Skip
-                        </button>
+                        </Button>
                     </div>
 
                     <div className="w-full">
@@ -119,16 +120,16 @@ const GameContent = ({
 }
 
 const CategoryHeader = ({ category }: { category: Category }) => (
-    <div className="flex w-full items-center gap-3 rounded-2xl border border-border bg-surface px-3 py-3">
-        <Link
-            aria-label="Back to categories"
-            className="rounded-xl border border-border bg-surface-hover p-2 transition-opacity hover:opacity-80"
-            to="/">
-            <ChevronLeft
-                aria-hidden="true"
-                className="h-[18px] w-[18px] text-foreground"
-            />
-        </Link>
+    <Card className="w-full flex-row items-center gap-3 rounded-2xl bg-surface p-3">
+        <Button
+            asChild
+            className="rounded-xl bg-surface-hover"
+            size="icon"
+            variant="outline">
+            <Link aria-label="Back to categories" to="/">
+                <ChevronLeft aria-hidden="true" className="size-[18px]" />
+            </Link>
+        </Button>
         <img
             alt=""
             className="h-[22px] w-[22px] rounded-lg object-contain"
@@ -139,7 +140,7 @@ const CategoryHeader = ({ category }: { category: Category }) => (
         <span className="flex-1 truncate text-[14px] font-semibold text-foreground">
             {category.name}
         </span>
-    </div>
+    </Card>
 )
 
 const SidebarAds = () => (

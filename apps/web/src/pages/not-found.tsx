@@ -1,5 +1,7 @@
 import { Link } from 'react-router'
 
+import { Button } from '@/components/ui/button'
+
 export const NotFoundPage = () => (
     <>
         <title>404 - Page Not Found | Pixel Guess</title>
@@ -15,11 +17,9 @@ export const NotFoundPage = () => (
             <p className="mt-2 text-[14px] text-muted-foreground">
                 The page you're looking for doesn't exist or has been moved.
             </p>
-            <Link
-                className="mt-8 rounded-xl bg-primary px-6 py-3 text-[14px] font-semibold text-background transition-opacity hover:opacity-90"
-                to="/">
-                Back to Home
-            </Link>
+            <Button asChild className="mt-8 rounded-xl" size="lg">
+                <Link to="/">Back to Home</Link>
+            </Button>
         </div>
     </>
 )
