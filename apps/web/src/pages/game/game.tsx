@@ -3,7 +3,7 @@ import type { Category, Character, Difficulty } from '@pixel-guess/shared'
 import {
     categories,
     charactersByCategory,
-    getImageUrl,
+    getImagePath,
     useGameRound,
 } from '@pixel-guess/shared'
 import { ChevronLeft, SkipForward } from 'lucide-react'
@@ -134,7 +134,7 @@ const CategoryHeader = ({ category }: { category: Category }) => (
             alt=""
             className="h-[22px] w-[22px] rounded-lg object-contain"
             height={22}
-            src={getImageUrl(category.icon)}
+            src={getImagePath(category.icon)}
             width={22}
         />
         <span className="flex-1 truncate text-[14px] font-semibold text-foreground">

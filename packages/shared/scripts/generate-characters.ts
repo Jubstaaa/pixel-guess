@@ -42,7 +42,7 @@ import { fetchValorant } from './sources/valorant'
 
 const OUT_DIR = join(import.meta.dir, '../src/data/characters')
 
-const IMAGES_DIR = join(import.meta.dir, '../assets/images')
+const IMAGES_DIR = join(import.meta.dir, '../../../apps/web/public/game-images')
 const FRESH = process.argv.includes('--fresh')
 
 const MAX_IMAGE_SIZE = 400
@@ -226,7 +226,6 @@ async function main() {
     writeCategoryModules(moduleEntries)
 
     console.log('\nDone!')
-    console.log('Run `bun run sync:images` to publish the images to the CDN.')
 }
 
 function prepareImageDirs(results: CategoryResult[]) {
