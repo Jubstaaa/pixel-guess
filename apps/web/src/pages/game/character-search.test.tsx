@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { CharacterSearch } from './character-search'
@@ -58,22 +58,20 @@ describe('CharacterSearch', () => {
         const { input, onSelect } = setup()
         fireEvent.focus(input)
         const options = screen.getAllByRole('option')
-        fireEvent.mouseEnter(options[2]!)
+        fireEvent.pointerMove(options[2]!)
         expect(options[2]?.getAttribute('aria-selected')).toBe('true')
         fireEvent.click(options[2]!)
         expect(onSelect).toHaveBeenCalledWith(characters[2], 2)
     })
 
-    it('closes on Escape and on outside mouse down', () => {
+    it('closes on Escape and when the input loses focus', () => {
         const { input } = setup()
         fireEvent.focus(input)
         fireEvent.keyDown(input, { key: 'Escape' })
         expect(screen.queryByRole('listbox')).toBeNull()
         fireEvent.focus(input)
         expect(screen.getByRole('listbox')).toBeTruthy()
-        act(() => {
-            fireEvent.mouseDown(document.body)
-        })
+        fireEvent.blur(input)
         expect(screen.queryByRole('listbox')).toBeNull()
     })
 })

@@ -1,6 +1,8 @@
 import { Coffee, Mail } from 'lucide-react'
 import { Link } from 'react-router'
 
+import { Button } from '@/components/ui/button'
+
 import { APP_STORE_URL, CONTACT_EMAIL } from '../site'
 
 export const Footer = () => (
@@ -72,20 +74,26 @@ export const Footer = () => (
                     />
                 </a>
                 <div className="flex items-center gap-2">
-                    <a
-                        aria-label="Email"
-                        className="flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-[13px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
-                        href={`mailto:${CONTACT_EMAIL}`}>
-                        <Mail aria-hidden="true" className="h-4 w-4" />
-                    </a>
-                    <a
-                        className="flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-[13px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
-                        href="https://buymeacoffee.com/jubstaa"
-                        rel="noopener noreferrer"
-                        target="_blank">
-                        <Coffee aria-hidden="true" className="h-4 w-4" />
-                        <span>Buy me a coffee</span>
-                    </a>
+                    <Button
+                        asChild
+                        className="rounded-xl bg-surface text-[13px] text-muted-foreground hover:border-primary/50"
+                        variant="outline">
+                        <a aria-label="Email" href={`mailto:${CONTACT_EMAIL}`}>
+                            <Mail aria-hidden="true" />
+                        </a>
+                    </Button>
+                    <Button
+                        asChild
+                        className="rounded-xl bg-surface text-[13px] text-muted-foreground hover:border-primary/50"
+                        variant="outline">
+                        <a
+                            href="https://buymeacoffee.com/jubstaa"
+                            rel="noopener noreferrer"
+                            target="_blank">
+                            <Coffee aria-hidden="true" />
+                            <span>Buy me a coffee</span>
+                        </a>
+                    </Button>
                 </div>
             </div>
         </div>
