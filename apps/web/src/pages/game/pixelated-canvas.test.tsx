@@ -31,7 +31,6 @@ test.each([
 
 test('offers a retry when the image fails to load', async () => {
     class FailingImage {
-        crossOrigin = ''
         onerror: (() => void) | null = null
         onload: (() => void) | null = null
         set src(_url: string) {

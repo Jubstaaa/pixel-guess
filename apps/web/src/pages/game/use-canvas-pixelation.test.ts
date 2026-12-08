@@ -5,7 +5,6 @@ import { useCanvasPixelation } from './use-canvas-pixelation'
 
 class FakeImage {
     static created: FakeImage[] = []
-    crossOrigin = ''
     height = 100
     onerror: (() => void) | null = null
     onload: (() => void) | null = null
@@ -51,13 +50,9 @@ beforeEach(() => {
 })
 
 describe('useCanvasPixelation', () => {
-    test('loads the image from the CDN in CORS mode', () => {
+    test('loads the image from the site', () => {
         renderPixelation('flags/a.webp')
-        const image = FakeImage.created.at(-1)
-        expect(image?.crossOrigin).toBe('anonymous')
-        expect(image?.src).toBe(
-            'https://pixelguess.fra1.cdn.digitaloceanspaces.com/flags/a.webp'
-        )
+        expect(FakeImage.created.at(-1)?.src).toBe('/game-images/flags/a.webp')
     })
 
     test('reports the image as loaded once it is drawn', () => {

@@ -17,12 +17,10 @@
         "generate:fresh": "bun run scripts/generate-characters.ts --fresh",
         "generate:theme": "bun run scripts/generate-theme-css.ts",
         "lint": "eslint .",
-        "sync:images": "bun run scripts/sync-images.ts",
         "test": "bun test",
         "type-check": "tsc --noEmit"
     },
     "devDependencies": {
-        "@aws-sdk/client-s3": "^3.1172.0",
         "@types/bun": "^1.4.4",
         "@types/react": "^19.3.0",
         "@typescript/native": "npm:typescript@^7.0.2",

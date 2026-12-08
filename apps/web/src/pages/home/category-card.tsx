@@ -1,6 +1,6 @@
 import type { Category } from '@pixel-guess/shared'
 
-import { getImageUrl } from '@pixel-guess/shared'
+import { getImagePath } from '@pixel-guess/shared'
 import { Link } from 'react-router'
 
 import { Button } from '@/components/ui/button'
@@ -18,7 +18,7 @@ export const CategoryCard = ({ item }: CategoryCardProps) => (
                     alt=""
                     className="h-11 w-11 rounded-lg object-contain"
                     height={44}
-                    src={getImageUrl(item.icon)}
+                    src={getImagePath(item.icon)}
                     width={44}
                 />
             </div>

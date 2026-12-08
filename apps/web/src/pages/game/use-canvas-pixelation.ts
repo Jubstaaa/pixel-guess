@@ -3,7 +3,7 @@ import type { Difficulty, ImageType } from '@pixel-guess/shared'
 import {
     computeBlockSize,
     DIFFICULTY_CONFIG,
-    getImageUrl,
+    getImagePath,
     MAX_COUNT,
 } from '@pixel-guess/shared'
 import {
@@ -36,14 +36,13 @@ export const useCanvasPixelation = (
         let isStale = false
         const img = new Image()
 
-        img.crossOrigin = 'anonymous'
         img.onload = () => {
             if (!isStale) setDecoded({ image: img, url: imageUrl })
         }
         img.onerror = () => {
             if (!isStale) setFailedUrl(imageUrl)
         }
-        img.src = getImageUrl(imageUrl)
+        img.src = getImagePath(imageUrl)
 
         return () => {
             isStale = true

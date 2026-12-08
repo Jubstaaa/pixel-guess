@@ -1,6 +1,6 @@
 import type { Character } from '@pixel-guess/shared'
 
-import { filterCharacters, getImageUrl } from '@pixel-guess/shared'
+import { filterCharacters, getImagePath } from '@pixel-guess/shared'
 import { Command as CommandPrimitive } from 'cmdk'
 import { Search } from 'lucide-react'
 import { useState } from 'react'
@@ -81,7 +81,7 @@ export const CharacterSearch = ({
                                 className="size-10 shrink-0 rounded-lg border border-border/50 bg-background object-cover"
                                 height={40}
                                 loading="lazy"
-                                src={getImageUrl(character.imageUrl)}
+                                src={getImagePath(character.imageUrl)}
                                 width={40}
                             />
                             <span className="flex-1 truncate">

@@ -7,17 +7,17 @@ An image-guessing game for the web and mobile: a pixelated picture sharpens with
 ```mermaid
 flowchart LR
     apis[TMDB, football-data APIs] -->|bun run generate| shared[packages/shared]
-    shared -->|sync:images| space[(DigitalOcean Space CDN)]
-    shared --> web[apps/web, React + Vite]
+    apis -->|bun run generate: images| web[apps/web, React + Vite]
+    shared --> web
     shared --> mobile[apps/mobile, Expo]
     web -->|static release| droplet[Droplet, Cloudflare Tunnel]
     mobile -->|EAS| stores[App stores]
-    web & mobile -->|images| space
+    mobile -->|images from pixelguessgame.com| droplet
 ```
 
-A Turborepo with Bun workspaces. `packages/shared` holds the game rules, the round state machine and its `useGameRound` hook, the pixelation maths, the theme and the generated character data; both apps consume it as source, with no build step. Images are never bundled: both apps load them from the Space's CDN.
+A Turborepo with Bun workspaces. `packages/shared` holds the game rules, the round state machine and its `useGameRound` hook, the pixelation maths, the theme and the generated character data; both apps consume it as source, with no build step. The game images are WebP files in `apps/web/public/game-images`, served by the web container at `/game-images/<key>` behind the same Cloudflare cache; the web app requests them same-origin and the mobile app loads them from `https://pixelguessgame.com`, so they are not bundled into the app binary.
 
-- Image deletions in the Space need `--prune`, because published store versions keep requesting the old keys.
+- Do not delete the image of a removed character: published store versions keep requesting the old keys.
 - The workspace uses Bun's hoisted linker (`bunfig.toml`): the isolated linker installs Expo packages that peer on each other more than once, and expo-doctor rejects duplicate native modules.
 
 ## Getting started
@@ -43,7 +43,7 @@ bun run dev:mobile
 
 ### Environment
 
-Only the data scripts need keys. Copy `packages/shared/.env.example` to `packages/shared/.env`: `TMDB_API_KEY` and `FOOTBALL_DATA_API_KEY` for `generate`, `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY` for `sync:images`, and optionally `DO_API_TOKEN` to purge the CDN after a sync.
+Only the data scripts need keys. Copy `packages/shared/.env.example` to `packages/shared/.env`: `TMDB_API_KEY` and `FOOTBALL_DATA_API_KEY` for `generate`.
 
 ## Development
 
@@ -53,13 +53,13 @@ docker compose run --rm dev bun run verify
 
 Lighthouse and the visual regression tests need a browser and run in CI on every pull request.
 
-To refresh the game data, run `docker compose run --rm dev bun run generate`; it rewrites `packages/shared/src/data` (never edit it by hand) and writes resized WebP images to the git-ignored `packages/shared/assets/images`. Publish them with `docker compose run --rm dev bun run --filter=@pixel-guess/shared sync:images`, adding `--dry-run` to preview.
+To refresh the game data, run `docker compose run --rm dev bun run generate`; it rewrites `packages/shared/src/data` (never edit it by hand) and writes resized WebP images to `apps/web/public/game-images`; commit both, and the next web deploy publishes them.
 
 Upgrade Expo one SDK at a time from `apps/mobile` with `bunx expo install expo@^<N>.0.0 --fix`, `bunx expo-doctor` and `bunx expo export --platform ios --platform android --platform web`, then read that SDK's changelog.
 
 ## Deployment
 
-Pushes to `main` that touch the web app, the shared package or the image run `deploy-web.yml`: it builds the web image (`Dockerfile`: `bun run build:web` with the GlitchTip DSN and the commit SHA, then `apps/web/dist` in an unprivileged nginx, `nginx.conf` with hashed `/assets/` cached for a year, everything else revalidated, the security headers on every response, unknown paths answered by `index.html`, `/up` for health checks), scans, pushes and attests it as `ghcr.io/jubstaaa/pixel-guess:<commit sha>`, then deploys the verified image with [Kamal 2](https://kamal-deploy.org) (`config/deploy.yml`) through the `image-tag` and `kamal` actions of [deploy-actions](https://github.com/Jubstaaa/deploy-actions). Kamal starts the new container next to the old one and moves kamal-proxy, which the Cloudflare Tunnel reaches, once `/up` answers. Cloudflare caches the HTML at the edge until the next release: after a healthy deploy the `kamal` action purges `pixelguessgame.com`. To roll back, run `deploy-web.yml` with an older commit SHA on main as `image_tag`. The iOS app is versioned by release-please from the commits that touch `apps/mobile`: merging its release pull request bumps `apps/mobile/package.json`, which `app.config.ts` reads as the app version, and tags the release. The published release runs `release-ios.yml`, which starts an EAS production build with automatic submission: EAS builds on its own macOS machines, uploads the build to TestFlight and emails the account if either step fails. Build numbers are kept and incremented by EAS. Sending a TestFlight build to App Review stays a manual step in App Store Connect. The workflow needs the `EXPO_TOKEN` secret; signing credentials and the App Store Connect API key are stored in EAS (`eas credentials`).
+Pushes to `main` that touch the web app, the shared package or the image run `deploy-web.yml`: it builds the web image (`Dockerfile`: `bun run build:web` with the GlitchTip DSN and the commit SHA, then `apps/web/dist` in an unprivileged nginx, `nginx.conf` with hashed `/assets/` cached for a year, `/game-images/` cached for 30 days, everything else revalidated, missing assets and images answered with 404, the security headers on every response, unknown paths answered by `index.html`, `/up` for health checks), scans, pushes and attests it as `ghcr.io/jubstaaa/pixel-guess:<commit sha>`, then deploys the verified image with [Kamal 2](https://kamal-deploy.org) (`config/deploy.yml`) through the `image-tag` and `kamal` actions of [deploy-actions](https://github.com/Jubstaaa/deploy-actions). Kamal starts the new container next to the old one and moves kamal-proxy, which the Cloudflare Tunnel reaches, once `/up` answers. Cloudflare caches the HTML at the edge until the next release: after a healthy deploy the `kamal` action purges `pixelguessgame.com`. To roll back, run `deploy-web.yml` with an older commit SHA on main as `image_tag`. The iOS app is versioned by release-please from the commits that touch `apps/mobile`: merging its release pull request bumps `apps/mobile/package.json`, which `app.config.ts` reads as the app version, and tags the release. The published release runs `release-ios.yml`, which starts an EAS production build with automatic submission: EAS builds on its own macOS machines, uploads the build to TestFlight and emails the account if either step fails. Build numbers are kept and incremented by EAS. Sending a TestFlight build to App Review stays a manual step in App Store Connect. The workflow needs the `EXPO_TOKEN` secret; signing credentials and the App Store Connect API key are stored in EAS (`eas credentials`).
 
 ## Error reporting
 
