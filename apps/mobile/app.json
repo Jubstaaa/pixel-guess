@@ -1,8 +1,5 @@
 {
     "expo": {
-        "name": "Pixel Guess",
-        "slug": "pixelate-game-mobile",
-        "version": "1.7.0",
         "orientation": "portrait",
         "icon": "./assets/icon.png",
         "userInterfaceStyle": "dark",
