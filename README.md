@@ -45,7 +45,7 @@ Upgrade Expo one SDK at a time from `apps/mobile` with `bunx expo install expo@^
 
 ## Deployment
 
-Pushes to `main` that touch the web app or the shared package run `deploy-web.yml`: the full CI check, then a build of `apps/web/dist` released atomically to the droplet's `pixelguess` static site, which switches back to the previous release if the site stops answering. The mobile app ships separately through EAS.
+Pushes to `main` that touch the web app or the shared package run `deploy-web.yml`: the full CI check, then a build of `apps/web/dist` released atomically to the droplet's `pixelguess` static site, which switches back to the previous release if the site stops answering. The iOS app is versioned by release-please from the commits that touch `apps/mobile`: merging its release pull request bumps `apps/mobile/package.json`, which `app.config.ts` reads as the app version, and tags the release.
 
 ## Error reporting
 
