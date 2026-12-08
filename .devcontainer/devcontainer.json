@@ -1,0 +1,6 @@
+{
+    "name": "pixel-guess",
+    "dockerComposeFile": "../compose.yaml",
+    "service": "dev",
+    "workspaceFolder": "/app"
+}

@@ -22,9 +22,22 @@ A Turborepo with Bun workspaces. `packages/shared` holds the game rules, the rou
 
 ## Getting started
 
-```bash
+Requires Docker only for the web app and the shared package.
+
+```sh
+docker compose up --watch
+```
+
+This installs the dependencies inside the container and serves the web app with Vite at http://localhost:5173; saving a file reloads the page. The first run also installs the lefthook `pre-push` hook, which runs `bun run verify` (format, lint, typecheck, test, knip, jscpd, depcruise and build) in the container before every push; if the hook is missing, write it with `docker compose run --rm dev bunx lefthook install`. Run the same checks by hand with:
+
+```sh
+docker compose run --rm dev bun run verify
+```
+
+The Expo app is the one exception and runs on the host, because the iOS Simulator, Android emulator and Expo Go need direct access to the machine and the local network. It needs Bun and Node as pinned in `package.json` and `.node-version`:
+
+```sh
 bun install
-bun run dev:web
 bun run dev:mobile
 ```
 
@@ -34,12 +47,13 @@ Only the data scripts need keys. Copy `packages/shared/.env.example` to `package
 
 ## Development
 
-```bash
-bun run format:check && bun run lint && bun run typecheck && bun run test
-bun run build:web && bun run --cwd apps/web lighthouse
+```sh
+docker compose run --rm dev bun run verify
 ```
 
-To refresh the game data, run `bun run generate`; it rewrites `packages/shared/src/data` (never edit it by hand) and writes resized WebP images to the git-ignored `packages/shared/assets/images`. Publish them with `bun run --filter=@pixel-guess/shared sync:images`, adding `--dry-run` to preview.
+Lighthouse and the visual regression tests need a browser and run in CI on every pull request.
+
+To refresh the game data, run `docker compose run --rm dev bun run generate`; it rewrites `packages/shared/src/data` (never edit it by hand) and writes resized WebP images to the git-ignored `packages/shared/assets/images`. Publish them with `docker compose run --rm dev bun run --filter=@pixel-guess/shared sync:images`, adding `--dry-run` to preview.
 
 Upgrade Expo one SDK at a time from `apps/mobile` with `bunx expo install expo@^<N>.0.0 --fix`, `bunx expo-doctor` and `bunx expo export --platform ios --platform android --platform web`, then read that SDK's changelog.
 
