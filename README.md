@@ -45,7 +45,7 @@ Upgrade Expo one SDK at a time from `apps/mobile` with `bunx expo install expo@^
 
 ## Deployment
 
-Pushes to `main` that touch the web app or the shared package run `deploy-web.yml`: the full CI check, then a build of `apps/web/dist` released atomically to the droplet's `pixelguess` static site, which switches back to the previous release if the site stops answering. The iOS app is versioned by release-please from the commits that touch `apps/mobile`: merging its release pull request bumps `apps/mobile/package.json`, which `app.config.ts` reads as the app version, and tags the release.
+Pushes to `main` that touch the web app or the shared package run `deploy-web.yml`: the full CI check, then a build of `apps/web/dist` released atomically to the droplet's `pixelguess` static site, which switches back to the previous release if the site stops answering. The iOS app is versioned by release-please from the commits that touch `apps/mobile`: merging its release pull request bumps `apps/mobile/package.json`, which `app.config.ts` reads as the app version, and tags the release. The published release runs `release-ios.yml`, which starts an EAS production build with automatic submission: EAS builds on its own macOS machines, uploads the build to TestFlight and emails the account if either step fails. Build numbers are kept and incremented by EAS. Sending a TestFlight build to App Review stays a manual step in App Store Connect. The workflow needs the `EXPO_TOKEN` secret; signing credentials and the App Store Connect API key are stored in EAS (`eas credentials`).
 
 ## Error reporting
 
