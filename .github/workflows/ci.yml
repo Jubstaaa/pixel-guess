@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@e36bf09109fff85c36fce6cb92fadce51d5adacc # v4.8.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@5e150264384c1658b750b02ae6e191ee8c8cf92f # v4.9.1
         with:
             build: false
             node-version-file: .node-version
@@ -48,7 +48,7 @@ jobs:
                   fi
 
     lighthouse:
-        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@e36bf09109fff85c36fce6cb92fadce51d5adacc # v4.8.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@5e150264384c1658b750b02ae6e191ee8c8cf92f # v4.9.1
         with:
             node-version-file: .node-version
             app-directory: apps/web
@@ -56,7 +56,7 @@ jobs:
             output-path: apps/web/dist
 
     visual:
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-visual.yml@e36bf09109fff85c36fce6cb92fadce51d5adacc # v4.8.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-visual.yml@5e150264384c1658b750b02ae6e191ee8c8cf92f # v4.9.1
         with:
             node-version-file: .node-version
             app-directory: apps/web
