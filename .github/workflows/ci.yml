@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@3ce19a37c595d20ba351a5ee97a060daaf795ef1 # v6.2.1
         with:
             build: false
             node-version-file: .node-version
@@ -74,7 +74,7 @@ jobs:
     lighthouse:
         needs: web-changed
         if: ${{ needs.web-changed.outputs.web == 'true' }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@3ce19a37c595d20ba351a5ee97a060daaf795ef1 # v6.2.1
         with:
             node-version-file: .node-version
             app-directory: apps/web
@@ -83,7 +83,7 @@ jobs:
     visual:
         needs: web-changed
         if: ${{ needs.web-changed.outputs.web == 'true' }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-visual.yml@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-visual.yml@3ce19a37c595d20ba351a5ee97a060daaf795ef1 # v6.2.1
         with:
             node-version-file: .node-version
             app-directory: apps/web
@@ -104,7 +104,7 @@ jobs:
                   load: true
                   tags: pixel-guess-web:candidate
                   cache-from: type=gha
-            - uses: Jubstaaa/deploy-actions/image-scan@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
+            - uses: Jubstaaa/deploy-actions/image-scan@3ce19a37c595d20ba351a5ee97a060daaf795ef1 # v6.2.1
               with:
                   image: pixel-guess-web:candidate
 
