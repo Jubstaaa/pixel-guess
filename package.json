@@ -21,10 +21,10 @@
         "dev:web": "turbo run dev --filter=@pixel-guess/web",
         "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
         "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
-        "generate": "turbo run generate --filter=@pixel-guess/shared",
         "jscpd": "jscpd",
         "knip": "knip",
         "lint": "turbo run lint",
+        "refresh:data": "turbo run generate --filter=@pixel-guess/shared",
         "test": "turbo run test",
         "typecheck": "turbo run type-check",
         "verify": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run knip && bun run jscpd && bun run depcruise && bun run build"

@@ -6,8 +6,8 @@ An image-guessing game for the web and mobile: a pixelated picture sharpens with
 
 ```mermaid
 flowchart LR
-    apis[TMDB, football-data APIs] -->|bun run generate| shared[packages/shared]
-    apis -->|bun run generate: images| web[apps/web, React + Vite]
+    apis[TMDB, football-data APIs] -->|bun run refresh:data| shared[packages/shared]
+    apis -->|bun run refresh:data: images| web[apps/web, React + Vite]
     shared --> web
     shared --> mobile[apps/mobile, Expo]
     web -->|static release| droplet[Droplet, Cloudflare Tunnel]
@@ -28,7 +28,7 @@ Requires Docker only for the web app and the shared package.
 docker compose up --watch
 ```
 
-This installs the dependencies inside the container and serves the web app with Vite at http://localhost:5173; saving a file reloads the page. The first run also installs the lefthook `pre-push` hook, which runs `bun run verify` (format, lint, typecheck, test, knip, jscpd, depcruise and build) in the container before every push; if the hook is missing, write it with `docker compose run --rm dev bunx lefthook install`. Run the same checks by hand with:
+This installs the dependencies inside the container and serves the web app with Vite at http://localhost:5173; saving a file reloads the page. The first run also installs the lefthook hooks of [`@jubstaa/config`](https://github.com/Jubstaaa/configs), which run in the container: ESLint and Prettier on the staged files before each commit, and `typecheck` before each push. If they are missing, install them with `docker compose run --rm dev bunx lefthook install`. CI runs the full checks (format, lint, typecheck, test, knip, jscpd, depcruise and build); run them by hand before a large change with:
 
 ```sh
 docker compose run --rm dev bun run verify
@@ -51,15 +51,15 @@ Only the data scripts need keys. Copy `packages/shared/.env.example` to `package
 docker compose run --rm dev bun run verify
 ```
 
-Lighthouse and the visual regression tests need a browser and run in CI on every pull request.
+Lighthouse and the visual regression tests need a browser and run in CI on pull requests that change the web app.
 
-To refresh the game data, run `docker compose run --rm dev bun run generate`; it rewrites `packages/shared/src/data` (never edit it by hand) and writes resized WebP images to `apps/web/public/game-images`; commit both, and the next web deploy publishes them.
+To refresh the game data, run `docker compose run --rm dev bun run refresh:data`; it rewrites `packages/shared/src/data` (never edit it by hand) and writes resized WebP images to `apps/web/public/game-images`; commit both, and the next web deploy publishes them.
 
 Upgrade Expo one SDK at a time from `apps/mobile` with `bunx expo install expo@^<N>.0.0 --fix`, `bunx expo-doctor` and `bunx expo export --platform ios --platform android --platform web`, then read that SDK's changelog.
 
 ## Deployment
 
-Pushes to `main` that touch the web app, the shared package or the image run `deploy-web.yml`: it builds the web image (`Dockerfile`: `bun run build:web` with the GlitchTip DSN and the commit SHA, then `apps/web/dist` in an unprivileged nginx, `nginx.conf` with hashed `/assets/` cached for a year, `/game-images/` cached for 30 days, everything else revalidated, missing assets and images answered with 404, the security headers on every response, unknown paths answered by `index.html`, `/up` for health checks), scans, pushes and attests it as `ghcr.io/jubstaaa/pixel-guess:<commit sha>`, then deploys the verified image with [Kamal 2](https://kamal-deploy.org) (`config/deploy.yml`) through the `image-tag` and `kamal` actions of [deploy-actions](https://github.com/Jubstaaa/deploy-actions). Kamal starts the new container next to the old one and moves kamal-proxy, which the Cloudflare Tunnel reaches, once `/up` answers. Cloudflare caches the HTML at the edge until the next release: after a healthy deploy the `kamal` action purges `pixelguessgame.com`. To roll back, run `deploy-web.yml` with an older commit SHA on main as `image_tag`. The iOS app is versioned by release-please from the commits that touch `apps/mobile`: merging its release pull request bumps `apps/mobile/package.json`, which `app.config.ts` reads as the app version, and tags the release. The published release runs `release-ios.yml`, which starts an EAS production build with automatic submission: EAS builds on its own macOS machines, uploads the build to TestFlight and emails the account if either step fails. Build numbers are kept and incremented by EAS. Sending a TestFlight build to App Review stays a manual step in App Store Connect. The workflow needs the `EXPO_TOKEN` secret; signing credentials and the App Store Connect API key are stored in EAS (`eas credentials`).
+Pushes to `main` that touch the web app, the shared package or the image run `deploy-web.yml`: after CI passed for the same commit, the reusable `kamal-deploy` workflow of [deploy-actions](https://github.com/Jubstaaa/deploy-actions) builds the web image (`Dockerfile`: `bun run build:web` with the GlitchTip DSN and the commit SHA, then `apps/web/dist` in an unprivileged nginx, `nginx.conf` with hashed `/assets/` cached for a year, `/game-images/` cached for 30 days, everything else revalidated, missing assets and images answered with 404, the security headers on every response, unknown paths answered by `index.html`, `/up` for health checks), scans, pushes and attests it as `ghcr.io/jubstaaa/pixel-guess:<commit sha>`, then deploys the verified image with [Kamal 2](https://kamal-deploy.org) (`config/deploy.yml`); a commit that changes nothing the image is built from deploys nothing. Kamal starts the new container next to the old one and moves kamal-proxy, which the Cloudflare Tunnel reaches, once `/up` answers. Cloudflare caches the HTML at the edge until the next release: after a healthy deploy the `kamal` action purges `pixelguessgame.com`. To roll back, run `deploy-web.yml` with an older commit SHA on main as `version`. The iOS app is versioned by release-please from the commits that touch `apps/mobile`: merging its release pull request bumps `apps/mobile/package.json`, which `app.config.ts` reads as the app version, and tags the release. The published release runs `release-ios.yml`, which starts an EAS production build with automatic submission: EAS builds on its own macOS machines, uploads the build to TestFlight and emails the account if either step fails. Build numbers are kept and incremented by EAS. Sending a TestFlight build to App Review stays a manual step in App Store Connect. The workflow needs the `EXPO_TOKEN` secret; signing credentials and the App Store Connect API key are stored in EAS (`eas credentials`).
 
 ## Error reporting
 

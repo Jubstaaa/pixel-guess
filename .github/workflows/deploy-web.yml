@@ -16,126 +16,48 @@ on:
             - 'nginx.conf'
             - 'config/deploy.yml'
             - '.kamal/**'
+            - '.github/workflows/ci.yml'
             - '.github/workflows/deploy-web.yml'
     workflow_dispatch:
         inputs:
-            image_tag:
-                description: 'Rollback: redeploy the image of an earlier commit on main, by its full 40-char SHA. Empty builds and deploys HEAD.'
-                required: false
-                default: ''
+            version:
+                description: 'Rollback: full SHA of an earlier commit on main. Empty deploys HEAD.'
                 type: string
+                default: ''
 
 permissions:
     contents: read
 
-concurrency:
-    group: deploy-web
-    cancel-in-progress: false
-
-env:
-    IMAGE: ghcr.io/jubstaaa/pixel-guess
-
 jobs:
-    image:
-        if: ${{ github.ref == 'refs/heads/main' && !inputs.image_tag }}
-        runs-on: ubuntu-latest
-        timeout-minutes: 20
+    ci:
+        if: ${{ !inputs.version }}
+        uses: ./.github/workflows/ci.yml
+        permissions:
+            contents: read
+            pull-requests: read
+
+    deploy:
+        needs: ci
+        if: ${{ !cancelled() }}
+        uses: Jubstaaa/deploy-actions/.github/workflows/kamal-deploy.yml@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
         permissions:
             contents: read
             packages: write
             id-token: write
             attestations: write
-        steps:
-            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  persist-credentials: false
-            - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-              with:
-                  registry: ghcr.io
-                  username: ${{ github.actor }}
-                  password: ${{ secrets.GITHUB_TOKEN }}
-            - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-            - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-              with:
-                  context: .
-                  load: true
-                  tags: ${{ env.IMAGE }}:${{ github.sha }}
-                  build-args: |
-                      VITE_GLITCHTIP_DSN=${{ vars.VITE_GLITCHTIP_DSN }}
-                      VITE_GIT_SHA=${{ github.sha }}
-                  cache-from: type=gha
-                  cache-to: type=gha,mode=max
-            - uses: Jubstaaa/deploy-actions/image-scan@d78fde23767911d024976120dd3a8f32ef29d64a # v6.0.0
-              with:
-                  image: ${{ env.IMAGE }}:${{ github.sha }}
-            - id: push
-              uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-              with:
-                  context: .
-                  push: true
-                  tags: ${{ env.IMAGE }}:${{ github.sha }}
-                  build-args: |
-                      VITE_GLITCHTIP_DSN=${{ vars.VITE_GLITCHTIP_DSN }}
-                      VITE_GIT_SHA=${{ github.sha }}
-                  cache-from: type=gha
-            - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
-              with:
-                  subject-name: ${{ env.IMAGE }}
-                  subject-digest: ${{ steps.push.outputs.digest }}
-
-    deploy:
-        environment: Production
-        needs: image
-        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (inputs.image_tag || needs.image.result == 'success') }}
-        runs-on: ubuntu-latest
-        timeout-minutes: 15
-        permissions:
-            contents: read
-            packages: read
-            attestations: read
-        env:
-            IMAGE_TAG: ${{ inputs.image_tag || github.sha }}
-        steps:
-            - name: Check that the commit is on main
-              env:
-                  GH_TOKEN: ${{ github.token }}
-              run: |
-                  [[ "$IMAGE_TAG" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::image_tag must be a full 40-char commit SHA"; exit 1; }
-                  status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$IMAGE_TAG...main" --jq .status)
-                  [[ "$status" == ahead || "$status" == identical ]] || { echo "::error::$IMAGE_TAG is not a commit on main"; exit 1; }
-            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  ref: ${{ env.IMAGE_TAG }}
-                  persist-credentials: false
-            - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-              with:
-                  registry: ghcr.io
-                  username: ${{ github.actor }}
-                  password: ${{ secrets.GITHUB_TOKEN }}
-            - id: verified
-              uses: Jubstaaa/deploy-actions/image-tag@d78fde23767911d024976120dd3a8f32ef29d64a # v6.0.0
-              with:
-                  image: ${{ env.IMAGE }}
-                  tag: ${{ env.IMAGE_TAG }}
-              env:
-                  GH_TOKEN: ${{ github.token }}
-            - name: Refuse an unverified image
-              if: steps.verified.outputs.found != 'true'
-              run: |
-                  echo "::error::$IMAGE:$IMAGE_TAG has no provenance attestation from that commit's tree"
-                  exit 1
-            - uses: Jubstaaa/deploy-actions/ssh@d78fde23767911d024976120dd3a8f32ef29d64a # v6.0.0
-              with:
-                  host: ${{ secrets.DO_HOST }}
-                  user: deploy
-                  key: ${{ secrets.KAMAL_SSH_KEY }}
-                  known-hosts: ${{ secrets.DO_KNOWN_HOSTS }}
-            - uses: Jubstaaa/deploy-actions/kamal@d78fde23767911d024976120dd3a8f32ef29d64a # v6.0.0
-              with:
-                  version: ${{ env.IMAGE_TAG }}
-                  image: ${{ env.IMAGE }}
-                  image-digest: ${{ steps.verified.outputs.digest }}
-                  registry-password: ${{ secrets.GITHUB_TOKEN }}
-                  cloudflare-zone-id: 744a5a5e3054ed43c82043b8f7799195
-                  cloudflare-purge-hosts: pixelguessgame.com
-                  cloudflare-purge-token: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
+            issues: write
+        with:
+            image: ghcr.io/jubstaaa/pixel-guess
+            url: https://pixelguessgame.com
+            ci-result: ${{ needs.ci.result }}
+            version: ${{ inputs.version }}
+            build-args: |
+                VITE_GLITCHTIP_DSN=${{ vars.VITE_GLITCHTIP_DSN }}
+                VITE_GIT_SHA=${{ github.sha }}
+            cloudflare-zone-id: 744a5a5e3054ed43c82043b8f7799195
+            cloudflare-purge-hosts: pixelguessgame.com
+        secrets:
+            DO_HOST: ${{ secrets.DO_HOST }}
+            DO_KNOWN_HOSTS: ${{ secrets.DO_KNOWN_HOSTS }}
+            KAMAL_SSH_KEY: ${{ secrets.KAMAL_SSH_KEY }}
+            CLOUDFLARE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}

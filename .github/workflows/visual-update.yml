@@ -7,7 +7,7 @@ permissions:
 
 jobs:
     update:
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-visual.yml@d78fde23767911d024976120dd3a8f32ef29d64a # v6.0.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-visual.yml@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
         with:
             node-version-file: .node-version
             app-directory: apps/web
