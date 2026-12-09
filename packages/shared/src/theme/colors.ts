@@ -22,7 +22,7 @@ export const COLORS = {
     popover: RAISED,
     popoverForeground: WHITE,
     primary: AMBER,
-    primaryForeground: WHITE,
+    primaryForeground: BLACK,
     ring: AMBER,
     secondary: HOVER,
     secondaryForeground: WHITE,
