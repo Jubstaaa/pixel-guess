@@ -6,8 +6,8 @@ An image-guessing game for the web and mobile: a pixelated picture sharpens with
 
 ```mermaid
 flowchart LR
-    apis[TMDB, football-data APIs] -->|bun run generate| shared[packages/shared]
-    apis -->|bun run generate: images| web[apps/web, React + Vite]
+    apis[TMDB, football-data APIs] -->|bun run refresh:data| shared[packages/shared]
+    apis -->|bun run refresh:data: images| web[apps/web, React + Vite]
     shared --> web
     shared --> mobile[apps/mobile, Expo]
     web -->|static release| droplet[Droplet, Cloudflare Tunnel]
@@ -28,7 +28,7 @@ Requires Docker only for the web app and the shared package.
 docker compose up --watch
 ```
 
-This installs the dependencies inside the container and serves the web app with Vite at http://localhost:5173; saving a file reloads the page. The first run also installs the lefthook hooks of [`@jubstaa/config`](https://github.com/Jubstaaa/configs), which run in the container: `generate`, then ESLint and Prettier on the staged files before each commit, and `typecheck` before each push. If they are missing, install them with `docker compose run --rm dev bunx lefthook install`. CI runs the full checks (format, lint, typecheck, test, knip, jscpd, depcruise and build); run them by hand before a large change with:
+This installs the dependencies inside the container and serves the web app with Vite at http://localhost:5173; saving a file reloads the page. The first run also installs the lefthook hooks of [`@jubstaa/config`](https://github.com/Jubstaaa/configs), which run in the container: ESLint and Prettier on the staged files before each commit, and `typecheck` before each push. If they are missing, install them with `docker compose run --rm dev bunx lefthook install`. CI runs the full checks (format, lint, typecheck, test, knip, jscpd, depcruise and build); run them by hand before a large change with:
 
 ```sh
 docker compose run --rm dev bun run verify
@@ -53,7 +53,7 @@ docker compose run --rm dev bun run verify
 
 Lighthouse and the visual regression tests need a browser and run in CI on pull requests that change the web app.
 
-To refresh the game data, run `docker compose run --rm dev bun run generate`; it rewrites `packages/shared/src/data` (never edit it by hand) and writes resized WebP images to `apps/web/public/game-images`; commit both, and the next web deploy publishes them.
+To refresh the game data, run `docker compose run --rm dev bun run refresh:data`; it rewrites `packages/shared/src/data` (never edit it by hand) and writes resized WebP images to `apps/web/public/game-images`; commit both, and the next web deploy publishes them.
 
 Upgrade Expo one SDK at a time from `apps/mobile` with `bunx expo install expo@^<N>.0.0 --fix`, `bunx expo-doctor` and `bunx expo export --platform ios --platform android --platform web`, then read that SDK's changelog.
 
