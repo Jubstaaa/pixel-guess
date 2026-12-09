@@ -80,14 +80,19 @@ jobs:
             app-directory: apps/web
             build-script: build:web
 
-    visual:
+    smoke:
         needs: web-changed
         if: ${{ needs.web-changed.outputs.web == 'true' }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-visual.yml@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
         with:
             node-version-file: .node-version
-            app-directory: apps/web
             build-script: build:web
+            start-command: bun run --cwd apps/web preview --port 3000
+            base-urls: http://localhost:3000
+            paths: |
+                /
+                /how-to-play
+                /about
 
     image:
         if: ${{ github.event_name == 'pull_request' }}
@@ -110,11 +115,11 @@ jobs:
 
     check:
         if: always()
-        needs: [gate, web, image, web-changed, lighthouse, visual]
+        needs: [gate, web, image, web-changed, lighthouse, smoke]
         runs-on: ubuntu-latest
         timeout-minutes: 2
         steps:
             - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
               with:
-                  allowed-skips: image, web-changed, lighthouse, visual
+                  allowed-skips: image, web-changed, lighthouse, smoke
                   jobs: ${{ toJSON(needs) }}
