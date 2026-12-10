@@ -38,7 +38,7 @@ jobs:
                       echo "::error::Tag $TAG does not match apps/mobile/package.json version $version"
                       exit 1
                   fi
-            - uses: Jubstaaa/deploy-actions/eas-build@08752edf1246f81a73973464fb42757ef7032ab5 # v6.3.0
+            - uses: Jubstaaa/deploy-actions/eas-build@9aa13499d2d2d49bc3994a87456b7347c8bf4ffc # v7.0.0
               with:
                   expo-token: ${{ secrets.EXPO_TOKEN }}
                   working-directory: apps/mobile
