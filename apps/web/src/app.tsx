@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import {
     createBrowserRouter,
     Outlet,
@@ -8,16 +10,28 @@ import {
 import { Footer } from './layout/footer'
 import { HomePage } from './pages/home/home'
 
+const Shell = ({ children }: { children: ReactNode }) => (
+    <div className="flex min-h-dvh flex-col">
+        <main className="flex-1">{children}</main>
+        <Footer />
+    </div>
+)
+
 const Layout = () => (
     <>
         <ScrollRestoration />
-        <div className="flex min-h-dvh flex-col">
-            <main className="flex-1">
-                <Outlet />
-            </main>
-            <Footer />
-        </div>
+        <Shell>
+            <Outlet />
+        </Shell>
     </>
+)
+
+const HydrateFallback = () => (
+    <Shell>
+        <p className="sr-only" role="status">
+            Loading…
+        </p>
+    </Shell>
 )
 
 const router = createBrowserRouter([
@@ -65,6 +79,7 @@ const router = createBrowserRouter([
             },
         ],
         element: <Layout />,
+        HydrateFallback,
     },
 ])
 
