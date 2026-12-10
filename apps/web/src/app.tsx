@@ -28,6 +28,7 @@ const Layout = () => (
 
 const HydrateFallback = () => (
     <Shell>
+        <title>Pixel Guess</title>
         <p className="sr-only" role="status">
             Loading…
         </p>
