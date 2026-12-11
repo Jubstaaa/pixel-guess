@@ -31,6 +31,12 @@ describe('CharacterSearch', () => {
         expect(input.getAttribute('aria-expanded')).toBe('true')
     })
 
+    it('shows names only, never the unpixelated image of a candidate', () => {
+        const { input } = setup()
+        fireEvent.focus(input)
+        expect(screen.getByRole('listbox').querySelector('img')).toBeNull()
+    })
+
     it('filters by input and excludes already guessed characters', () => {
         const { input } = setup([0])
         fireEvent.change(input, { target: { value: 'a' } })

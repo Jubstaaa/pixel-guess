@@ -1,13 +1,11 @@
 import type { Character } from '@pixel-guess/shared'
 
-import { getImageUrl } from '@pixel-guess/shared'
 import React from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { Text } from '@/components/ui/text'
-import { Image } from '@/lib/image'
 
 interface CharacterDropdownProps {
     characters: { character: Character; index: number }[]
@@ -38,11 +36,6 @@ export const CharacterDropdown = ({
                             onSelect(character, index)
                         }}
                         variant="ghost">
-                        <Image
-                            contentFit="cover"
-                            source={getImageUrl(character.imageUrl)}
-                            style={{ borderRadius: 8, height: 40, width: 40 }}
-                        />
                         <Text className="text-[15px] font-medium text-foreground">
                             {character.name}
                         </Text>
