@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.1](https://github.com/Jubstaaa/pixel-guess/compare/v1.8.0...v1.8.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** align the mobile app with the Expo SDK 58 patch releases ([#132](https://github.com/Jubstaaa/pixel-guess/issues/132)) ([77662d1](https://github.com/Jubstaaa/pixel-guess/commit/77662d16d33010f72f3814ce84345325f3d0e457))
+* stop the guess list from showing the answer unpixelated ([#140](https://github.com/Jubstaaa/pixel-guess/issues/140)) ([0eb3107](https://github.com/Jubstaaa/pixel-guess/commit/0eb310789d9102305f560078e4c35a7d912ac748))
+
 ## [1.8.0](https://github.com/Jubstaaa/pixel-guess/compare/v1.7.0...v1.8.0) (2026-12-08)
 
 
