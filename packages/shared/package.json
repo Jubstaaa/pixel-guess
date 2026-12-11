@@ -17,7 +17,7 @@
         "generate:fresh": "bun run scripts/generate-characters.ts --fresh",
         "generate:theme": "bun run scripts/generate-theme-css.ts",
         "lint": "eslint .",
-        "test": "bun test",
+        "test": "bun --bun vitest run",
         "type-check": "tsc --noEmit"
     },
     "devDependencies": {
@@ -28,6 +28,7 @@
         "p-retry": "^9.0.0",
         "sharp": "^0.35.5",
         "typescript": "npm:@typescript/typescript6@^6.0.2",
+        "vitest": "^5.1.2",
         "zod": "^4.6.7"
     },
     "peerDependencies": {

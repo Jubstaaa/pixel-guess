@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import type { Character, GameState } from '../types'
 
@@ -24,7 +24,7 @@ const state = (overrides: Partial<GameState> = {}): GameState => ({
 })
 
 afterEach(() => {
-    spyOn(Math, 'random').mockRestore()
+    vi.spyOn(Math, 'random').mockRestore()
 })
 
 describe('getRandomCharacter', () => {
@@ -74,7 +74,7 @@ describe('getSkipState', () => {
 
 describe('createInitialState', () => {
     test('starts on a random character with no attempts used', () => {
-        spyOn(Math, 'random').mockReturnValue(0.5)
+        vi.spyOn(Math, 'random').mockReturnValue(0.5)
         expect(createInitialState(characters)).toEqual({
             count: 0,
             currentCharacter: characters[1] ?? null,
@@ -102,7 +102,7 @@ describe('advanceToNextCharacter', () => {
     })
 
     test('starts a new cycle once every character has been seen', () => {
-        spyOn(Math, 'random').mockReturnValue(0)
+        vi.spyOn(Math, 'random').mockReturnValue(0)
         const next = advanceToNextCharacter(
             characters,
             state({ seenIndices: [0, 1, 2] })

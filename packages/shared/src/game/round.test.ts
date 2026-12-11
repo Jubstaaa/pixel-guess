@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import type { Character } from '../types'
 
@@ -13,12 +13,12 @@ const characters: Character[] = ['A', 'B', 'C'].map(name => ({
 const [a, b, c] = characters as [Character, Character, Character]
 
 const startRound = () => {
-    spyOn(Math, 'random').mockReturnValue(0)
+    vi.spyOn(Math, 'random').mockReturnValue(0)
     return createRound(characters)
 }
 
 afterEach(() => {
-    spyOn(Math, 'random').mockRestore()
+    vi.spyOn(Math, 'random').mockRestore()
 })
 
 describe('createRound', () => {

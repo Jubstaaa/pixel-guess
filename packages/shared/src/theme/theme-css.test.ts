@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 
 import { COLORS } from './colors'
 import { renderThemeCss } from './theme-css'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 
 import { IMAGE_TYPE_BLOCK_SIZE, MAX_COUNT } from './config'
 import { computeBlockSize } from './pixelation'

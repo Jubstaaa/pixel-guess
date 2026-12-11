@@ -1,4 +1,4 @@
-import { afterAll, describe, expect, spyOn, test } from 'bun:test'
+import { afterAll, describe, expect, test, vi } from 'vitest'
 import { z } from 'zod'
 
 import { fetchJson, redactUrl } from './fetch-json'
@@ -44,7 +44,7 @@ describe('fetchJson', () => {
 
 describe('fetchJson network errors', () => {
     test('retries a refused connection and names the URL when it gives up', async () => {
-        const warn = spyOn(console, 'warn').mockImplementation(() => {})
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
         const closed = Bun.serve({ fetch: () => new Response(), port: 0 })
         const url = new URL('/x?api_key=secret', closed.url)
         await closed.stop(true)
