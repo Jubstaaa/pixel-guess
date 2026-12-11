@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 
 import { categories } from './categories'
 import { charactersByCategory } from './characters-by-category'
