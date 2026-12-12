@@ -1,4 +1,5 @@
 export { categories } from './data/categories'
+export { characterLoaders } from './data/character-loaders'
 export {
     dota2Characters,
     flagCharacters,

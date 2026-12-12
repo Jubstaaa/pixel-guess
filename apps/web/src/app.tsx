@@ -67,9 +67,12 @@ const router = createBrowserRouter([
                 path: '/terms-of-service',
             },
             {
-                lazy: async () => ({
-                    Component: (await import('./pages/game/game')).GamePage,
-                }),
+                lazy: {
+                    Component: async () =>
+                        (await import('./pages/game/game')).GamePage,
+                    loader: async () =>
+                        (await import('./pages/game/game-loader')).gameLoader,
+                },
                 path: '/:categorySlug/:difficulty',
             },
             {
