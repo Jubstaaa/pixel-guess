@@ -37,26 +37,26 @@ describe('guessInRound', () => {
         const result = guessInRound(startRound(), a, 0)
 
         expect(result?.isCorrect).toBe(true)
-        expect(result?.round.isRevealed).toBe(true)
-        expect(result?.round.guessedIndices).toEqual([0])
-        expect(result?.round.state.count).toBe(0)
+        expect(result?.isRevealed).toBe(true)
+        expect(result?.guessedIndices).toEqual([0])
+        expect(result?.state.count).toBe(0)
     })
 
     test('a wrong guess uses an attempt without revealing', () => {
         const result = guessInRound(startRound(), b, 1)
 
         expect(result?.isCorrect).toBe(false)
-        expect(result?.round.isRevealed).toBe(false)
-        expect(result?.round.state.count).toBe(1)
-        expect(result?.round.guessedIndices).toEqual([1])
+        expect(result?.isRevealed).toBe(false)
+        expect(result?.state.count).toBe(1)
+        expect(result?.guessedIndices).toEqual([1])
     })
 
     test('the last wrong attempt reveals the answer', () => {
         let round = startRound()
         for (let i = 0; i < MAX_COUNT; i++) {
             const result = guessInRound(round, i % 2 === 0 ? b : c, i)
-            expect(result?.round.isRevealed).toBe(i === MAX_COUNT - 1)
-            if (result) round = result.round
+            expect(result?.isRevealed).toBe(i === MAX_COUNT - 1)
+            if (result) round = result
         }
 
         expect(round.state.count).toBe(MAX_COUNT)
@@ -73,7 +73,7 @@ describe('guessInRound', () => {
 
 describe('skipRound', () => {
     test('reveals the answer and resets the attempts', () => {
-        const wrong = guessInRound(startRound(), b, 1)?.round
+        const wrong = guessInRound(startRound(), b, 1)
         const skipped = skipRound(wrong ?? startRound())
 
         expect(skipped.isRevealed).toBe(true)
