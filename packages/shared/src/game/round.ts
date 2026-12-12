@@ -11,13 +11,9 @@ import { checkGuess } from './search'
 
 export interface GameRound {
     guessedIndices: number[]
+    isCorrect: boolean
     isRevealed: boolean
     state: GameState
-}
-
-export interface GuessResult {
-    isCorrect: boolean
-    round: GameRound
 }
 
 export const advanceRound = (
@@ -25,12 +21,14 @@ export const advanceRound = (
     round: GameRound
 ): GameRound => ({
     guessedIndices: [],
+    isCorrect: false,
     isRevealed: false,
     state: advanceToNextCharacter(characters, getSkipState(round.state)),
 })
 
 export const createRound = (characters: Character[]): GameRound => ({
     guessedIndices: [],
+    isCorrect: false,
     isRevealed: false,
     state: createInitialState(characters),
 })
@@ -39,7 +37,7 @@ export const guessInRound = (
     round: GameRound,
     guessed: Character,
     index: number
-): GuessResult | null => {
+): GameRound | null => {
     const { currentCharacter } = round.state
     if (!currentCharacter || round.isRevealed) return null
 
@@ -47,12 +45,10 @@ export const guessInRound = (
     const state = getNextState(round.state, isCorrect)
 
     return {
+        guessedIndices: [...round.guessedIndices, index],
         isCorrect,
-        round: {
-            guessedIndices: [...round.guessedIndices, index],
-            isRevealed: isCorrect || state.count >= MAX_COUNT,
-            state,
-        },
+        isRevealed: isCorrect || state.count >= MAX_COUNT,
+        state,
     }
 }
 

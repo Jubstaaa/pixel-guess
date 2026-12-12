@@ -29,8 +29,15 @@ export const useGameRound = (
     const handleRoundEnd = useEffectEvent(() => {
         onRoundEnd?.()
     })
+    const handleCorrect = useEffectEvent(() => {
+        onCorrect?.()
+    })
 
-    const { guessedIndices, isRevealed, state } = round
+    const { guessedIndices, isCorrect, isRevealed, state } = round
+
+    useEffect(() => {
+        if (isCorrect) handleCorrect()
+    }, [isCorrect])
 
     useEffect(() => {
         if (!isRevealed) return
@@ -47,15 +54,15 @@ export const useGameRound = (
 
     const select = useCallback(
         (character: Character, index: number) => {
-            const result = guessInRound(round, character, index)
-            if (!result) return false
+            if (!guessInRound(round, character, index)) return false
 
-            setRound(result.round)
-            if (result.isCorrect) onCorrect?.()
+            setRound(
+                current => guessInRound(current, character, index) ?? current
+            )
 
             return true
         },
-        [round, onCorrect]
+        [round]
     )
 
     const skip = useCallback(() => {
