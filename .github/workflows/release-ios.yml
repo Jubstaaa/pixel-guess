@@ -11,7 +11,14 @@ concurrency:
     cancel-in-progress: false
 
 jobs:
+    gate:
+        uses: ./.github/workflows/ci.yml
+        permissions:
+            contents: read
+            pull-requests: read
+
     build:
+        needs: gate
         runs-on: ubuntu-latest
         timeout-minutes: 15
         permissions:
