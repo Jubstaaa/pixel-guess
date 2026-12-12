@@ -149,7 +149,7 @@ function SearchField({
 export const Game = ({ categorySlug, levelType }: GameProps) => {
     const confettiRef = useRef<ConfettiCannon>(null)
 
-    const { onCorrectGuess } = useInterstitialAd()
+    const { onCorrectGuess, onRoundEnd } = useInterstitialAd()
     const [input, setInput] = useState('')
     const [showDropdown, setShowDropdown] = useState(false)
 
@@ -160,7 +160,8 @@ export const Game = ({ categorySlug, levelType }: GameProps) => {
 
     const handleRoundEnd = useCallback(() => {
         setInput('')
-    }, [])
+        onRoundEnd()
+    }, [onRoundEnd])
 
     const category = useMemo(
         () => categories.find(c => c.slug === categorySlug),
