@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.2](https://github.com/Jubstaaa/pixel-guess/compare/v1.8.1...v1.8.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @jubstaa/glitchtip to ^1.1.0 ([#147](https://github.com/Jubstaaa/pixel-guess/issues/147)) ([976a9e7](https://github.com/Jubstaaa/pixel-guess/commit/976a9e73051ac01d3086ae52e46b65835f11837b))
+
 ## [1.8.1](https://github.com/Jubstaaa/pixel-guess/compare/v1.8.0...v1.8.1) (2026-12-11)
 
 
