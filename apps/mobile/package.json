@@ -23,7 +23,7 @@
         ]
     },
     "dependencies": {
-        "@jubstaa/glitchtip": "^1.0.1",
+        "@jubstaa/glitchtip": "^1.1.0",
         "@pixel-guess/shared": "workspace:*",
         "@rn-primitives/separator": "^1.5.2",
         "@rn-primitives/slot": "^1.5.2",
