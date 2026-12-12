@@ -2,6 +2,12 @@ name: CI
 
 on:
     pull_request:
+    push:
+        branches: [main]
+        paths:
+            - 'apps/mobile/**'
+            - '.release-please-manifest.json'
+            - '.github/workflows/release-ios.yml'
     workflow_call:
 
 permissions:
