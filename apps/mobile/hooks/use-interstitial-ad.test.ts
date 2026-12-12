@@ -20,12 +20,14 @@ type Listener = () => void
 
 const mockListeners = new Map<string, Listener>()
 
+const mockShow = jest.fn(() => Promise.resolve())
+
 const mockCreateForAdRequest = jest.fn((_unitId: string, _options: object) => ({
     addAdEventListener: (event: string, listener: Listener) => {
         mockListeners.set(event, listener)
     },
     load: jest.fn(),
-    show: jest.fn(() => Promise.resolve()),
+    show: mockShow,
 }))
 
 const mockInitializeAds = jest.fn<() => Promise<AdsConsentState>>()
@@ -57,6 +59,7 @@ const expectAdRequests = (count: number) =>
 
 beforeEach(() => {
     mockCreateForAdRequest.mockClear()
+    mockShow.mockClear()
     mockListeners.clear()
     jest.spyOn(Math, 'random').mockReturnValue(0)
 })
@@ -144,8 +147,28 @@ describe('useInterstitialAd', () => {
             for (let guess = 0; guess < FIRST_THRESHOLD; guess += 1) {
                 result.current.onCorrectGuess()
             }
+            result.current.onRoundEnd()
         })
 
         await expectAdRequests(2)
+    })
+
+    test('waits for the round to end before showing a due ad', async () => {
+        mockInitializeAds.mockResolvedValue(consentState({}))
+        const { result } = await renderHook(() => useInterstitialAd())
+        await expectAdRequests(1)
+        await emit('loaded')
+
+        await act(() => {
+            for (let guess = 0; guess < FIRST_THRESHOLD; guess += 1) {
+                result.current.onCorrectGuess()
+            }
+        })
+        expect(mockShow).not.toHaveBeenCalled()
+
+        await act(() => {
+            result.current.onRoundEnd()
+        })
+        expect(mockShow).toHaveBeenCalledTimes(1)
     })
 })

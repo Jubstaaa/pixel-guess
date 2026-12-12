@@ -15,9 +15,13 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import { Game } from './game'
 
 const mockOnCorrectGuess = jest.fn()
+const mockOnRoundEnd = jest.fn()
 
 jest.mock('@/hooks/use-interstitial-ad', () => ({
-    useInterstitialAd: () => ({ onCorrectGuess: mockOnCorrectGuess }),
+    useInterstitialAd: () => ({
+        onCorrectGuess: mockOnCorrectGuess,
+        onRoundEnd: mockOnRoundEnd,
+    }),
 }))
 
 jest.mock('../pixelated-image/pixelated-image', () => {
@@ -82,6 +86,7 @@ beforeEach(() => {
     jest.useFakeTimers()
     jest.spyOn(Math, 'random').mockReturnValue(0)
     mockOnCorrectGuess.mockClear()
+    mockOnRoundEnd.mockClear()
 })
 
 afterEach(() => {
@@ -98,8 +103,11 @@ describe('Game', () => {
 
         expectShowing(first.imageUrl, MAX_COUNT)
         expect(mockOnCorrectGuess).toHaveBeenCalledTimes(1)
+        expect(mockOnRoundEnd).not.toHaveBeenCalled()
 
         await finishReveal()
+
+        expect(mockOnRoundEnd).toHaveBeenCalledTimes(1)
 
         expectShowing(second.imageUrl, 0)
         expect(search()).toHaveDisplayValue('')

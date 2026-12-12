@@ -80,7 +80,9 @@ export const useInterstitialAd = () => {
 
     const onCorrectGuess = useCallback(() => {
         correctCount.current += 1
+    }, [])
 
+    const onRoundEnd = useCallback(() => {
         if (correctCount.current < nextShowAt.current) return
 
         if (adStatus.current === 'idle') {
@@ -99,5 +101,5 @@ export const useInterstitialAd = () => {
         nextShowAt.current = getNextThreshold()
     }, [requestAd])
 
-    return { onCorrectGuess }
+    return { onCorrectGuess, onRoundEnd }
 }
