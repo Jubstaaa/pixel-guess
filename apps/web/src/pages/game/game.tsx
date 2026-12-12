@@ -1,20 +1,17 @@
 import type { Category, Character, Difficulty } from '@pixel-guess/shared'
 
-import {
-    categories,
-    charactersByCategory,
-    getImagePath,
-    useGameRound,
-} from '@pixel-guess/shared'
+import { categories, getImagePath, useGameRound } from '@pixel-guess/shared'
 import { ChevronLeft, SkipForward } from 'lucide-react'
 import { Fragment } from 'react'
-import { Link, Navigate, useParams } from 'react-router'
+import { Link, Navigate, useLoaderData, useParams } from 'react-router'
 
 import { adPlacements } from '@/ads/ad-placements'
 import { AdSlot } from '@/ads/ad-slot'
 import { useMediaQuery } from '@/ads/use-media-query'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+
+import type { gameLoader } from './game-loader'
 
 import { CharacterSearch } from './character-search'
 import { triggerConfetti } from './confetti'
@@ -33,11 +30,9 @@ export const GamePage = () => {
         categorySlug: string
         difficulty: string
     }>()
+    const characters = useLoaderData<typeof gameLoader>()
 
     const category = categories.find(c => c.slug === categorySlug)
-    const characters = categorySlug
-        ? charactersByCategory[categorySlug]
-        : undefined
 
     if (
         !category ||

@@ -6,6 +6,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { GamePage } from './game'
+import { gameLoader } from './game-loader'
 
 vi.mock('./confetti', () => ({ triggerConfetti: vi.fn() }))
 vi.mock('@/ads/ad-placements', () => ({
@@ -20,13 +21,14 @@ const flags = charactersByCategory.flags ?? []
 const answer = flags[0]?.name ?? ''
 const wrong = flags[1]?.name ?? ''
 
-const renderGame = (path = '/flags/easy') =>
+const renderGame = async (path = '/flags/easy') => {
     render(
         <RouterProvider
             router={createMemoryRouter(
                 [
                     {
                         element: <GamePage />,
+                        loader: gameLoader,
                         path: '/:categorySlug/:difficulty',
                     },
                     { element: <p>home</p>, path: '/' },
@@ -35,6 +37,12 @@ const renderGame = (path = '/flags/easy') =>
             )}
         />
     )
+    await vi.waitFor(() =>
+        expect(
+            screen.queryByText('home') ?? screen.queryByRole('combobox')
+        ).toBeTruthy()
+    )
+}
 
 const search = () => screen.getByRole('combobox', { name: /guess/i })
 
@@ -49,33 +57,33 @@ beforeEach(() => {
 })
 
 describe('GamePage', () => {
-    test('sends unknown categories back home', () => {
-        renderGame('/not-a-category/easy')
+    test('sends unknown categories back home', async () => {
+        await renderGame('/not-a-category/easy')
         expect(screen.getByText('home')).toBeTruthy()
     })
 
-    test('sends unknown difficulties back home', () => {
-        renderGame('/flags/medium')
+    test('sends unknown difficulties back home', async () => {
+        await renderGame('/flags/medium')
         expect(screen.getByText('home')).toBeTruthy()
     })
 
-    test('the back link is named for screen readers', () => {
-        renderGame()
+    test('the back link is named for screen readers', async () => {
+        await renderGame()
         expect(
             screen.getByRole('link', { name: 'Back to categories' })
         ).toBeTruthy()
     })
 
-    test('a wrong guess disappears from the suggestions', () => {
-        renderGame()
+    test('a wrong guess disappears from the suggestions', async () => {
+        await renderGame()
         guess(wrong)
         fireEvent.change(search(), { target: { value: wrong } })
         expect(screen.queryByRole('option', { name: wrong })).toBeNull()
     })
 
-    test('guessing is blocked while the answer is revealed', () => {
+    test('guessing is blocked while the answer is revealed', async () => {
         vi.useFakeTimers()
-        renderGame()
+        await renderGame()
         guess(answer)
         expect((search() as HTMLInputElement).disabled).toBe(true)
         expect(
@@ -85,9 +93,9 @@ describe('GamePage', () => {
         vi.useRealTimers()
     })
 
-    test('the next round starts after the reveal with every suggestion back', () => {
+    test('the next round starts after the reveal with every suggestion back', async () => {
         vi.useFakeTimers()
-        renderGame()
+        await renderGame()
         guess(wrong)
         guess(answer)
         act(() => {
@@ -123,8 +131,8 @@ const loadAds = async () => {
 describe.each([1440, 1920])('GamePage ads at %ipx', width => {
     beforeEach(() => setMedia({ width }))
 
-    test('puts a 160x600 ad in each gutter beside the game', () => {
-        renderGame()
+    test('puts a 160x600 ad in each gutter beside the game', async () => {
+        await renderGame()
         expect(ads()).toHaveLength(2)
         const gutters = ads().map(ad =>
             [...ad.classList].find(c => /^(?:left|right)-/.test(c))
@@ -140,13 +148,13 @@ describe.each([1440, 1920])('GamePage ads at %ipx', width => {
         }
     })
 
-    test('the sidebars come after the game in keyboard order', () => {
-        renderGame()
+    test('the sidebars come after the game in keyboard order', async () => {
+        await renderGame()
         for (const ad of ads()) expect(follows(search(), ad)).toBe(true)
     })
 
     test('requests only the sidebar ads, never the mobile banner', async () => {
-        renderGame()
+        await renderGame()
         await loadAds()
         expect(requestedSlots()).toEqual(['1111111111', '1111111111'])
     })
@@ -155,8 +163,8 @@ describe.each([1440, 1920])('GamePage ads at %ipx', width => {
 describe.each([390, 1279])('GamePage ads at %ipx', width => {
     beforeEach(() => setMedia({ width }))
 
-    test('shows one 320x50 banner below the guess input', () => {
-        renderGame()
+    test('shows one 320x50 banner below the guess input', async () => {
+        await renderGame()
         expect(ads()).toHaveLength(1)
         const box = firstAd().querySelector('[data-ad-box]')
         expect(box?.classList).toContain('w-80')
@@ -165,19 +173,19 @@ describe.each([390, 1279])('GamePage ads at %ipx', width => {
     })
 
     test('requests only the banner, never the hidden sidebar ads', async () => {
-        renderGame()
+        await renderGame()
         await loadAds()
         expect(requestedSlots()).toEqual(['2222222222'])
     })
 })
 
 describe('GamePage ads', () => {
-    test('the game column is the same with and without the sidebars', () => {
+    test('the game column is the same with and without the sidebars', async () => {
         const column = () =>
             screen.getByRole('link', { name: 'Back to categories' })
                 .parentElement!.parentElement!
         setMedia({ width: 390 })
-        renderGame()
+        await renderGame()
         const narrow = column().className
 
         act(() => setMedia({ width: 1440 }))
@@ -187,9 +195,9 @@ describe('GamePage ads', () => {
 
     test.each([390, 1440])(
         'no ad sits between the header and the image at %ipx',
-        width => {
+        async width => {
             setMedia({ width })
-            renderGame()
+            await renderGame()
             const header = screen.getByRole('link', {
                 name: 'Back to categories',
             })
@@ -200,9 +208,9 @@ describe('GamePage ads', () => {
         }
     )
 
-    test('swaps the placements when the screen crosses the breakpoint', () => {
+    test('swaps the placements when the screen crosses the breakpoint', async () => {
         setMedia({ width: 1440 })
-        renderGame()
+        await renderGame()
         expect(ads()).toHaveLength(2)
 
         act(() => setMedia({ width: 390 }))

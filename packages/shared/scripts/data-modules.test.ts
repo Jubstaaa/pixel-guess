@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import {
     renderCategoriesModule,
+    renderCharacterLoadersModule,
     renderCharactersByCategoryModule,
     serializeCharacters,
 } from './data-modules'
@@ -40,6 +41,17 @@ describe('renderCharactersByCategoryModule', () => {
         expect(source).toContain("} from './characters'")
         expect(source).toContain('    movies: movieCharacters,')
         expect(source).toContain("    'tv-shows': tvShowCharacters,")
+    })
+})
+
+describe('renderCharacterLoadersModule', () => {
+    test('loads each category from its own module on demand', () => {
+        const source = renderCharacterLoadersModule([movies, tvShows])
+        expect(source).toContain(
+            "(await import('./characters/movies')).movieCharacters"
+        )
+        expect(source).toContain("    'tv-shows': async () =>")
+        expect(source).not.toContain("from './characters'")
     })
 })
 
