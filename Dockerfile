@@ -24,8 +24,8 @@ WORKDIR /app
 COPY . ./
 RUN bun install --frozen-lockfile
 ARG VITE_GLITCHTIP_DSN=""
-ARG VITE_GIT_SHA=""
-RUN bun run build:web
+ARG RELEASE_ID=""
+RUN VITE_RELEASE_ID="$RELEASE_ID" bun run build:web
 
 FROM nginxinc/nginx-unprivileged:1.31-alpine-slim@sha256:a8cb0f33d51fa107c96fd2bd3a71aaf564ec131e9d2bdf8700944f0ed8b170d7 AS runner
 LABEL service=pixelguess
