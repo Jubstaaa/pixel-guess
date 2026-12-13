@@ -8,6 +8,9 @@ import { defineConfig } from 'vite'
 const isTest = Boolean(process.env.VITEST)
 
 export default defineConfig({
+    build: {
+        sourcemap: true,
+    },
     plugins: [tailwindcss(), isTest ? react() : reactRouter()],
     resolve: {
         alias: {
