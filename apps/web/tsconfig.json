@@ -7,6 +7,7 @@
         "jsx": "react-jsx",
         "noEmit": true,
         "composite": false,
+        "rootDirs": [".", "./.react-router/types"],
         "paths": {
             "@/*": ["./src/*"]
         },
@@ -15,9 +16,9 @@
     },
     "include": [
         "src",
+        ".react-router/types/**/*",
         "vite-env.d.ts",
-        "preload-game-chunk.ts",
-        "preload-game-chunk.test.ts",
+        "react-router.config.ts",
         "vite.config.ts",
         "eslint.config.ts",
         "prettier.config.ts"

@@ -6,9 +6,7 @@ import { CONTACT_EMAIL } from '../site'
 
 interface ContentPageProps {
     children: ReactNode
-    description: string
     heading: string
-    title: string
 }
 
 interface ParagraphProps {
@@ -21,23 +19,11 @@ interface SectionProps {
     title: ReactNode
 }
 
-export const ContentPage = ({
-    children,
-    description,
-    heading,
-    title,
-}: ContentPageProps) => (
-    <Fragment>
-        <title>{title}</title>
-        <meta content={description} name="description" />
-
-        <div className="mx-auto max-w-2xl px-4 py-12">
-            <h1 className="mb-6 text-3xl font-black text-foreground">
-                {heading}
-            </h1>
-            {children}
-        </div>
-    </Fragment>
+export const ContentPage = ({ children, heading }: ContentPageProps) => (
+    <div className="mx-auto max-w-2xl px-4 py-12">
+        <h1 className="mb-6 text-3xl font-black text-foreground">{heading}</h1>
+        {children}
+    </div>
 )
 
 export const ExternalLink = ({

@@ -106,16 +106,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pixelguessgame.com/fortnite/easy</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pixelguessgame.com/fortnite/hard</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pixelguessgame.com/genshin-impact/easy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

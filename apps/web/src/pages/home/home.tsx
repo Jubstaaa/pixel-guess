@@ -1,3 +1,5 @@
+import type { MetaArgs } from 'react-router'
+
 import { categories } from '@pixel-guess/shared'
 import { Fragment } from 'react'
 import { Link } from 'react-router'
@@ -5,6 +7,7 @@ import { Link } from 'react-router'
 import { adPlacements } from '@/ads/ad-placements'
 import { AdSlot } from '@/ads/ad-slot'
 import { useMediaQuery } from '@/ads/use-media-query'
+import { pageMeta } from '@/seo'
 import { APP_STORE_URL } from '@/site'
 
 import { CategoryCard } from './category-card'
@@ -127,20 +130,19 @@ const AboutGame = () => (
     </div>
 )
 
-export const HomePage = () => (
-    <Fragment>
-        <title>
-            Pixel Guess: Guess Hidden Images by Pixel | Fun Image Guessing Game
-        </title>
-        <meta
-            content={`Join Pixel Guess and challenge yourself to guess hidden images, pixel by pixel. Choose from ${categories.length} categories including anime, games, movies, sports and more. Free online image guessing game for all ages.`}
-            name="description"
-        />
+export const meta = ({ location }: MetaArgs) =>
+    pageMeta({
+        description: `Join Pixel Guess and challenge yourself to guess hidden images, pixel by pixel. Choose from ${categories.length} categories including anime, games, movies, sports and more. Free online image guessing game for all ages.`,
+        pathname: location.pathname,
+        title: 'Pixel Guess: Guess Hidden Images by Pixel | Fun Image Guessing Game',
+    })
 
-        <div className="mx-auto max-w-2xl px-4 py-12">
-            <HomeHero />
-            <CategoryGrid />
-            <AboutGame />
-        </div>
-    </Fragment>
+const HomePage = () => (
+    <div className="mx-auto max-w-2xl px-4 py-12">
+        <HomeHero />
+        <CategoryGrid />
+        <AboutGame />
+    </div>
 )
+
+export default HomePage

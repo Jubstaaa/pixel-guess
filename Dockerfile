@@ -32,7 +32,7 @@ LABEL service=pixelguess
 USER root
 RUN apk upgrade --no-cache
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=web /app/apps/web/dist /usr/share/nginx/html
+COPY --from=web /app/apps/web/dist/client /usr/share/nginx/html
 USER 101
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --start-interval=1s --retries=3 \

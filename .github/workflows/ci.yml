@@ -47,13 +47,15 @@ jobs:
             - run: bun run build:web
             - name: Sanity-check the web build
               run: |
-                  test -s apps/web/dist/index.html
-                  test "$(find apps/web/dist -type f | wc -l)" -ge 10
-                  test -s apps/web/dist/game-images/categories/movies.webp
-                  entry=$(find apps/web/dist/assets -name 'index-*.js')
+                  test -s apps/web/dist/client/index.html
+                  test -s apps/web/dist/client/__spa-fallback.html
+                  test "$(find apps/web/dist/client -type f | wc -l)" -ge 10
+                  test -s apps/web/dist/client/game-images/categories/movies.webp
+                  grep -q '<title>Pixel Guess: Flags Category | Easy Mode</title>' apps/web/dist/client/flags/easy/index.html
+                  entry=$(find apps/web/dist/client/assets -name 'entry.client-*.js' -o -name 'root-*.js')
                   test -n "$entry"
-                  if grep -q 'Afghanistan' "$entry"; then
-                      echo "::error::character data leaked into the entry chunk"
+                  if grep -q 'Afghanistan' $entry apps/web/dist/client/flags/easy/index.html; then
+                      echo "::error::character data leaked into the entry chunk or a prerendered page"
                       exit 1
                   fi
 
@@ -90,19 +92,22 @@ jobs:
             build-script: build:web
 
     smoke:
-        needs: web-changed
+        needs: [web-changed, image]
         if: ${{ needs.web-changed.outputs.web == 'true' }}
+        permissions:
+            contents: read
+            packages: read
         uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@3637da86f307e3f85c1d91160aa8217009eaea10 # v8.0.3
         with:
             node-version-file: .node-version
-            build-script: build:web
-            start-command: bun run --cwd apps/web preview --port 3001
-            start-url: http://localhost:3001
+            image: ghcr.io/jubstaaa/pixel-guess:${{ needs.image.outputs.tag }}
+            start-url: http://app:8080
             base-urls: https://localhost:3000
             paths: |
                 /
                 /how-to-play
                 /about
+                /flags/easy
 
     image:
         if: ${{ github.event_name == 'pull_request' }}
