@@ -7,6 +7,6 @@ export function initGlitchtip(dsn: string | undefined): void {
         ...glitchtipOptions,
         dsn,
         environment: import.meta.env.MODE,
-        release: import.meta.env.VITE_GIT_SHA,
+        release: import.meta.env.VITE_RELEASE_ID,
     })
 }
