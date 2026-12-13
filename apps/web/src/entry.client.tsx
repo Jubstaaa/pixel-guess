@@ -4,7 +4,7 @@ import { HydratedRouter } from 'react-router/dom'
 
 import { initSentry } from './sentry'
 
-initSentry(import.meta.env.VITE_GLITCHTIP_DSN)
+initSentry(import.meta.env.VITE_SENTRY_DSN)
 
 startTransition(() => {
     hydrateRoot(

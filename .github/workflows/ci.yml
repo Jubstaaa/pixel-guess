@@ -4,17 +4,12 @@ on:
     pull_request:
     push:
         branches: [main]
-        paths:
-            - 'apps/mobile/**'
-            - '.release-please-manifest.json'
-            - '.github/workflows/release-ios.yml'
-    workflow_call:
 
 permissions:
     contents: read
 
 concurrency:
-    group: ci-${{ github.ref }}-${{ github.workflow }}
+    group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
     cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -78,6 +73,9 @@ jobs:
                         - turbo.json
                         - tsconfig.base.json
                         - bunfig.toml
+                        - Dockerfile
+                        - .dockerignore
+                        - nginx.conf
                         - .github/workflows/ci.yml
 
     lighthouse:
@@ -101,14 +99,15 @@ jobs:
             image: ghcr.io/jubstaaa/pixel-guess:${{ needs.image.outputs.tag }}
             start-url: http://app:8080
             base-urls: https://localhost:3000
-            paths: |
+            paths: &smoke-paths |
                 /
                 /how-to-play
                 /about
                 /flags/easy
 
     image:
-        if: ${{ github.event_name == 'pull_request' }}
+        needs: web-changed
+        if: ${{ needs.web-changed.outputs.web == 'true' }}
         permissions:
             contents: read
             packages: write
@@ -118,8 +117,19 @@ jobs:
         with:
             image: ghcr.io/jubstaaa/pixel-guess
             push: true
-            build-args: |
-                VITE_GLITCHTIP_DSN=${{ vars.VITE_GLITCHTIP_DSN }}
+            build-args: &web-build-args |
+                VITE_SENTRY_DSN=${{ vars.VITE_SENTRY_DSN }}
+            deploy-paths: &web-deploy-paths |
+                .
+                :(exclude).github
+                :(exclude,glob)**/*.md
+                :(exclude)apps/mobile
+                :(exclude).devcontainer
+                :(exclude)compose.yaml
+                :(exclude)lefthook.yml
+                :(exclude)renovate.json
+                :(exclude).release-please-manifest.json
+                :(exclude)release-please-config.json
 
     check:
         if: always()
@@ -131,3 +141,52 @@ jobs:
               with:
                   allowed-skips: image, web-changed, lighthouse, smoke
                   jobs: ${{ toJSON(needs) }}
+
+    deploy:
+        needs: check
+        if: ${{ !cancelled() && github.event_name == 'push' }}
+        permissions:
+            contents: read
+            packages: write
+            id-token: write
+            attestations: write
+            issues: write
+        uses: Jubstaaa/deploy-actions/.github/workflows/kamal-deploy.yml@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
+        with:
+            image: ghcr.io/jubstaaa/pixel-guess
+            url: https://pixelguessgame.com
+            ci-result: ${{ needs.check.result }}
+            build-args: *web-build-args
+            deploy-paths: *web-deploy-paths
+            cloudflare-zone-id: 744a5a5e3054ed43c82043b8f7799195
+            cloudflare-purge-hosts: pixelguessgame.com
+        secrets:
+            DO_HOST: ${{ secrets.DO_HOST }}
+            DO_KNOWN_HOSTS: ${{ secrets.DO_KNOWN_HOSTS }}
+            KAMAL_SSH_KEY: ${{ secrets.KAMAL_SSH_KEY }}
+            CLOUDFLARE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
+
+    production-smoke:
+        needs: deploy
+        if: ${{ needs.deploy.outputs.deployed == 'true' }}
+        permissions:
+            contents: read
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
+        with:
+            base-urls: https://pixelguessgame.com
+            wait-for-url: 60
+            paths: *smoke-paths
+
+    release:
+        needs: check
+        if: ${{ github.event_name == 'push' }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: write
+            pull-requests: write
+        steps:
+            - uses: Jubstaaa/deploy-actions/release-please@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
+              with:
+                  client-id: ${{ vars.APP_CLIENT_ID }}
+                  private-key: ${{ secrets.APP_PRIVATE_KEY }}

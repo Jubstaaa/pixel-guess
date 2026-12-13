@@ -1,4 +1,16 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": ["github>Jubstaaa/configs"]
+    "extends": ["github>Jubstaaa/configs"],
+    "customManagers": [
+        {
+            "customType": "regex",
+            "description": "Tool versions marked with a renovate comment on the line above.",
+            "managerFilePatterns": [
+                "/^\\.github/workflows/release-ios\\.yml$/"
+            ],
+            "matchStrings": [
+                "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s+[\\w-]+: (?<currentValue>\\S+)"
+            ]
+        }
+    ]
 }

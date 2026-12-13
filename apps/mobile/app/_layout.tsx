@@ -9,7 +9,7 @@ import { Fragment, useEffect } from 'react'
 import { initializeAds } from '@/lib/ads'
 import { initSentry } from '@/lib/sentry'
 
-initSentry(process.env.EXPO_PUBLIC_GLITCHTIP_DSN)
+initSentry(process.env.EXPO_PUBLIC_SENTRY_DSN)
 
 const RootLayout = () => {
     useEffect(() => {

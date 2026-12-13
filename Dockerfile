@@ -18,12 +18,20 @@ ENTRYPOINT ["sh", "-c", "bun install --frozen-lockfile && exec \"$@\"", "--"]
 CMD ["bun", "run", "--cwd", "apps/web", "dev", "--host", "0.0.0.0", "--strictPort"]
 
 # hadolint ignore=DL3057
-FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS web
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS prune
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
 COPY . ./
-RUN bun install --frozen-lockfile
-ARG VITE_GLITCHTIP_DSN=""
+RUN bun x turbo@"$(bun -p "require('./package.json').devDependencies.turbo")" prune @pixel-guess/web --docker
+
+# hadolint ignore=DL3057
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS web
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
+WORKDIR /app
+COPY --from=prune /app/out/json/ ./
+RUN --mount=type=cache,target=/root/.bun/install/cache bun install --frozen-lockfile
+COPY --from=prune /app/out/full/ ./
+ARG VITE_SENTRY_DSN=""
 ARG RELEASE_ID=""
 RUN VITE_RELEASE_ID="$RELEASE_ID" bun run build:web
 

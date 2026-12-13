@@ -1,0 +1,34 @@
+name: Rollback web
+
+on:
+    workflow_dispatch:
+        inputs:
+            version:
+                description: 'Full SHA of an earlier commit on main whose image is deployed again.'
+                type: string
+                required: true
+
+permissions:
+    contents: read
+
+jobs:
+    deploy:
+        permissions:
+            contents: read
+            packages: write
+            id-token: write
+            attestations: write
+            issues: write
+        uses: Jubstaaa/deploy-actions/.github/workflows/kamal-deploy.yml@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
+        with:
+            image: ghcr.io/jubstaaa/pixel-guess
+            url: https://pixelguessgame.com
+            ci-result: skipped
+            version: ${{ inputs.version }}
+            cloudflare-zone-id: 744a5a5e3054ed43c82043b8f7799195
+            cloudflare-purge-hosts: pixelguessgame.com
+        secrets:
+            DO_HOST: ${{ secrets.DO_HOST }}
+            DO_KNOWN_HOSTS: ${{ secrets.DO_KNOWN_HOSTS }}
+            KAMAL_SSH_KEY: ${{ secrets.KAMAL_SSH_KEY }}
+            CLOUDFLARE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}

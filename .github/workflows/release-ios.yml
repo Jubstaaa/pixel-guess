@@ -6,22 +6,16 @@ on:
 
 permissions: {}
 
+env:
+    # renovate: datasource=npm depName=eas-cli
+    EAS_VERSION: 28.2.0
+
 concurrency:
     group: release-ios
     cancel-in-progress: false
 
 jobs:
-    gate:
-        uses: ./.github/workflows/ci.yml
-        permissions:
-            contents: read
-            pull-requests: read
-            packages: write
-            id-token: write
-            attestations: write
-
     build:
-        needs: gate
         runs-on: ubuntu-latest
         timeout-minutes: 15
         permissions:
@@ -48,20 +42,14 @@ jobs:
                       echo "::error::Tag $TAG does not match apps/mobile/package.json version $version"
                       exit 1
                   fi
-            - uses: expo/expo-github-action@5273c2136bd09c2a341fe3340d3e767ce5a13015 # 9.0.2
-              with:
-                  eas-version: latest
-                  eas-cache: false
-                  expo-cache: false
-                  packager: npm
-                  token: ${{ secrets.EXPO_TOKEN }}
             - name: Give EAS the Sentry token for the source map upload
               working-directory: apps/mobile
               env:
                   EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
                   SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-              run: eas env:set --name SENTRY_AUTH_TOKEN --value "$SENTRY_AUTH_TOKEN" --environment production --visibility secret --non-interactive
+              run: npx --yes "eas-cli@$EAS_VERSION" env:set --name SENTRY_AUTH_TOKEN --value "$SENTRY_AUTH_TOKEN" --environment production --visibility secret --non-interactive
             - uses: Jubstaaa/deploy-actions/eas-build@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
               with:
                   expo-token: ${{ secrets.EXPO_TOKEN }}
                   working-directory: apps/mobile
+                  eas-version: ${{ env.EAS_VERSION }}
