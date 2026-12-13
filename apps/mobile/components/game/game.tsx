@@ -66,12 +66,12 @@ function ConfettiLayer({
     return (
         <View className="pointer-events-none absolute inset-0 z-50">
             <ConfettiCannon
+                ref={cannonRef}
                 autoStart={false}
                 colors={CONFETTI_COLORS}
                 count={80}
                 fadeOut
                 origin={{ x: 0, y: 0 }}
-                ref={cannonRef}
             />
         </View>
     )
@@ -80,7 +80,6 @@ function ConfettiLayer({
 function DismissOverlay({ onPress }: { onPress: () => void }) {
     return (
         <Pressable
-            onPress={onPress}
             style={{
                 bottom: 0,
                 left: 0,
@@ -89,6 +88,7 @@ function DismissOverlay({ onPress }: { onPress: () => void }) {
                 top: 0,
                 zIndex: 9,
             }}
+            onPress={onPress}
         />
     )
 }
@@ -104,18 +104,18 @@ function ImagePanel({
     return (
         <Card className="relative gap-0 overflow-hidden rounded-3xl py-0 shadow-2xl">
             <PixelatedImage
+                key={imageUrl}
                 count={displayCount}
                 imageType={imageType}
                 imageUrl={imageUrl}
-                key={imageUrl}
                 levelType={levelType}
                 size={320}
             />
             <Button
                 className="absolute right-3 top-3 h-auto gap-1.5 rounded-xl border border-border/50 bg-background/80 px-3 py-1.5 opacity-100"
                 disabled={isRevealed}
-                onPress={onSkip}
-                variant="ghost">
+                variant="ghost"
+                onPress={onSkip}>
                 <SkipForward color={COLORS.mutedForeground} size={14} />
                 <Text className="text-xs font-medium text-muted-foreground">
                     Skip
@@ -137,11 +137,11 @@ function SearchField({
             autoCorrect={false}
             className="h-[56px] rounded-2xl border-border bg-surface px-5 text-[16px] opacity-100 shadow-none"
             editable={editable}
-            onChangeText={onChangeText}
-            onFocus={onFocus}
             placeholder="Search character..."
             placeholderTextColor={COLORS.mutedForeground}
             value={value}
+            onChangeText={onChangeText}
+            onFocus={onFocus}
         />
     )
 }
@@ -186,7 +186,10 @@ export const Game = ({ categorySlug, levelType }: GameProps) => {
 
     const handleSelect = useCallback(
         (character: Character, index: number) => {
-            if (!select(character, index)) return
+            if (!select(character, index)) {
+                return
+            }
+
             Keyboard.dismiss()
             setShowDropdown(false)
         },
@@ -229,6 +232,7 @@ export const Game = ({ categorySlug, levelType }: GameProps) => {
                     <View className="w-full" style={{ zIndex: 10 }}>
                         <SearchField
                             editable={!isRevealed}
+                            value={input}
                             onChangeText={v => {
                                 setInput(v)
                                 setShowDropdown(true)
@@ -236,7 +240,6 @@ export const Game = ({ categorySlug, levelType }: GameProps) => {
                             onFocus={() => {
                                 setShowDropdown(true)
                             }}
-                            value={input}
                         />
 
                         {showDropdown && (

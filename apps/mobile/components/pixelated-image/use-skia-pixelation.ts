@@ -41,6 +41,10 @@ export const computeBlockSize = (
 export const usePixelateShader = () =>
     useMemo(() => {
         const effect = Skia.RuntimeEffect.Make(PIXELATE_SHADER_SRC)
-        if (!effect) throw new Error('Failed to compile pixelation shader')
+
+        if (!effect) {
+            throw new Error('Failed to compile pixelation shader')
+        }
+
         return effect
     }, [])

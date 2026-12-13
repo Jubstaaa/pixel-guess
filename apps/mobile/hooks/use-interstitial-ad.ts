@@ -26,6 +26,7 @@ export const useInterstitialAd = () => {
             adStatus.current = 'loading'
 
             const consent = await initializeAds()
+
             if (!isMounted.current || !consent.canRequestAds) {
                 adRef.current = null
                 adStatus.current = 'idle'
@@ -83,7 +84,9 @@ export const useInterstitialAd = () => {
     }, [])
 
     const onRoundEnd = useCallback(() => {
-        if (correctCount.current < nextShowAt.current) return
+        if (correctCount.current < nextShowAt.current) {
+            return
+        }
 
         if (adStatus.current === 'idle') {
             requestAd()
@@ -91,7 +94,9 @@ export const useInterstitialAd = () => {
             return
         }
 
-        if (adStatus.current !== 'loaded') return
+        if (adStatus.current !== 'loaded') {
+            return
+        }
 
         adRef.current?.show().catch(() => {
             requestAd()

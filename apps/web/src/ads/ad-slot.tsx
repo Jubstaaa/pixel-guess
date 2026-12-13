@@ -32,7 +32,9 @@ export const AdSlot = ({
 }: AdSlotProps) => {
     const { pathname } = useLocation()
 
-    if (!slot) return null
+    if (!slot) {
+        return null
+    }
 
     return (
         <aside
@@ -56,7 +58,7 @@ const AdBox = ({ size, slot }: { size: AdSize; slot: string }) => {
     })
 
     return (
-        <div className={box} data-ad-box ref={ref}>
+        <div ref={ref} className={box} data-ad-box>
             {interacted && inView && (
                 <>
                     <script async crossOrigin="anonymous" src={AD_SCRIPT} />

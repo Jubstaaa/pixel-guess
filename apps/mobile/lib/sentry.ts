@@ -1,7 +1,10 @@
 import * as Sentry from '@sentry/react-native'
 
 export function initSentry(dsn: string | undefined): void {
-    if (!dsn) return
+    if (!dsn) {
+        return
+    }
+
     Sentry.init({
         dsn,
         enableAutoSessionTracking: false,

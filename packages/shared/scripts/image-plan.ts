@@ -35,9 +35,11 @@ export function planImages(
             const baseName = toFileName(char.name)
             const count = usedNames.get(baseName) ?? 0
             const fileName = count > 0 ? `${baseName}-${count}` : baseName
+
             usedNames.set(baseName, count + 1)
 
             const localKey = `${result.meta.slug}/${fileName}.webp`
+
             keyed.push({ localKey, name: char.name })
             tasks.push({
                 localKey,
@@ -51,6 +53,7 @@ export function planImages(
 
     for (const { meta } of results) {
         const iconKey = `categories/${meta.slug}.webp`
+
         tasks.push({
             localKey: iconKey,
             outPath: join(imagesDir, iconKey),

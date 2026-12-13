@@ -22,6 +22,7 @@ test.each([
                 imageUrl="movies/x.webp"
             />
         )
+
         expect(container.firstElementChild?.classList).toContain(aspect)
         expect(container.querySelector('canvas')?.classList).toContain(
             'object-contain'

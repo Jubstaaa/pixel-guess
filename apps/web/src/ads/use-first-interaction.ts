@@ -21,7 +21,9 @@ const subscribe = (listener: () => void) => {
             window.addEventListener(event, markInteracted, { passive: true })
         })
     }
+
     listeners.add(listener)
+
     return () => {
         listeners.delete(listener)
     }

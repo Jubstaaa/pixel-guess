@@ -71,6 +71,7 @@ afterEach(() => {
 describe('useInterstitialAd', () => {
     test('requests no ad when consent does not allow requesting ads', async () => {
         const consent = Promise.resolve(consentState({ canRequestAds: false }))
+
         mockInitializeAds.mockReturnValue(consent)
 
         await renderHook(() => useInterstitialAd())
@@ -130,6 +131,7 @@ describe('useInterstitialAd', () => {
         const withdrawn = Promise.resolve(
             consentState({ canRequestAds: false })
         )
+
         mockInitializeAds.mockReturnValue(withdrawn)
         await emit('closed')
         await withdrawn
@@ -140,6 +142,7 @@ describe('useInterstitialAd', () => {
     test('retries a failed load when the next ad is due', async () => {
         mockInitializeAds.mockResolvedValue(consentState({}))
         const { result } = await renderHook(() => useInterstitialAd())
+
         await expectAdRequests(1)
 
         await emit('error')
@@ -147,6 +150,7 @@ describe('useInterstitialAd', () => {
             for (let guess = 0; guess < FIRST_THRESHOLD; guess += 1) {
                 result.current.onCorrectGuess()
             }
+
             result.current.onRoundEnd()
         })
 
@@ -156,6 +160,7 @@ describe('useInterstitialAd', () => {
     test('waits for the round to end before showing a due ad', async () => {
         mockInitializeAds.mockResolvedValue(consentState({}))
         const { result } = await renderHook(() => useInterstitialAd())
+
         await expectAdRequests(1)
         await emit('loaded')
 

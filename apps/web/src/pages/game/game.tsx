@@ -40,7 +40,11 @@ const difficultyLabel = (difficulty: string) =>
 
 export const meta = ({ location, params }: Route.MetaArgs) => {
     const category = findCategory(params.categorySlug)
-    if (!category) return []
+
+    if (!category) {
+        return []
+    }
+
     return pageMeta({
         description: `${category.name} Category: Test your skills in guessing hidden images pixel by pixel in the ${category.name} category. Choose your challenge and start guessing!`,
         image: { alt: category.name, url: getImageUrl(category.icon) },
@@ -55,6 +59,7 @@ export const clientLoader = async ({
     const load = params.categorySlug
         ? characterLoaders[params.categorySlug]
         : undefined
+
     return load ? await load() : null
 }
 
@@ -104,10 +109,10 @@ const GameContent = ({
                     <Button
                         className="absolute top-2 right-2 rounded-xl border-border/50 bg-background/80 text-xs text-muted-foreground backdrop-blur-sm"
                         disabled={isRevealed}
-                        onClick={skip}
                         size="sm"
                         type="button"
-                        variant="outline">
+                        variant="outline"
+                        onClick={skip}>
                         <SkipForward aria-hidden="true" />
                         Skip
                     </Button>

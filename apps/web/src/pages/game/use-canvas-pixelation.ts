@@ -31,17 +31,25 @@ export const useCanvasPixelation = (
     const [loadAttempt, setLoadAttempt] = useState(0)
 
     useEffect(() => {
-        if (!imageUrl) return
+        if (!imageUrl) {
+            return
+        }
 
         let isStale = false
         const img = new Image()
 
         img.onload = () => {
-            if (!isStale) setDecoded({ image: img, url: imageUrl })
+            if (!isStale) {
+                setDecoded({ image: img, url: imageUrl })
+            }
         }
+
         img.onerror = () => {
-            if (!isStale) setFailedUrl(imageUrl)
+            if (!isStale) {
+                setFailedUrl(imageUrl)
+            }
         }
+
         img.src = getImagePath(imageUrl)
 
         return () => {
@@ -53,19 +61,27 @@ export const useCanvasPixelation = (
 
     useLayoutEffect(() => {
         const canvas = canvasRef.current
-        if (!current || !canvas) return
+
+        if (!current || !canvas) {
+            return
+        }
 
         const ctx = canvas.getContext('2d', { willReadFrequently: true })
         const { image, url } = current
+
         if (!ctx || !image.width || !image.height) {
             setFailedUrl(url)
+
             return
         }
 
         try {
             drawRound({ canvas, count, ctx, difficulty, image, imageType })
         } catch (error) {
-            if (!(error instanceof DOMException)) throw error
+            if (!(error instanceof DOMException)) {
+                throw error
+            }
+
             // eslint-disable-next-line react-hooks/set-state-in-effect -- canvas taint is only detectable while drawing, so the failure has to be reported from this effect
             setFailedUrl(url)
         }
@@ -125,15 +141,20 @@ const drawRound = ({
     ctx.drawImage(image, 0, 0, width, height)
 
     if (count === MAX_COUNT) {
-        if (grayscale) applyGrayscale(ctx, width, height)
+        if (grayscale) {
+            applyGrayscale(ctx, width, height)
+        }
+
         return
     }
+
     const blockSize = computeBlockSize(
         count,
         difficulty,
         Math.min(width, height),
         imageType
     )
+
     applyPixelation({ blockSize, ctx, grayscale, height, width })
 }
 
@@ -144,11 +165,14 @@ const applyGrayscale = (
 ) => {
     const imageData = ctx.getImageData(0, 0, width, height)
     const { data } = imageData
+
     for (let i = 0; i < data.length; i += 4) {
         const avg =
             ((data[i] ?? 0) + (data[i + 1] ?? 0) + (data[i + 2] ?? 0)) / 3
+
         data[i] = data[i + 1] = data[i + 2] = avg
     }
+
     ctx.putImageData(imageData, 0, 0)
 }
 
@@ -177,6 +201,7 @@ const applyPixelation = ({
 
             if (grayscale) {
                 const avg = (r + g + b) / 3
+
                 r = g = b = avg
             }
 

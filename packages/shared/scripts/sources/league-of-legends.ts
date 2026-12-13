@@ -28,6 +28,7 @@ export async function fetchLeagueOfLegends(): Promise<CategoryResult> {
         .sort(byName)
 
     console.log(`LoL: ${characters.length} champions (v${version})`)
+
     return {
         characters,
         meta: {

@@ -22,6 +22,7 @@ export async function fetchHarryPotter(): Promise<CategoryResult> {
         .sort(byName)
 
     console.log(`Harry Potter: ${characters.length} characters`)
+
     return {
         characters,
         meta: {

@@ -9,6 +9,7 @@ const agentsSchema = z.object({
 
 export async function fetchValorant(): Promise<CategoryResult> {
     const url = new URL('https://valorant-api.com/v1/agents')
+
     url.searchParams.set('isPlayableCharacter', 'true')
     const { data } = await fetchJson(url, agentsSchema)
 
@@ -20,6 +21,7 @@ export async function fetchValorant(): Promise<CategoryResult> {
         .sort(byName)
 
     console.log(`Valorant: ${characters.length} agents`)
+
     return {
         characters,
         meta: {

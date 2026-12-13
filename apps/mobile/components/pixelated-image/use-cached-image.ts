@@ -12,7 +12,9 @@ export const useCachedImageUri = (key: null | string) => {
     }>(null)
 
     useEffect(() => {
-        if (!key) return
+        if (!key) {
+            return
+        }
 
         let cancelled = false
         const url = getImageUrl(key)
@@ -26,10 +28,13 @@ export const useCachedImageUri = (key: null | string) => {
                     path = await Image.getCachePathAsync(url)
                 }
 
-                if (!cancelled)
+                if (!cancelled) {
                     setResolved({ key, uri: path ? toFileUri(path) : url })
+                }
             } catch {
-                if (!cancelled) setResolved({ key, uri: url })
+                if (!cancelled) {
+                    setResolved({ key, uri: url })
+                }
             }
         }
 

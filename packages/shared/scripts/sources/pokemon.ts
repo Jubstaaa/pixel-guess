@@ -12,12 +12,14 @@ export const pokemonListSchema = z.object({
 
 export async function fetchPokemon(): Promise<CategoryResult> {
     const url = new URL('https://pokeapi.co/api/v2/pokemon')
+
     url.searchParams.set('limit', '1025')
     const characters = toPokemonCharacters(
         await fetchJson(url, pokemonListSchema)
     )
 
     console.log(`Pokémon: ${characters.length} pokémon`)
+
     return {
         characters,
         meta: {
@@ -42,6 +44,10 @@ export function toPokemonCharacters(
 
 function pokemonId(resourceUrl: string): string {
     const id = new URL(resourceUrl).pathname.split('/').findLast(Boolean)
-    if (!id) throw new Error(`Pokémon resource URL has no id: ${resourceUrl}`)
+
+    if (!id) {
+        throw new Error(`Pokémon resource URL has no id: ${resourceUrl}`)
+    }
+
     return id
 }

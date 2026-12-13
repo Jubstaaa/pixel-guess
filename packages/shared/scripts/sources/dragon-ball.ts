@@ -9,6 +9,7 @@ const charactersSchema = z.object({
 
 export async function fetchDragonBall(): Promise<CategoryResult> {
     const url = new URL('https://dragonball-api.com/api/characters')
+
     url.searchParams.set('limit', '100')
     const { items } = await fetchJson(url, charactersSchema)
 
@@ -17,6 +18,7 @@ export async function fetchDragonBall(): Promise<CategoryResult> {
         .sort(byName)
 
     console.log(`Dragon Ball: ${characters.length} characters`)
+
     return {
         characters,
         meta: {

@@ -21,6 +21,7 @@ export async function fetchDota2(): Promise<CategoryResult> {
         .sort(byName)
 
     console.log(`Dota 2: ${characters.length} heroes`)
+
     return {
         characters,
         meta: {

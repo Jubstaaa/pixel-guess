@@ -11,6 +11,7 @@ export function renderCategoriesModule(entries: CategoryModuleEntry[]): string {
     const items = entries
         .map(({ characterCount, meta }) => {
             const iconKey = serializeString(`categories/${meta.slug}.webp`)
+
             return `    {
         slug: '${meta.slug}',
         name: ${serializeString(meta.name)},
@@ -77,6 +78,7 @@ export function serializeCharacters(
         serializeCharacter(localKey, name)
     )
     const array = items.length === 0 ? '[]' : `[\n${items.join(',\n')},\n]`
+
     return header + `export const ${exportName}: Character[] = ${array}\n`
 }
 
@@ -88,18 +90,24 @@ function serializeCharacter(localKey: string, name: string): string {
     const nameStr = serializeString(name)
     const urlStr = serializeString(localKey)
     const compact = `    { imageUrl: ${urlStr}, name: ${nameStr} }`
-    if (compact.length + 1 <= PRINT_WIDTH) return compact
+
+    if (compact.length + 1 <= PRINT_WIDTH) {
+        return compact
+    }
 
     const urlLine = `        imageUrl: ${urlStr},`
     const urlFormatted =
         urlLine.length > PRINT_WIDTH
             ? `        imageUrl:\n            ${urlStr},`
             : urlLine
+
     return `    {\n${urlFormatted}\n        name: ${nameStr},\n    }`
 }
 
 function serializeString(s: string): string {
-    if (s.includes("'"))
+    if (s.includes("'")) {
         return `"${s.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}"`
+    }
+
     return `'${s.replaceAll('\\', '\\\\')}'`
 }

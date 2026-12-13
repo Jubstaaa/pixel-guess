@@ -39,7 +39,10 @@ export const guessInRound = (
     index: number
 ): GameRound | null => {
     const { currentCharacter } = round.state
-    if (!currentCharacter || round.isRevealed) return null
+
+    if (!currentCharacter || round.isRevealed) {
+        return null
+    }
 
     const isCorrect = checkGuess(guessed.name, currentCharacter.name)
     const state = getNextState(round.state, isCorrect)

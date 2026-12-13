@@ -8,9 +8,17 @@ const hits = new Map<string, number>()
 const server = Bun.serve({
     fetch(req) {
         const { pathname } = new URL(req.url)
+
         hits.set(pathname, (hits.get(pathname) ?? 0) + 1)
-        if (pathname === '/ok') return Response.json({ count: 3, extra: true })
-        if (pathname === '/bad-shape') return Response.json({ count: 'three' })
+
+        if (pathname === '/ok') {
+            return Response.json({ count: 3, extra: true })
+        }
+
+        if (pathname === '/bad-shape') {
+            return Response.json({ count: 'three' })
+        }
+
         return new Response('missing', { status: 404 })
     },
     port: 0,
@@ -47,6 +55,7 @@ describe('fetchJson network errors', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
         const closed = Bun.serve({ fetch: () => new Response(), port: 0 })
         const url = new URL('/x?api_key=secret', closed.url)
+
         await closed.stop(true)
 
         await expect(

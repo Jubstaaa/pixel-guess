@@ -16,7 +16,9 @@ export const CharacterDropdown = ({
     characters,
     onSelect,
 }: CharacterDropdownProps) => {
-    if (characters.length === 0) return null
+    if (characters.length === 0) {
+        return null
+    }
 
     return (
         <Card
@@ -32,10 +34,10 @@ export const CharacterDropdown = ({
                 <React.Fragment key={index}>
                     <Button
                         className="h-auto justify-start gap-3 rounded-none px-4 py-3.5"
+                        variant="ghost"
                         onPress={() => {
                             onSelect(character, index)
-                        }}
-                        variant="ghost">
+                        }}>
                         <Text className="text-[15px] font-medium text-foreground">
                             {character.name}
                         </Text>

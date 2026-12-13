@@ -7,6 +7,7 @@ describe('generated game data', () => {
     test('every category has characters and a matching count', () => {
         for (const category of categories) {
             const characters = charactersByCategory[category.slug]
+
             expect(characters, category.slug).toBeDefined()
             expect(characters?.length, category.slug).toBeGreaterThan(0)
             expect(category.characterCount, category.slug).toBe(
@@ -17,6 +18,7 @@ describe('generated game data', () => {
 
     test('category slugs are unique', () => {
         const slugs = categories.map(c => c.slug)
+
         expect(new Set(slugs).size).toBe(slugs.length)
     })
 
@@ -26,6 +28,7 @@ describe('generated game data', () => {
                 expect(imageUrl).toMatch(/^[a-z0-9-]+\/[^/]+\.webp$/)
             }
         }
+
         for (const { icon } of categories) {
             expect(icon).toMatch(/^categories\/[a-z0-9-]+\.webp$/)
         }

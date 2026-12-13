@@ -15,15 +15,23 @@ export async function fetchJson<Schema extends z.ZodType>(
     return pRetry(
         async () => {
             const res = await fetchOrNetworkError(url, label, init)
-            if (res.status === 429) throw new Error(`Rate limited: ${label}`)
-            if (!res.ok) throw new AbortError(`HTTP ${res.status}: ${label}`)
+
+            if (res.status === 429) {
+                throw new Error(`Rate limited: ${label}`)
+            }
+
+            if (!res.ok) {
+                throw new AbortError(`HTTP ${res.status}: ${label}`)
+            }
 
             const parsed = schema.safeParse(await res.json())
+
             if (!parsed.success) {
                 throw new AbortError(
                     `Unexpected response from ${label}:\n${z.prettifyError(parsed.error)}`
                 )
             }
+
             return parsed.data
         },
         {
@@ -52,9 +60,12 @@ export async function fetchOrNetworkError(
 
 export function redactUrl(url: URL): string {
     const safe = new URL(url)
+
     for (const param of SECRET_PARAMS) {
-        if (safe.searchParams.has(param))
+        if (safe.searchParams.has(param)) {
             safe.searchParams.set(param, 'REDACTED')
+        }
     }
+
     return safe.toString()
 }

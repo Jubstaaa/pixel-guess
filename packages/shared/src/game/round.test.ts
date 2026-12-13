@@ -14,6 +14,7 @@ const [a, b, c] = characters as [Character, Character, Character]
 
 const startRound = () => {
     vi.spyOn(Math, 'random').mockReturnValue(0)
+
     return createRound(characters)
 }
 
@@ -53,10 +54,15 @@ describe('guessInRound', () => {
 
     test('the last wrong attempt reveals the answer', () => {
         let round = startRound()
+
         for (let i = 0; i < MAX_COUNT; i++) {
             const result = guessInRound(round, i % 2 === 0 ? b : c, i)
+
             expect(result?.isRevealed).toBe(i === MAX_COUNT - 1)
-            if (result) round = result
+
+            if (result) {
+                round = result
+            }
         }
 
         expect(round.state.count).toBe(MAX_COUNT)
@@ -102,6 +108,7 @@ describe('advanceRound', () => {
 
     test('restarts the cycle once every character was seen', () => {
         let round = startRound()
+
         for (const _ of characters) {
             round = advanceRound(characters, skipRound(round))
         }

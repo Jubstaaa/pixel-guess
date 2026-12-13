@@ -28,11 +28,16 @@ let consentPromise: null | Promise<AdsConsentState> = null
 let sdkStart: null | Promise<boolean> = null
 
 export const getInterstitialAdUnitId = () => {
-    if (__DEV__) return TEST_INTERSTITIAL_UNIT_ID
+    if (__DEV__) {
+        return TEST_INTERSTITIAL_UNIT_ID
+    }
 
     const unitIds = Constants.expoConfig?.extra?.interstitialUnitIds as
         InterstitialUnitIds | undefined
-    if (!unitIds) throw new Error('interstitialUnitIds missing from app config')
+
+    if (!unitIds) {
+        throw new Error('interstitialUnitIds missing from app config')
+    }
 
     return Platform.select({ android: unitIds.android, default: unitIds.ios })
 }
@@ -85,7 +90,9 @@ const hasPersonalizationConsent = async ({
     AdsConsent,
 }: typeof GoogleMobileAds) => {
     try {
-        if (!(await AdsConsent.getGdprApplies())) return true
+        if (!(await AdsConsent.getGdprApplies())) {
+            return true
+        }
 
         const { selectPersonalisedAds } = await AdsConsent.getUserChoices()
 
@@ -115,9 +122,12 @@ const toConsentState = async (
         privacyOptionsRequirementStatus ===
         ads.AdsConsentPrivacyOptionsRequirementStatus.REQUIRED
 
-    if (!canRequestAds) return { ...NO_ADS, isPrivacyOptionsRequired }
+    if (!canRequestAds) {
+        return { ...NO_ADS, isPrivacyOptionsRequired }
+    }
 
     let isTrackingGranted: boolean
+
     try {
         isTrackingGranted = await startSdk(ads)
     } catch {
@@ -134,7 +144,10 @@ const toConsentState = async (
 
 const requestConsentAndInitialize = async (): Promise<AdsConsentState> => {
     const ads = loadNativeAds()
-    if (!ads) return NO_ADS
+
+    if (!ads) {
+        return NO_ADS
+    }
 
     await waitUntilActive()
 
@@ -149,9 +162,13 @@ export const initializeAds = () => {
 
 export const showPrivacyOptions = async () => {
     const ads = loadNativeAds()
-    if (!ads) throw new Error('Google Mobile Ads native module is unavailable')
+
+    if (!ads) {
+        throw new Error('Google Mobile Ads native module is unavailable')
+    }
 
     const consentInfo = await ads.AdsConsent.showPrivacyOptionsForm()
+
     consentPromise = toConsentState(ads, consentInfo)
     await consentPromise
 }

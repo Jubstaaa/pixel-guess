@@ -37,6 +37,7 @@ const renderPage = ({ default: Page, meta }: RouteModule) => {
             path: '/',
         },
     ])
+
     render(<Stub />)
 }
 

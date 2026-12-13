@@ -13,6 +13,7 @@ const [answer, b, c] = characters as [Character, Character, Character]
 
 const renderRound = (onCorrect = vi.fn()) => {
     vi.spyOn(Math, 'random').mockReturnValue(0)
+
     return renderHook(() => useGameRound(characters, { onCorrect }))
 }
 

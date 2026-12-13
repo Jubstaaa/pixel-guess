@@ -12,7 +12,9 @@ export const PrivacyOptionsLink = () => {
         let isMounted = true
 
         void initializeAds().then(consent => {
-            if (isMounted) setIsRequired(consent.isPrivacyOptionsRequired)
+            if (isMounted) {
+                setIsRequired(consent.isPrivacyOptionsRequired)
+            }
         })
 
         return () => {
@@ -29,13 +31,15 @@ export const PrivacyOptionsLink = () => {
         })
     }, [])
 
-    if (!isRequired) return null
+    if (!isRequired) {
+        return null
+    }
 
     return (
         <Button
             className="mt-8 h-auto self-center px-4 py-3"
-            onPress={handlePress}
-            variant="link">
+            variant="link"
+            onPress={handlePress}>
             <Text className="text-[13px] text-muted-foreground underline">
                 Privacy options
             </Text>

@@ -15,5 +15,6 @@ export const computeBlockSize = (
         maxBlockSize -
             Math.floor((count / MAX_COUNT) * (maxBlockSize - minBlockSize))
     )
+
     return Math.max(1, Math.round(blockSize * (size / 400)))
 }

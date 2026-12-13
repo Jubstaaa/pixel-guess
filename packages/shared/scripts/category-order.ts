@@ -43,6 +43,7 @@ export function orderCategories(results: CategoryResult[]): CategoryResult[] {
 
     return CATEGORY_ORDER.flatMap(slug => {
         const result = bySlug.get(slug)
+
         return result ? [result] : []
     })
 }

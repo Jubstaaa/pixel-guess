@@ -30,6 +30,7 @@ export async function fetchFootball(apiKey: string): Promise<CategoryResult> {
     const characters = toFootballCharacters(competitions)
 
     console.log(`Football: ${characters.length} clubs`)
+
     return {
         characters,
         meta: {
@@ -47,10 +48,14 @@ export function toFootballCharacters(
     competitions: z.output<typeof footballTeamsSchema>[]
 ): CharacterEntry[] {
     const clubs = new Map<number, CharacterEntry>()
+
     for (const { teams } of competitions) {
         for (const { crest, id, name } of teams) {
-            if (crest) clubs.set(id, { name, remoteUrl: crest })
+            if (crest) {
+                clubs.set(id, { name, remoteUrl: crest })
+            }
         }
     }
+
     return [...clubs.values()].sort(byName)
 }

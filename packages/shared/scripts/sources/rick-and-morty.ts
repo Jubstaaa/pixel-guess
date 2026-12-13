@@ -31,6 +31,7 @@ export async function fetchRickAndMorty(): Promise<CategoryResult> {
         .sort(byName)
 
     console.log(`Rick & Morty: ${characters.length} characters`)
+
     return {
         characters,
         meta: {
@@ -46,6 +47,10 @@ export async function fetchRickAndMorty(): Promise<CategoryResult> {
 
 function pageUrl(page: number): URL {
     const url = new URL('https://rickandmortyapi.com/api/character')
-    if (page > 1) url.searchParams.set('page', String(page))
+
+    if (page > 1) {
+        url.searchParams.set('page', String(page))
+    }
+
     return url
 }

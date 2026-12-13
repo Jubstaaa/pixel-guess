@@ -104,11 +104,17 @@ describe('GamePage', () => {
 
 const ads = () =>
     screen.queryAllByRole('complementary', { name: 'Advertisement' })
+
 const firstAd = () => {
     const [ad] = ads()
-    if (!ad) throw new Error('expected an advertisement')
+
+    if (!ad) {
+        throw new Error('expected an advertisement')
+    }
+
     return ad
 }
+
 const requestedSlots = () =>
     [...document.querySelectorAll('ins.adsbygoogle')].map(ins =>
         ins.getAttribute('data-ad-slot')
@@ -131,10 +137,12 @@ describe.each([1440, 1920])('GamePage ads at %ipx', width => {
         const gutters = ads().map(ad =>
             [...ad.classList].find(c => /^(?:left|right)-/.test(c))
         )
+
         expect(gutters.map(c => c?.split('-')[0]).sort()).toEqual([
             'left',
             'right',
         ])
+
         for (const ad of ads()) {
             expect(ad.querySelector('[data-ad-box]')?.classList).toContain(
                 'h-150'
@@ -144,7 +152,10 @@ describe.each([1440, 1920])('GamePage ads at %ipx', width => {
 
     test('the sidebars come after the game in keyboard order', async () => {
         await renderGame()
-        for (const ad of ads()) expect(follows(search(), ad)).toBe(true)
+
+        for (const ad of ads()) {
+            expect(follows(search(), ad)).toBe(true)
+        }
     })
 
     test('requests only the sidebar ads, never the mobile banner', async () => {
@@ -161,6 +172,7 @@ describe.each([390, 1279])('GamePage ads at %ipx', width => {
         await renderGame()
         expect(ads()).toHaveLength(1)
         const box = firstAd().querySelector('[data-ad-box]')
+
         expect(box?.classList).toContain('w-80')
         expect(box?.classList).toContain('h-12.5')
         expect(follows(search(), firstAd())).toBe(true)
@@ -178,13 +190,17 @@ describe('GamePage ads', () => {
         const column = () =>
             screen.getByRole('link', { name: 'Back to categories' })
                 .parentElement!.parentElement!
+
         setMedia({ width: 390 })
         await renderGame()
         const narrow = column().className
 
         act(() => setMedia({ width: 1440 }))
         expect(column().className).toBe(narrow)
-        for (const ad of ads()) expect(ad.classList).toContain('absolute')
+
+        for (const ad of ads()) {
+            expect(ad.classList).toContain('absolute')
+        }
     })
 
     test.each([390, 1440])(
@@ -196,6 +212,7 @@ describe('GamePage ads', () => {
                 name: 'Back to categories',
             })
             const canvas = document.querySelector('canvas')!
+
             for (const ad of ads()) {
                 expect(follows(header, ad) && follows(ad, canvas)).toBe(false)
             }

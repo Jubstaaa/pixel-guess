@@ -71,9 +71,17 @@ async function downloadBatch(tasks: DownloadTask[]): Promise<DownloadTask[]> {
                                 },
                             }
                         )
-                        if (res.status === 429) throw new Error('rate limited')
-                        if (!res.ok) throw new AbortError(`HTTP ${res.status}`)
+
+                        if (res.status === 429) {
+                            throw new Error('rate limited')
+                        }
+
+                        if (!res.ok) {
+                            throw new AbortError(`HTTP ${res.status}`)
+                        }
+
                         const buf = Buffer.from(await res.arrayBuffer())
+
                         await sharp(buf)
                             .resize(MAX_IMAGE_SIZE, MAX_IMAGE_SIZE, {
                                 fit: 'inside',
@@ -87,7 +95,9 @@ async function downloadBatch(tasks: DownloadTask[]): Promise<DownloadTask[]> {
             } catch {
                 failed.push(task)
             }
+
             completed++
+
             if (completed % 200 === 0 || completed === tasks.length) {
                 process.stdout.write(`\r  ${completed}/${tasks.length}`)
             }
@@ -96,6 +106,7 @@ async function downloadBatch(tasks: DownloadTask[]): Promise<DownloadTask[]> {
 
     await Promise.all(jobs)
     console.log('')
+
     return failed
 }
 
@@ -114,11 +125,13 @@ async function fetchCategory(
             },
             retries: 2,
         })
+
         return { label, result }
     } catch (e) {
         console.error(
             `✗ ${label} failed: ${e instanceof Error ? e.message : String(e)}`
         )
+
         return { label, result: null }
     }
 }
@@ -143,7 +156,10 @@ async function downloadAll(tasks: DownloadTask[]): Promise<Set<string>> {
         console.warn(
             `\n⚠ ${remaining.length} images permanently failed (will be excluded):`
         )
-        for (const t of remaining) console.warn(`  - ${t.localKey} (${t.url})`)
+
+        for (const t of remaining) {
+            console.warn(`  - ${t.localKey} (${t.url})`)
+        }
     }
 
     return new Set(remaining.map(t => t.localKey))
@@ -154,6 +170,7 @@ async function downloadImages(tasks: DownloadTask[]): Promise<Set<string>> {
         ? tasks
         : tasks.filter(t => !existsSync(t.outPath))
     const cached = tasks.length - tasksToDownload.length
+
     console.log(
         `\nDownloading ${tasksToDownload.length} images${cached > 0 ? ` (${cached} cached)` : ''}...`
     )
@@ -197,6 +214,7 @@ async function fetchAllCategories(): Promise<CategoryResult[]> {
 
 async function fetchJikanOutcomes(): Promise<CategoryOutcome[]> {
     const outcomes: CategoryOutcome[] = []
+
     for (const category of JIKAN_CATEGORIES) {
         outcomes.push(
             await fetchCategory(category.label, () =>
@@ -205,11 +223,13 @@ async function fetchJikanOutcomes(): Promise<CategoryOutcome[]> {
         )
         await Bun.sleep(JIKAN_DELAY_MS)
     }
+
     return outcomes
 }
 
 async function main() {
     const allResults = await fetchAllCategories()
+
     console.log(`\n${allResults.length} categories fetched successfully`)
 
     console.log('\nPreparing image downloads...')
@@ -223,6 +243,7 @@ async function main() {
         keyedCharacters,
         failed
     )
+
     writeCharactersIndex(allResults)
     writeCategoryModules(moduleEntries)
 
@@ -230,22 +251,32 @@ async function main() {
 }
 
 function prepareImageDirs(results: CategoryResult[]) {
-    if (FRESH && existsSync(IMAGES_DIR)) rmSync(IMAGES_DIR, { recursive: true })
+    if (FRESH && existsSync(IMAGES_DIR)) {
+        rmSync(IMAGES_DIR, { recursive: true })
+    }
+
     mkdirSync(IMAGES_DIR, { recursive: true })
+
     for (const { meta } of results) {
         mkdirSync(join(IMAGES_DIR, meta.slug), { recursive: true })
     }
+
     mkdirSync(join(IMAGES_DIR, 'categories'), { recursive: true })
 }
 
 function requireEnv(name: string): string {
     const value = process.env[name]
-    if (!value) throw new Error(`${name} env variable is required`)
+
+    if (!value) {
+        throw new Error(`${name} env variable is required`)
+    }
+
     return value
 }
 
 function writeCategoryModules(entries: CategoryModuleEntry[]) {
     const dataDir = join(import.meta.dir, '../src/data')
+
     writeFileSync(
         join(dataDir, 'categories.ts'),
         renderCategoriesModule(entries)
@@ -268,7 +299,10 @@ function writeCharacterModules(
     keyedCharacters: ImagePlan['keyedCharacters'],
     failed: Set<string>
 ): CategoryModuleEntry[] {
-    if (existsSync(OUT_DIR)) rmSync(OUT_DIR, { recursive: true })
+    if (existsSync(OUT_DIR)) {
+        rmSync(OUT_DIR, { recursive: true })
+    }
+
     mkdirSync(OUT_DIR, { recursive: true })
 
     return results.map(result => {
@@ -276,7 +310,9 @@ function writeCharacterModules(
             c => !failed.has(c.localKey)
         )
         const content = serializeCharacters(result.meta.exportName, chars)
+
         writeFileSync(join(OUT_DIR, `${result.meta.slug}.ts`), content)
+
         return { characterCount: chars.length, meta: result.meta }
     })
 }
@@ -290,6 +326,7 @@ function writeCharactersIndex(results: CategoryResult[]) {
         .join('\n')
 
     const content = `${exports}\n`
+
     writeFileSync(join(OUT_DIR, 'index.ts'), content)
     console.log('Written: src/data/characters/index.ts')
 }
