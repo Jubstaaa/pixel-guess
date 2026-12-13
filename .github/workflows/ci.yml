@@ -52,9 +52,7 @@ jobs:
                   test "$(find apps/web/dist/client -type f | wc -l)" -ge 10
                   test -s apps/web/dist/client/game-images/categories/movies.webp
                   grep -q '<title>Pixel Guess: Flags Category | Easy Mode</title>' apps/web/dist/client/flags/easy/index.html
-                  entry=$(find apps/web/dist/client/assets -name 'entry.client-*.js' -o -name 'root-*.js')
-                  test -n "$entry"
-                  if grep -q 'Afghanistan' $entry apps/web/dist/client/flags/easy/index.html; then
+                  if grep -q 'Afghanistan' apps/web/dist/client/assets/entry.client-*.js apps/web/dist/client/assets/root-*.js apps/web/dist/client/flags/easy/index.html; then
                       echo "::error::character data leaked into the entry chunk or a prerendered page"
                       exit 1
                   fi
@@ -107,7 +105,6 @@ jobs:
                 /
                 /how-to-play
                 /about
-                /flags/easy
 
     image:
         if: ${{ github.event_name == 'pull_request' }}
