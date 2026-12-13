@@ -1,12 +1,20 @@
+import type { MetaArgs } from 'react-router'
+
 import { Link } from 'react-router'
 
 import { ContentPage, MailLink, Paragraph, Section } from '@/components/prose'
+import { pageMeta } from '@/seo'
 
-export const TermsOfServicePage = () => (
-    <ContentPage
-        description="The terms for playing Pixel Guess on the web and in the mobile app."
-        heading="Terms of Service"
-        title="Terms of Service | Pixel Guess">
+export const meta = ({ location }: MetaArgs) =>
+    pageMeta({
+        description:
+            'The terms for playing Pixel Guess on the web and in the mobile app.',
+        pathname: location.pathname,
+        title: 'Terms of Service | Pixel Guess',
+    })
+
+const TermsOfServicePage = () => (
+    <ContentPage heading="Terms of Service">
         <Paragraph>
             Welcome to Pixel Guess (&quot;we,&quot; &quot;our,&quot; or
             &quot;us&quot;). By accessing or using our website at{' '}
@@ -82,3 +90,5 @@ export const TermsOfServicePage = () => (
         </Section>
     </ContentPage>
 )
+
+export default TermsOfServicePage

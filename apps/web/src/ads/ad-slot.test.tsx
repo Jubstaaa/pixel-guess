@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest'
 import type { AdSize, AdSlot as AdSlotComponent } from './ad-slot'
 
 const html = readFileSync(
-    path.resolve(import.meta.dirname, '../../index.html'),
+    path.resolve(import.meta.dirname, '../root.tsx'),
     'utf8'
 )
 
@@ -119,7 +119,7 @@ describe('AdSlot', () => {
     })
 })
 
-describe('index.html', () => {
+describe('root layout', () => {
     test('does not put the AdSense code on every page up front', () => {
         expect(html).not.toContain('adsbygoogle')
         expect(html).not.toContain('enable_page_level_ads')

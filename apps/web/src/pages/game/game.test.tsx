@@ -2,11 +2,10 @@ import { charactersByCategory } from '@pixel-guess/shared'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { setMedia } from 'mock-match-media'
 import { mockAllIsIntersecting } from 'react-intersection-observer/test-utils'
-import { createMemoryRouter, RouterProvider } from 'react-router'
+import { createRoutesStub } from 'react-router'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
-import { GamePage } from './game'
-import { gameLoader } from './game-loader'
+import GamePage, { clientLoader } from './game'
 
 vi.mock('./confetti', () => ({ triggerConfetti: vi.fn() }))
 vi.mock('@/ads/ad-placements', () => ({
@@ -21,22 +20,17 @@ const flags = charactersByCategory.flags ?? []
 const answer = flags[0]?.name ?? ''
 const wrong = flags[1]?.name ?? ''
 
+const Stub = createRoutesStub([
+    {
+        Component: GamePage,
+        loader: clientLoader,
+        path: '/:categorySlug/:difficulty',
+    },
+    { Component: () => <p>home</p>, path: '/' },
+])
+
 const renderGame = async (path = '/flags/easy') => {
-    render(
-        <RouterProvider
-            router={createMemoryRouter(
-                [
-                    {
-                        element: <GamePage />,
-                        loader: gameLoader,
-                        path: '/:categorySlug/:difficulty',
-                    },
-                    { element: <p>home</p>, path: '/' },
-                ],
-                { initialEntries: [path] }
-            )}
-        />
-    )
+    render(<Stub initialEntries={[path]} />)
     await vi.waitFor(() =>
         expect(
             screen.queryByText('home') ?? screen.queryByRole('combobox')

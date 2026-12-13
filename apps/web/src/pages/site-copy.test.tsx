@@ -1,15 +1,16 @@
-import type { ReactElement } from 'react'
+import type { ComponentType } from 'react'
+import type { MetaFunction } from 'react-router'
 
 import { categories } from '@pixel-guess/shared'
 import { render } from '@testing-library/react'
-import { createMemoryRouter, RouterProvider } from 'react-router'
+import { createRoutesStub, Meta } from 'react-router'
 import { describe, expect, test, vi } from 'vitest'
 
-import { HomePage } from './home/home'
-import { AboutPage } from './info/about'
-import { HowToPlayPage } from './info/how-to-play'
-import { TermsOfServicePage } from './legal/terms-of-service'
-import { NotFoundPage } from './not-found'
+import * as home from './home/home'
+import * as about from './info/about'
+import * as howToPlay from './info/how-to-play'
+import * as terms from './legal/terms-of-service'
+import * as notFound from './not-found'
 
 vi.mock('../ads/ad-placements', () => ({
     adPlacements: {
@@ -18,21 +19,35 @@ vi.mock('../ads/ad-placements', () => ({
     },
 }))
 
-const renderPage = (page: ReactElement) =>
-    render(
-        <RouterProvider
-            router={createMemoryRouter([{ element: page, path: '/' }])}
-        />
-    )
+interface RouteModule {
+    default: ComponentType
+    meta: MetaFunction
+}
+
+const renderPage = ({ default: Page, meta }: RouteModule) => {
+    const Stub = createRoutesStub([
+        {
+            Component: () => (
+                <>
+                    <Meta />
+                    <Page />
+                </>
+            ),
+            meta,
+            path: '/',
+        },
+    ])
+    render(<Stub />)
+}
 
 const pageText = () =>
     `${document.body.textContent} ${[...document.head.querySelectorAll('meta[name="description"]')].map(m => m.getAttribute('content')).join(' ')}`
 
 describe.each([
-    ['home', <HomePage key="home" />],
-    ['about', <AboutPage key="about" />],
-    ['how to play', <HowToPlayPage key="how" />],
-    ['terms', <TermsOfServicePage key="terms" />],
+    ['home', home],
+    ['about', about],
+    ['how to play', howToPlay],
+    ['terms', terms],
 ])('%s copy', (_name, page) => {
     test('states the real number of categories', () => {
         renderPage(page)
@@ -46,16 +61,16 @@ describe.each([
 })
 
 test.each([
-    ['home', <HomePage key="home" />],
-    ['about', <AboutPage key="about" />],
-    ['how to play', <HowToPlayPage key="how" />],
+    ['home', home],
+    ['about', about],
+    ['how to play', howToPlay],
 ])('%s names the category count from the data', (_name, page) => {
     renderPage(page)
     expect(pageText()).toContain(`${categories.length} categories`)
 })
 
 test('the not-found page asks search engines not to index it', () => {
-    renderPage(<NotFoundPage />)
+    renderPage(notFound)
     expect(
         document.head
             .querySelector('meta[name="robots"]')

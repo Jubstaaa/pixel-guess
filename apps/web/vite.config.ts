@@ -1,19 +1,23 @@
 /// <reference types="vitest/config" />
+import { reactRouter } from '@react-router/dev/vite'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import path from 'node:path'
 import { defineConfig } from 'vite'
 
-import { preloadGameChunk } from './preload-game-chunk'
+const isTest = Boolean(process.env.VITEST)
 
 export default defineConfig({
-    plugins: [react(), tailwindcss(), preloadGameChunk()],
+    plugins: [tailwindcss(), isTest ? react() : reactRouter()],
     resolve: {
         alias: {
             '@': path.resolve(import.meta.dirname, './src'),
         },
         dedupe: ['react', 'react-dom'],
     },
+    ...(isTest
+        ? {}
+        : { ssr: { external: ['react', 'react-dom'], noExternal: true } }),
     test: {
         deps: {
             optimizer: {

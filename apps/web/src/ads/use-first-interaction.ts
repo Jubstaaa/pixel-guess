@@ -28,4 +28,8 @@ const subscribe = (listener: () => void) => {
 }
 
 export const useFirstInteraction = () =>
-    useSyncExternalStore(subscribe, () => interacted)
+    useSyncExternalStore(
+        subscribe,
+        () => interacted,
+        () => false
+    )

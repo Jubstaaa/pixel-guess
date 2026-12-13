@@ -1,17 +1,25 @@
 import type { Category, Character, Difficulty } from '@pixel-guess/shared'
+import type { LoaderFunctionArgs } from 'react-router'
 
-import { categories, getImagePath, useGameRound } from '@pixel-guess/shared'
+import {
+    categories,
+    characterLoaders,
+    getImagePath,
+    getImageUrl,
+    useGameRound,
+} from '@pixel-guess/shared'
 import { ChevronLeft, SkipForward } from 'lucide-react'
 import { Fragment } from 'react'
-import { Link, Navigate, useLoaderData, useParams } from 'react-router'
+import { Link, Navigate } from 'react-router'
 
 import { adPlacements } from '@/ads/ad-placements'
 import { AdSlot } from '@/ads/ad-slot'
 import { useMediaQuery } from '@/ads/use-media-query'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { pageMeta } from '@/seo'
 
-import type { gameLoader } from './game-loader'
+import type { Route } from './+types/game'
 
 import { CharacterSearch } from './character-search'
 import { triggerConfetti } from './confetti'
@@ -25,14 +33,34 @@ interface GameContentProps {
     difficulty: Difficulty
 }
 
-export const GamePage = () => {
-    const { categorySlug, difficulty } = useParams<{
-        categorySlug: string
-        difficulty: string
-    }>()
-    const characters = useLoaderData<typeof gameLoader>()
+const findCategory = (slug: string) => categories.find(c => c.slug === slug)
 
-    const category = categories.find(c => c.slug === categorySlug)
+const difficultyLabel = (difficulty: string) =>
+    difficulty === 'easy' ? 'Easy' : 'Hard'
+
+export const meta = ({ location, params }: Route.MetaArgs) => {
+    const category = findCategory(params.categorySlug)
+    if (!category) return []
+    return pageMeta({
+        description: `${category.name} Category: Test your skills in guessing hidden images pixel by pixel in the ${category.name} category. Choose your challenge and start guessing!`,
+        image: { alt: category.name, url: getImageUrl(category.icon) },
+        pathname: location.pathname,
+        title: `Pixel Guess: ${category.name} Category | ${difficultyLabel(params.difficulty)} Mode`,
+    })
+}
+
+export const clientLoader = async ({
+    params,
+}: LoaderFunctionArgs): Promise<Character[] | null> => {
+    const load = params.categorySlug
+        ? characterLoaders[params.categorySlug]
+        : undefined
+    return load ? await load() : null
+}
+
+const GamePage = ({ loaderData: characters, params }: Route.ComponentProps) => {
+    const { categorySlug, difficulty } = params
+    const category = findCategory(categorySlug)
 
     if (
         !category ||
@@ -62,55 +90,47 @@ const GameContent = ({
     const hasSidebarAds = useMediaQuery(SIDEBAR_ADS_QUERY)
 
     return (
-        <Fragment>
-            <title>{`Pixel Guess: ${category.name} Category | ${difficulty === 'easy' ? 'Easy' : 'Hard'} Mode`}</title>
-            <meta
-                content={`${category.name} Category: Test your skills in guessing hidden images pixel by pixel in the ${category.name} category. Choose your challenge and start guessing!`}
-                name="description"
-            />
+        <div className={hasSidebarAds ? 'relative min-h-168' : undefined}>
+            <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-4 pt-4 pb-8">
+                <CategoryHeader category={category} />
 
-            <div className={hasSidebarAds ? 'relative min-h-168' : undefined}>
-                <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-4 pt-4 pb-8">
-                    <CategoryHeader category={category} />
-
-                    <div className="relative w-full max-w-xs overflow-hidden rounded-2xl border border-border shadow-lg">
-                        <PixelatedCanvas
-                            count={displayCount}
-                            difficulty={difficulty}
-                            imageType={category.imageType}
-                            imageUrl={state.currentCharacter?.imageUrl ?? null}
-                        />
-                        <Button
-                            className="absolute top-2 right-2 rounded-xl border-border/50 bg-background/80 text-xs text-muted-foreground backdrop-blur-sm"
-                            disabled={isRevealed}
-                            onClick={skip}
-                            size="sm"
-                            type="button"
-                            variant="outline">
-                            <SkipForward aria-hidden="true" />
-                            Skip
-                        </Button>
-                    </div>
-
-                    <div className="w-full">
-                        <CharacterSearch
-                            characters={characters}
-                            disabled={isRevealed}
-                            excludeIndices={guessedIndices}
-                            onSelect={select}
-                        />
-                    </div>
-
-                    {!hasSidebarAds && (
-                        <AdSlot
-                            className="mt-8"
-                            placement={adPlacements.gameMobile}
-                        />
-                    )}
+                <div className="relative w-full max-w-xs overflow-hidden rounded-2xl border border-border shadow-lg">
+                    <PixelatedCanvas
+                        count={displayCount}
+                        difficulty={difficulty}
+                        imageType={category.imageType}
+                        imageUrl={state.currentCharacter?.imageUrl ?? null}
+                    />
+                    <Button
+                        className="absolute top-2 right-2 rounded-xl border-border/50 bg-background/80 text-xs text-muted-foreground backdrop-blur-sm"
+                        disabled={isRevealed}
+                        onClick={skip}
+                        size="sm"
+                        type="button"
+                        variant="outline">
+                        <SkipForward aria-hidden="true" />
+                        Skip
+                    </Button>
                 </div>
-                {hasSidebarAds && <SidebarAds />}
+
+                <div className="w-full">
+                    <CharacterSearch
+                        characters={characters}
+                        disabled={isRevealed}
+                        excludeIndices={guessedIndices}
+                        onSelect={select}
+                    />
+                </div>
+
+                {!hasSidebarAds && (
+                    <AdSlot
+                        className="mt-8"
+                        placement={adPlacements.gameMobile}
+                    />
+                )}
             </div>
-        </Fragment>
+            {hasSidebarAds && <SidebarAds />}
+        </div>
     )
 }
 
@@ -150,3 +170,5 @@ const SidebarAds = () => (
         />
     </Fragment>
 )
+
+export default GamePage

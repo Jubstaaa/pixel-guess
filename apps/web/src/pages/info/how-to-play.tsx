@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { MetaArgs } from 'react-router'
 
 import { categories } from '@pixel-guess/shared'
 import { Link } from 'react-router'
@@ -14,6 +15,7 @@ import {
 } from '@/components/prose'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { pageMeta } from '@/seo'
 import { APP_STORE_URL, GITHUB_URL } from '@/site'
 
 interface Faq {
@@ -172,11 +174,16 @@ const Faq = () => (
     </Section>
 )
 
-export const HowToPlayPage = () => (
-    <ContentPage
-        description="Learn how to play Pixel Guess, the free image guessing game. Understand the rules, scoring, difficulty modes, and get tips to improve your guessing skills."
-        heading="How to Play"
-        title="How to Play Pixel Guess | Rules & Tips">
+export const meta = ({ location }: MetaArgs) =>
+    pageMeta({
+        description:
+            'Learn how to play Pixel Guess, the free image guessing game. Understand the rules, scoring, difficulty modes, and get tips to improve your guessing skills.',
+        pathname: location.pathname,
+        title: 'How to Play Pixel Guess | Rules & Tips',
+    })
+
+const HowToPlayPage = () => (
+    <ContentPage heading="How to Play">
         <Paragraph>
             Pixel Guess is simple to learn but hard to master. Here&apos;s
             everything you need to know to start playing.
@@ -205,3 +212,5 @@ export const HowToPlayPage = () => (
         </div>
     </ContentPage>
 )
+
+export default HowToPlayPage

@@ -1,3 +1,5 @@
+import type { MetaArgs } from 'react-router'
+
 import { categories } from '@pixel-guess/shared'
 import { Link } from 'react-router'
 
@@ -10,13 +12,18 @@ import {
     Section,
     UnorderedList,
 } from '@/components/prose'
+import { pageMeta } from '@/seo'
 import { APP_STORE_URL, GITHUB_URL } from '@/site'
 
-export const AboutPage = () => (
-    <ContentPage
-        description={`Learn about Pixel Guess, a free online image guessing game with ${categories.length} categories including anime, games, movies, sports and more. Guess pixelated images in Easy or Hard mode!`}
-        heading="About Pixel Guess"
-        title="About Pixel Guess | Free Image Guessing Game">
+export const meta = ({ location }: MetaArgs) =>
+    pageMeta({
+        description: `Learn about Pixel Guess, a free online image guessing game with ${categories.length} categories including anime, games, movies, sports and more. Guess pixelated images in Easy or Hard mode!`,
+        pathname: location.pathname,
+        title: 'About Pixel Guess | Free Image Guessing Game',
+    })
+
+const AboutPage = () => (
+    <ContentPage heading="About Pixel Guess">
         <Paragraph>
             Pixel Guess is a free online image guessing game where players try
             to identify characters, logos, flags, and more from their pixelated
@@ -109,3 +116,5 @@ export const AboutPage = () => (
         </Section>
     </ContentPage>
 )
+
+export default AboutPage

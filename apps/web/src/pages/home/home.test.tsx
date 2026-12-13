@@ -5,7 +5,7 @@ import { mockAllIsIntersecting } from 'react-intersection-observer/test-utils'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
-import { AD_EVERY_N_CATEGORIES, HomePage } from './home'
+import HomePage, { AD_EVERY_N_CATEGORIES } from './home'
 
 vi.mock('@/ads/ad-placements', () => ({
     adPlacements: {

@@ -11,7 +11,7 @@
         "collect": {
             "isSinglePageApplication": true,
             "numberOfRuns": 3,
-            "staticDistDir": "dist",
+            "staticDistDir": "dist/client",
             "url": [
                 "http://localhost/",
                 "http://localhost/how-to-play",

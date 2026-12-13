@@ -13,6 +13,7 @@ export const useMediaQuery = (query: string) => {
     )
     return useSyncExternalStore(
         subscribe,
-        () => window.matchMedia(query).matches
+        () => window.matchMedia(query).matches,
+        () => false
     )
 }

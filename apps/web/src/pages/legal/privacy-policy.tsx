@@ -1,12 +1,20 @@
+import type { MetaArgs } from 'react-router'
+
 import { Link } from 'react-router'
 
 import { ContentPage, MailLink, Paragraph, Section } from '@/components/prose'
+import { pageMeta } from '@/seo'
 
-export const PrivacyPolicyPage = () => (
-    <ContentPage
-        description="How Pixel Guess handles your data: what the game and its ads collect, how it is used, and the choices you have."
-        heading="Privacy Policy"
-        title="Privacy Policy | Pixel Guess">
+export const meta = ({ location }: MetaArgs) =>
+    pageMeta({
+        description:
+            'How Pixel Guess handles your data: what the game and its ads collect, how it is used, and the choices you have.',
+        pathname: location.pathname,
+        title: 'Privacy Policy | Pixel Guess',
+    })
+
+const PrivacyPolicyPage = () => (
+    <ContentPage heading="Privacy Policy">
         <Paragraph>
             Welcome to Pixel Guess Game (&quot;we,&quot; &quot;our,&quot; or
             &quot;us&quot;). This Privacy Policy explains how we collect, use,
@@ -66,3 +74,5 @@ export const PrivacyPolicyPage = () => (
         </Section>
     </ContentPage>
 )
+
+export default PrivacyPolicyPage

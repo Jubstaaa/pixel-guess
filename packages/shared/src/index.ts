@@ -23,6 +23,6 @@ export {
 export { computeBlockSize } from './game/pixelation'
 export { checkGuess, filterCharacters } from './game/search'
 export { useGameRound } from './game/use-game-round'
-export { getImagePath, getImageUrl } from './images/image-url'
+export { getImagePath, getImageUrl, SITE_ORIGIN } from './images/image-url'
 export { COLORS, type ThemeColors } from './theme/colors'
 export * from './types'
