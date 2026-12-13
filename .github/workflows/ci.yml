@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@3637da86f307e3f85c1d91160aa8217009eaea10 # v8.0.3
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
         with:
             build: false
             node-version-file: .node-version
@@ -83,7 +83,7 @@ jobs:
     lighthouse:
         needs: web-changed
         if: ${{ needs.web-changed.outputs.web == 'true' }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@3637da86f307e3f85c1d91160aa8217009eaea10 # v8.0.3
+        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
         with:
             node-version-file: .node-version
             app-directory: apps/web
@@ -95,7 +95,7 @@ jobs:
         permissions:
             contents: read
             packages: read
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@3637da86f307e3f85c1d91160aa8217009eaea10 # v8.0.3
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
         with:
             node-version-file: .node-version
             image: ghcr.io/jubstaaa/pixel-guess:${{ needs.image.outputs.tag }}
@@ -114,7 +114,7 @@ jobs:
             packages: write
             id-token: write
             attestations: write
-        uses: Jubstaaa/deploy-actions/.github/workflows/image.yml@3637da86f307e3f85c1d91160aa8217009eaea10 # v8.0.3
+        uses: Jubstaaa/deploy-actions/.github/workflows/image.yml@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
         with:
             image: ghcr.io/jubstaaa/pixel-guess
             push: true
