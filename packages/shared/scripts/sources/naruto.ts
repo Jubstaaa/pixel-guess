@@ -31,6 +31,7 @@ export async function fetchNaruto(): Promise<CategoryResult> {
         .sort(byName)
 
     console.log(`Naruto: ${characters.length} characters`)
+
     return {
         characters,
         meta: {
@@ -46,7 +47,12 @@ export async function fetchNaruto(): Promise<CategoryResult> {
 
 function pageUrl(page: number): URL {
     const url = new URL('https://dattebayo-api.onrender.com/characters')
+
     url.searchParams.set('limit', String(PAGE_SIZE))
-    if (page > 1) url.searchParams.set('page', String(page))
+
+    if (page > 1) {
+        url.searchParams.set('page', String(page))
+    }
+
     return url
 }

@@ -71,6 +71,7 @@ export function fetchBrands(): Promise<CategoryResult> {
     })).sort(byName)
 
     console.log(`Brands: ${characters.length} brands`)
+
     return Promise.resolve({
         characters,
         meta: {
@@ -85,9 +86,11 @@ export function fetchBrands(): Promise<CategoryResult> {
 
 function logoUrl(domain: string, params: Record<string, string>): string {
     const url = new URL(`https://img.logo.dev/${domain}`)
+
     url.search = new URLSearchParams({
         token: LOGO_DEV_TOKEN,
         ...params,
     }).toString()
+
     return url.toString()
 }

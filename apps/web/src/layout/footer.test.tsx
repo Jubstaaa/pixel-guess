@@ -10,6 +10,7 @@ test('every footer link has an accessible name', () => {
             <Footer />
         </MemoryRouter>
     )
+
     for (const link of screen.getAllByRole('link')) {
         expect(
             link.textContent.trim() ||
@@ -17,5 +18,6 @@ test('every footer link has an accessible name', () => {
                 link.querySelector('img[alt]:not([alt=""])')
         ).toBeTruthy()
     }
+
     expect(screen.getByRole('link', { name: 'Email' })).toBeTruthy()
 })

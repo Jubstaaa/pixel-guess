@@ -29,6 +29,7 @@ const tvShows = {
 describe('renderCategoriesModule', () => {
     test('writes the counts as literals and imports no character data', () => {
         const source = renderCategoriesModule([movies, tvShows])
+
         expect(source).toContain('characterCount: 3,')
         expect(source).toContain('characterCount: 2,')
         expect(source).not.toContain('./characters')
@@ -38,6 +39,7 @@ describe('renderCategoriesModule', () => {
 describe('renderCharactersByCategoryModule', () => {
     test('maps each slug to its character array', () => {
         const source = renderCharactersByCategoryModule([movies, tvShows])
+
         expect(source).toContain("} from './characters'")
         expect(source).toContain('    movies: movieCharacters,')
         expect(source).toContain("    'tv-shows': tvShowCharacters,")
@@ -47,6 +49,7 @@ describe('renderCharactersByCategoryModule', () => {
 describe('renderCharacterLoadersModule', () => {
     test('loads each category from its own module on demand', () => {
         const source = renderCharacterLoadersModule([movies, tvShows])
+
         expect(source).toContain(
             "(await import('./characters/movies')).movieCharacters"
         )
@@ -60,6 +63,7 @@ describe('serializeCharacters', () => {
         const source = serializeCharacters('movieCharacters', [
             { localKey: 'movies/avatar.webp', name: 'Avatar' },
         ])
+
         expect(source).toContain(
             "    { imageUrl: 'movies/avatar.webp', name: 'Avatar' },\n"
         )
@@ -70,6 +74,7 @@ describe('serializeCharacters', () => {
         const source = serializeCharacters('movieCharacters', [
             { localKey: 'movies/long.webp', name },
         ])
+
         expect(source).toContain(
             `    {\n        imageUrl: 'movies/long.webp',\n        name: '${name}',\n    },\n`
         )
@@ -79,6 +84,7 @@ describe('serializeCharacters', () => {
         const source = serializeCharacters('movieCharacters', [
             { localKey: 'movies/a.webp', name: "Ocean's Eleven" },
         ])
+
         expect(source).toContain('name: "Ocean\'s Eleven"')
     })
 

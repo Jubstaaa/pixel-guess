@@ -38,10 +38,14 @@ export const PixelatedImage = ({
     const shader = usePixelateShader()
 
     const { canvasHeight, canvasWidth } = useMemo(() => {
-        if (!image) return { canvasHeight: size, canvasWidth: size }
+        if (!image) {
+            return { canvasHeight: size, canvasWidth: size }
+        }
+
         const aspect = image.width() / image.height()
         const w = aspect >= 1 ? size : Math.round(size * aspect)
         const h = aspect >= 1 ? Math.round(size / aspect) : size
+
         return { canvasHeight: h, canvasWidth: w }
     }, [image, size])
 

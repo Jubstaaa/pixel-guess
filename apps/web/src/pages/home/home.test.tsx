@@ -36,6 +36,7 @@ describe('HomePage ads', () => {
             categories.length
         )
         let run = 0
+
         for (const item of items) {
             if (item === 'ad') {
                 expect(run).toBe(AD_EVERY_N_CATEGORIES)
@@ -59,12 +60,17 @@ describe('HomePage ads', () => {
         const ads = screen.getAllByRole('complementary', {
             name: 'Advertisement',
         })
+
         expect(ads.length).toBeGreaterThan(0)
-        for (const ad of ads) expect(ad.classList).toContain('col-span-full')
+
+        for (const ad of ads) {
+            expect(ad.classList).toContain('col-span-full')
+        }
     })
 
     test('each ad row is shaped like a category card', () => {
         renderHome()
+
         for (const ad of screen.getAllByRole('complementary', {
             name: 'Advertisement',
         })) {
@@ -97,7 +103,9 @@ describe.each([
     test(`reserves ${classes} in every ad row`, () => {
         renderHome()
         const boxes = document.querySelectorAll('[data-ad-box]')
+
         expect(boxes.length).toBeGreaterThan(0)
+
         for (const box of boxes) {
             for (const name of classes.split(' ')) {
                 expect(box.classList).toContain(name)

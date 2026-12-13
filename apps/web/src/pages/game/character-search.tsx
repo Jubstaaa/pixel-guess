@@ -46,6 +46,8 @@ export const CharacterSearch = ({
                     asChild
                     className="h-14 w-full rounded-2xl border border-input bg-surface pr-4 pl-12 text-[16px] text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-ring focus:ring-4 focus:ring-ring/20 disabled:opacity-50"
                     disabled={disabled}
+                    placeholder="Search character..."
+                    value={input}
                     onBlur={() => {
                         setIsOpen(false)
                     }}
@@ -53,14 +55,14 @@ export const CharacterSearch = ({
                         setIsOpen(true)
                     }}
                     onKeyDown={event => {
-                        if (event.key === 'Escape') setIsOpen(false)
+                        if (event.key === 'Escape') {
+                            setIsOpen(false)
+                        }
                     }}
                     onValueChange={value => {
                         setInput(value)
                         setIsOpen(true)
-                    }}
-                    placeholder="Search character..."
-                    value={input}>
+                    }}>
                     {/* eslint-disable-next-line jsx-a11y/role-supports-aria-props -- cmdk Input gives this element role combobox through Slot */}
                     <input
                         aria-expanded={isExpanded}
@@ -77,15 +79,15 @@ export const CharacterSearch = ({
                 {isExpanded &&
                     matches.map(({ character, index }) => (
                         <CommandItem
-                            className="gap-3 rounded-xl px-3 py-3 text-[15px] font-medium data-[selected=true]:bg-primary/10 data-[selected=true]:text-primary"
                             key={index}
+                            className="gap-3 rounded-xl px-3 py-3 text-[15px] font-medium data-[selected=true]:bg-primary/10 data-[selected=true]:text-primary"
+                            value={String(index)}
                             onMouseDown={event => {
                                 event.preventDefault()
                             }}
                             onSelect={() => {
                                 pick(character, index)
-                            }}
-                            value={String(index)}>
+                            }}>
                             <span className="flex-1 truncate">
                                 {character.name}
                             </span>

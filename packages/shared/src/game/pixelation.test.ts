@@ -21,6 +21,7 @@ describe('computeBlockSize', () => {
         const sizes = Array.from({ length: MAX_COUNT + 1 }, (_, count) =>
             computeBlockSize(count, 'easy', 400, 'logo')
         )
+
         for (let i = 1; i < sizes.length; i++) {
             expect(sizes[i] ?? 0).toBeLessThan(sizes[i - 1] ?? 0)
         }

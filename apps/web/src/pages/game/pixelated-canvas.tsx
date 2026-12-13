@@ -39,8 +39,8 @@ export const PixelatedCanvas = ({
                     </p>
                     <button
                         className="rounded-xl border border-border bg-surface-hover px-4 py-2 text-sm font-medium text-foreground transition-opacity hover:opacity-80"
-                        onClick={retry}
-                        type="button">
+                        type="button"
+                        onClick={retry}>
                         Retry
                     </button>
                 </div>
@@ -52,9 +52,9 @@ export const PixelatedCanvas = ({
                 )
             )}
             <canvas
+                ref={canvasRef}
                 className="h-full w-full object-contain"
                 height={400}
-                ref={canvasRef}
                 style={{
                     display: 'block',
                     imageRendering: 'pixelated',

@@ -35,6 +35,7 @@ const renderAt = (
         [{ element: <AdSlot placement={{ size, slot }} />, path: '*' }],
         { initialEntries: [path] }
     )
+
     return { router, ...render(<RouterProvider router={router} />) }
 }
 
@@ -45,6 +46,7 @@ const adScript = () =>
 describe('AdSlot', () => {
     test('renders nothing until a slot id is configured', () => {
         const { container } = renderAt(null)
+
         expect(container.innerHTML).toBe('')
     })
 
@@ -58,6 +60,7 @@ describe('AdSlot', () => {
         async (size, classes, width, height) => {
             const { container } = renderAt('1234567890', '/movies/easy', size)
             const box = container.querySelector('[data-ad-box]')
+
             for (const name of classes.split(' ')) {
                 expect(box?.classList).toContain(name)
             }
@@ -102,6 +105,7 @@ describe('AdSlot', () => {
 
     test('requests a new ad for each page of the single-page app', async () => {
         const { router } = renderAt('1234567890')
+
         fireEvent.scroll(window)
         act(() => mockAllIsIntersecting(true))
         await vi.waitFor(() => expect(ad()).not.toBeNull())

@@ -48,16 +48,16 @@ export const CategoryCard = ({ item }: CategoryCardProps) => {
                     <View className="flex-row gap-2">
                         <Button
                             className="h-auto rounded-lg border border-success/25 bg-success/10 px-4 py-1.5 active:bg-success/20"
-                            onPress={handleEasyPress}
-                            variant="ghost">
+                            variant="ghost"
+                            onPress={handleEasyPress}>
                             <Text className="text-[12px] font-semibold text-success">
                                 Easy
                             </Text>
                         </Button>
                         <Button
                             className="h-auto rounded-lg border border-warning/25 bg-warning/10 px-4 py-1.5 active:bg-warning/20"
-                            onPress={handleHardPress}
-                            variant="ghost">
+                            variant="ghost"
+                            onPress={handleHardPress}>
                             <Text className="text-[12px] font-semibold text-warning">
                                 Hard
                             </Text>

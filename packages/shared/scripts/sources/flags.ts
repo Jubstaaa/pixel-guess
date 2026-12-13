@@ -41,6 +41,7 @@ export async function fetchFlags(): Promise<CategoryResult> {
         .sort(byName)
 
     console.log(`Flags: ${characters.length} countries`)
+
     return {
         characters,
         meta: {

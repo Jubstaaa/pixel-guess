@@ -9,8 +9,14 @@ export function requireAllCategories(
     outcomes: CategoryOutcome[]
 ): CategoryResult[] {
     const failed = outcomes.flatMap(({ label, result }) => {
-        if (result === null) return [label]
-        if (result.characters.length === 0) return [`${label}: no characters`]
+        if (result === null) {
+            return [label]
+        }
+
+        if (result.characters.length === 0) {
+            return [`${label}: no characters`]
+        }
+
         return []
     })
 

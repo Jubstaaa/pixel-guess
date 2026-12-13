@@ -26,6 +26,7 @@ jest.mock('@/hooks/use-interstitial-ad', () => ({
 
 jest.mock('../pixelated-image/pixelated-image', () => {
     const { Text } = jest.requireActual<typeof ReactNative>('react-native')
+
     return {
         PixelatedImage: ({
             count,
@@ -39,6 +40,7 @@ jest.mock('../pixelated-image/pixelated-image', () => {
 
 jest.mock('react-native-confetti-cannon', () => {
     const { Component } = jest.requireActual<typeof ReactModule>('react')
+
     return class ConfettiCannon extends Component {
         override render() {
             return null
@@ -56,7 +58,10 @@ const REVEAL_MS = 2000
 const flags = charactersByCategory.flags ?? []
 
 const need = <T,>(value: T | undefined): T => {
-    if (value === undefined) throw new Error('missing test data')
+    if (value === undefined) {
+        throw new Error('missing test data')
+    }
+
     return value
 }
 
@@ -175,6 +180,7 @@ describe('Game', () => {
         await unmount()
 
         const picksBeforeTimeout = jest.mocked(Math.random).mock.calls.length
+
         await finishReveal()
 
         expect(jest.mocked(Math.random)).toHaveBeenCalledTimes(

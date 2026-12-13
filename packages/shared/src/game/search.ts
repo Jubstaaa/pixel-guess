@@ -6,10 +6,20 @@ const normalize = (str: string): string =>
     stripDiacritics((str || '').toLowerCase()).replaceAll(/[^a-z0-9]/g, '')
 
 const matchScore = (name: string, search: string): number => {
-    if (name === search) return 1
+    if (name === search) {
+        return 1
+    }
+
     const coverage = search.length / Math.max(name.length, 1)
-    if (name.startsWith(search)) return 0.5 + coverage / 2
-    if (name.includes(search)) return coverage / 2
+
+    if (name.startsWith(search)) {
+        return 0.5 + coverage / 2
+    }
+
+    if (name.includes(search)) {
+        return coverage / 2
+    }
+
     return 0
 }
 
@@ -25,7 +35,10 @@ export const filterCharacters = (
         .filter(({ index }) => !excluded.has(index))
 
     const search = normalize(query)
-    if (!search) return available.slice(0, limit)
+
+    if (!search) {
+        return available.slice(0, limit)
+    }
 
     return available
         .map(item => ({

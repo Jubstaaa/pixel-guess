@@ -27,9 +27,9 @@ export const Header = ({ category }: HeaderProps) => {
                 <Button
                     accessibilityLabel="Back"
                     className="h-auto w-auto rounded-xl border border-border bg-surface-hover p-2"
-                    onPress={handleBack}
                     size="icon"
-                    variant="ghost">
+                    variant="ghost"
+                    onPress={handleBack}>
                     <ChevronLeft color={COLORS.foreground} size={18} />
                 </Button>
                 <View className="rounded-xl bg-primary/10 p-2">

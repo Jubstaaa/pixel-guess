@@ -40,6 +40,7 @@ export function toJikanCharacters(
     return payload.data
         .flatMap(({ character, favorites }) => {
             const imageUrl = character.images?.jpg?.image_url
+
             return imageUrl
                 ? [{ favorites, imageUrl, name: character.name }]
                 : []
@@ -170,5 +171,6 @@ export async function fetchJikanCategory({
     const characters = toJikanCharacters(payload, limit)
 
     console.log(`${label}: ${characters.length} characters`)
+
     return { characters, meta }
 }

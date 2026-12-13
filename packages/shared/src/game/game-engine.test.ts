@@ -61,6 +61,7 @@ describe('getNextState', () => {
     test('keeps the current character and history', () => {
         const before = state({ seenIndices: [0, 2] })
         const after = getNextState(before, false)
+
         expect(after.currentCharacter).toBe(before.currentCharacter)
         expect(after.seenIndices).toEqual([0, 2])
     })
@@ -97,6 +98,7 @@ describe('advanceToNextCharacter', () => {
             characters,
             state({ seenIndices: [0, 2] })
         )
+
         expect(next.currentCharacter).toBe(characters[1] ?? null)
         expect(next.seenIndices).toEqual([0, 2, 1])
     })
@@ -107,6 +109,7 @@ describe('advanceToNextCharacter', () => {
             characters,
             state({ seenIndices: [0, 1, 2] })
         )
+
         expect(next.currentCharacter).toBe(characters[0] ?? null)
         expect(next.seenIndices).toEqual([0])
     })

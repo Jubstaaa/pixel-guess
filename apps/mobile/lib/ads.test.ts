@@ -40,6 +40,7 @@ jest.mock('react-native-google-mobile-ads', () => ({
     AdsConsent: {
         gatherConsent: jest.fn(() => {
             mockCalls.push('gatherConsent')
+
             return mockConsent.gatherFails
                 ? Promise.reject(new Error('network'))
                 : Promise.resolve({})
@@ -55,6 +56,7 @@ jest.mock('react-native-google-mobile-ads', () => ({
         ),
         showPrivacyOptionsForm: jest.fn(() => {
             mockCalls.push('showPrivacyOptionsForm')
+
             return Promise.resolve(mockConsentInfo())
         }),
     },
@@ -66,6 +68,7 @@ jest.mock('react-native-google-mobile-ads', () => ({
     default: () => ({
         initialize: () => {
             mockCalls.push('initialize')
+
             return mockConsent.initializeFails
                 ? Promise.reject(new Error('sdk'))
                 : Promise.resolve([])
@@ -90,6 +93,7 @@ jest.mock('expo-constants', () => ({
 jest.mock('expo-tracking-transparency', () => ({
     requestTrackingPermissionsAsync: () => {
         mockCalls.push('requestTracking')
+
         return Promise.resolve({ granted: mockConsent.trackingGranted })
     },
 }))
@@ -98,10 +102,15 @@ Object.assign(ReactNative.AppState, { currentState: 'active' })
 
 const loadAds = () => {
     let ads: typeof AdsModule | undefined
+
     jest.isolateModules(() => {
         ads = require('./ads') as typeof AdsModule
     })
-    if (!ads) throw new Error('ads module failed to load')
+
+    if (!ads) {
+        throw new Error('ads module failed to load')
+    }
+
     return ads
 }
 
@@ -231,6 +240,7 @@ describe('showPrivacyOptions', () => {
     test('starts the SDK when consent is first given through the form', async () => {
         mockConsent.canRequestAds = false
         const ads = loadAds()
+
         await ads.initializeAds()
         expect(mockCalls).not.toContain('initialize')
 
@@ -243,6 +253,7 @@ describe('showPrivacyOptions', () => {
 
     test('applies the choices made in the form to later ad requests', async () => {
         const ads = loadAds()
+
         expect((await ads.initializeAds()).isPersonalizationAllowed).toBe(true)
 
         mockConsent.selectPersonalisedAds = false

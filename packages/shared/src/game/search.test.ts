@@ -59,12 +59,14 @@ describe('filterCharacters', () => {
 
     test('keeps the original index of each match', () => {
         const [match] = filterCharacters(characters, 'sakura')
+
         expect(match?.index).toBe(2)
         expect(match?.character).toBe(characters[2])
     })
 
     test('ranks exact, then prefix, then substring matches', () => {
         const pool = ['Ash', 'Ashe', 'Flash'].map(character)
+
         expect(
             filterCharacters(pool, 'ash').map(r => r.character.name)
         ).toEqual(['Ash', 'Ashe', 'Flash'])
@@ -72,6 +74,7 @@ describe('filterCharacters', () => {
 
     test('prefers the shorter name among prefix matches', () => {
         const pool = ['Sanji Vinsmoke', 'Sanji'].map(character)
+
         expect(
             filterCharacters(pool, 'san').map(r => r.character.name)
         ).toEqual(['Sanji', 'Sanji Vinsmoke'])
@@ -93,6 +96,7 @@ describe('filterCharacters', () => {
         const pool = Array.from({ length: 10 }, (_, i) =>
             character(`Hero ${i}`)
         )
+
         expect(filterCharacters(pool, 'hero', [], 3)).toHaveLength(3)
     })
 

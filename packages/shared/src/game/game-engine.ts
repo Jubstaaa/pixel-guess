@@ -12,13 +12,17 @@ export const getRandomCharacter = (
         .filter(({ i }) => !seen.has(i))
 
     const pick = available[Math.floor(Math.random() * available.length)]
-    if (!pick) return null
+
+    if (!pick) {
+        return null
+    }
 
     return { character: pick.c, index: pick.i }
 }
 
 export const createInitialState = (characters: Character[]): GameState => {
     const pick = getRandomCharacter(characters, [])
+
     return {
         count: 0,
         currentCharacter: pick?.character ?? null,
@@ -31,6 +35,7 @@ export const advanceToNextCharacter = (
     state: GameState
 ): GameState => {
     const unseen = getRandomCharacter(characters, state.seenIndices)
+
     if (unseen) {
         return {
             ...state,
@@ -40,6 +45,7 @@ export const advanceToNextCharacter = (
     }
 
     const restart = getRandomCharacter(characters, [])
+
     return {
         ...state,
         currentCharacter: restart?.character ?? null,

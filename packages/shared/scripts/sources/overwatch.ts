@@ -18,6 +18,7 @@ export async function fetchOverwatch(): Promise<CategoryResult> {
         .sort(byName)
 
     console.log(`Overwatch: ${characters.length} heroes`)
+
     return {
         characters,
         meta: {

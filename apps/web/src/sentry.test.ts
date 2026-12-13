@@ -19,6 +19,7 @@ describe('initSentry', () => {
     it('initialises errors only, without personal data, breadcrumbs or sessions', () => {
         initSentry('https://key@errors.example/1')
         const [options] = sentry.init.mock.calls[0] ?? []
+
         expect(options).toMatchObject({
             dataCollection: {
                 cookies: false,

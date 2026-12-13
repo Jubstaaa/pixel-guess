@@ -26,6 +26,7 @@ export async function fetchGenshinImpact(): Promise<CategoryResult> {
         .sort(byName)
 
     console.log(`Genshin Impact: ${characters.length} characters`)
+
     return {
         characters,
         meta: {

@@ -1,7 +1,10 @@
 import * as Sentry from '@sentry/react'
 
 export function initSentry(dsn: string | undefined): void {
-    if (!dsn) return
+    if (!dsn) {
+        return
+    }
+
     Sentry.init({
         dataCollection: {
             cookies: false,

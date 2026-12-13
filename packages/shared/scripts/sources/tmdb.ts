@@ -56,6 +56,7 @@ export async function fetchAnimeSeries(
     )
 
     console.log(`Anime Series: ${characters.length} anime`)
+
     return {
         characters,
         meta: {
@@ -87,6 +88,7 @@ export async function fetchMovies(apiKey: string): Promise<CategoryResult> {
     )
 
     console.log(`Movies: ${characters.length} movies`)
+
     return {
         characters,
         meta: {
@@ -114,6 +116,7 @@ export async function fetchPeople(apiKey: string): Promise<CategoryResult> {
     )
 
     console.log(`People: ${characters.length} people`)
+
     return {
         characters,
         meta: {
@@ -145,6 +148,7 @@ export async function fetchTvShows(apiKey: string): Promise<CategoryResult> {
     )
 
     console.log(`TV Shows: ${characters.length} shows`)
+
     return {
         characters,
         meta: {
@@ -169,11 +173,13 @@ export function tmdbPageUrl(
     params: Record<string, string>
 ): URL {
     const url = new URL(endpoint, TMDB_API)
+
     url.search = new URLSearchParams({
         api_key: apiKey,
         page: String(page),
         ...params,
     }).toString()
+
     return url
 }
 
