@@ -105,6 +105,7 @@ jobs:
                 /
                 /how-to-play
                 /about
+                /flags/easy
 
     image:
         if: ${{ github.event_name == 'pull_request' }}

@@ -80,4 +80,29 @@ describe('CharacterSearch', () => {
         fireEvent.blur(input)
         expect(screen.queryByRole('listbox')).toBeNull()
     })
+
+    it('keeps the combobox ARIA state consistent while closed and open', () => {
+        const { input } = setup()
+        const listId = input.getAttribute('aria-controls')
+        expect(listId).toBeTruthy()
+        const list = document.getElementById(listId!)
+        expect(list?.getAttribute('role')).toBe('listbox')
+        expect(list?.hidden).toBe(true)
+        expect(input.getAttribute('aria-expanded')).toBe('false')
+        expect(input.getAttribute('aria-activedescendant')).toBeNull()
+
+        fireEvent.focus(input)
+        expect(document.getElementById(listId!)?.hidden).toBe(false)
+        expect(input.getAttribute('aria-expanded')).toBe('true')
+        fireEvent.keyDown(input, { key: 'ArrowDown' })
+        const selected = screen
+            .getAllByRole('option')
+            .find(o => o.getAttribute('aria-selected') === 'true')
+        expect(input.getAttribute('aria-activedescendant')).toBe(selected?.id)
+
+        fireEvent.keyDown(input, { key: 'Escape' })
+        expect(document.getElementById(listId!)?.hidden).toBe(true)
+        expect(input.getAttribute('aria-expanded')).toBe('false')
+        expect(input.getAttribute('aria-activedescendant')).toBeNull()
+    })
 })
