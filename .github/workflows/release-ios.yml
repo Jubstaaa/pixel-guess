@@ -48,6 +48,19 @@ jobs:
                       echo "::error::Tag $TAG does not match apps/mobile/package.json version $version"
                       exit 1
                   fi
+            - uses: expo/expo-github-action@5273c2136bd09c2a341fe3340d3e767ce5a13015 # 9.0.2
+              with:
+                  eas-version: latest
+                  eas-cache: false
+                  expo-cache: false
+                  packager: npm
+                  token: ${{ secrets.EXPO_TOKEN }}
+            - name: Give EAS the Sentry token for the source map upload
+              working-directory: apps/mobile
+              env:
+                  EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+                  SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+              run: eas env:set --name SENTRY_AUTH_TOKEN --value "$SENTRY_AUTH_TOKEN" --environment production --visibility secret --non-interactive
             - uses: Jubstaaa/deploy-actions/eas-build@3637da86f307e3f85c1d91160aa8217009eaea10 # v8.0.3
               with:
                   expo-token: ${{ secrets.EXPO_TOKEN }}

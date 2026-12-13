@@ -46,7 +46,14 @@
                 }
             ],
             "expo-status-bar",
-            "@sentry/react-native"
+            [
+                "@sentry/react-native/expo",
+                {
+                    "url": "https://de.sentry.io/",
+                    "organization": "ilkerbalcilar",
+                    "project": "pixel-guess-mobile"
+                }
+            ]
         ],
         "experiments": {
             "typedRoutes": true
