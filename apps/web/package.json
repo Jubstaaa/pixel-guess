@@ -4,12 +4,13 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "react-router typegen && tsc -b && react-router build",
+        "build": "tsc -b && react-router build",
         "dev": "react-router dev",
         "lighthouse": "lhci autorun",
-        "lint": "react-router typegen && eslint .",
+        "lint": "eslint .",
         "test": "vitest run",
-        "type-check": "react-router typegen && tsc --noEmit"
+        "type-check": "tsc --noEmit",
+        "typegen": "react-router typegen"
     },
     "dependencies": {
         "@ctrl/react-adsense": "^3.0.0",
