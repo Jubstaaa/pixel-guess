@@ -61,7 +61,7 @@ jobs:
                   EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
                   SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
               run: eas env:set --name SENTRY_AUTH_TOKEN --value "$SENTRY_AUTH_TOKEN" --environment production --visibility secret --non-interactive
-            - uses: Jubstaaa/deploy-actions/eas-build@3637da86f307e3f85c1d91160aa8217009eaea10 # v8.0.3
+            - uses: Jubstaaa/deploy-actions/eas-build@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
               with:
                   expo-token: ${{ secrets.EXPO_TOKEN }}
                   working-directory: apps/mobile
