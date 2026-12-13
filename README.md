@@ -63,7 +63,7 @@ Pushes to `main` that touch the web app, the shared package or the image run `de
 
 ## Error reporting
 
-Both apps report errors to the self-hosted GlitchTip (project `pixel-guess`) with the shared privacy options of [`@jubstaa/glitchtip`](https://www.npmjs.com/package/@jubstaa/glitchtip): no IP, user, cookies, request details or breadcrumbs, no sessions or tracing. Without a DSN nothing is sent.
+Both apps report errors to the self-hosted GlitchTip (project `pixel-guess`) with the privacy options in `apps/web/src/sentry.ts` and `apps/mobile/lib/sentry.ts`: no IP, user, cookies, request details or breadcrumbs, no sessions or tracing. Without a DSN nothing is sent.
 
 - **Web:** `@sentry/react`, initialised in `apps/web/src/main.tsx` from `VITE_GLITCHTIP_DSN`, which `deploy-web.yml` reads from the repository variable; `release` is the release id, the content hash the image is tagged with.
 - **Mobile:** `@sentry/react-native` with its Expo config plugin, initialised in `apps/mobile/app/_layout.tsx` from `EXPO_PUBLIC_GLITCHTIP_DSN`, an EAS environment variable of the `production` environment. `SENTRY_DISABLE_AUTO_UPLOAD` keeps EAS builds from uploading source maps, which GlitchTip does not need for these reports.

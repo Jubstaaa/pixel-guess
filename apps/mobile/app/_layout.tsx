@@ -7,9 +7,9 @@ import { StatusBar } from 'expo-status-bar'
 import { Fragment, useEffect } from 'react'
 
 import { initializeAds } from '@/lib/ads'
-import { initGlitchtip } from '@/lib/glitchtip'
+import { initSentry } from '@/lib/sentry'
 
-initGlitchtip(process.env.EXPO_PUBLIC_GLITCHTIP_DSN)
+initSentry(process.env.EXPO_PUBLIC_GLITCHTIP_DSN)
 
 const RootLayout = () => {
     useEffect(() => {

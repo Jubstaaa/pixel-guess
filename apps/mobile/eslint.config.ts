@@ -2,7 +2,13 @@ import { react } from '@jubstaa/config/eslint/react'
 import { defineConfig } from 'eslint/config'
 
 export default defineConfig([
-    ...react({ generated: ['components/ui/**'], refresh: undefined }),
+    ...react({
+        generated: ['components/ui/**'],
+        refresh: undefined,
+        tsconfigRootDir: decodeURIComponent(
+            new URL('.', import.meta.url).pathname
+        ),
+    }),
     {
         files: ['**/*.{ts,tsx}'],
         rules: { '@typescript-eslint/no-require-imports': 'off' },

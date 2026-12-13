@@ -4,9 +4,9 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import { App } from './app'
-import { initGlitchtip } from './glitchtip'
+import { initSentry } from './sentry'
 
-initGlitchtip(import.meta.env.VITE_GLITCHTIP_DSN)
+initSentry(import.meta.env.VITE_GLITCHTIP_DSN)
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Root element not found')
