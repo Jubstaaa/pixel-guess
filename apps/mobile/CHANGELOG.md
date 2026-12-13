@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.8.2](https://github.com/Jubstaaa/pixel-guess/compare/v1.8.1...v1.8.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @jubstaa/glitchtip to ^1.1.0 ([#147](https://github.com/Jubstaaa/pixel-guess/issues/147)) ([976a9e7](https://github.com/Jubstaaa/pixel-guess/commit/976a9e73051ac01d3086ae52e46b65835f11837b))
+* **deps:** update dependency @jubstaa/glitchtip to ^1.1.2 ([#155](https://github.com/Jubstaaa/pixel-guess/issues/155)) ([f3195ea](https://github.com/Jubstaaa/pixel-guess/commit/f3195ea2c3838ec45afbeedab339da4e36ff39a9))
+* **mobile:** show the interstitial after the reveal, not over it ([#152](https://github.com/Jubstaaa/pixel-guess/issues/152)) ([c8921a5](https://github.com/Jubstaaa/pixel-guess/commit/c8921a54494f178b2a1e4fa6a26c4cc0e013c2b5))
+* name Sentry EU as the error tracker in the privacy policy ([#159](https://github.com/Jubstaaa/pixel-guess/issues/159)) ([54bf128](https://github.com/Jubstaaa/pixel-guess/commit/54bf128e52615f427c01af8e5801235898eb35ee))
+* report errors with the Sentry SDK options directly ([#158](https://github.com/Jubstaaa/pixel-guess/issues/158)) ([0480ab7](https://github.com/Jubstaaa/pixel-guess/commit/0480ab7a9a55f4282af44656c4814837bd27de07))
+
 ## [1.8.1](https://github.com/Jubstaaa/pixel-guess/compare/v1.8.0...v1.8.1) (2026-12-11)
 
 
