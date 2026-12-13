@@ -43,6 +43,7 @@ export const CharacterSearch = ({
                     className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary"
                 />
                 <CommandPrimitive.Input
+                    asChild
                     className="h-14 w-full rounded-2xl border border-input bg-surface pr-4 pl-12 text-[16px] text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-ring focus:ring-4 focus:ring-ring/20 disabled:opacity-50"
                     disabled={disabled}
                     onBlur={() => {
@@ -59,13 +60,22 @@ export const CharacterSearch = ({
                         setIsOpen(true)
                     }}
                     placeholder="Search character..."
-                    value={input}
-                />
+                    value={input}>
+                    {/* eslint-disable-next-line jsx-a11y/role-supports-aria-props -- cmdk Input gives this element role combobox through Slot */}
+                    <input
+                        aria-expanded={isExpanded}
+                        {...(!isExpanded && {
+                            'aria-activedescendant': undefined,
+                        })}
+                    />
+                </CommandPrimitive.Input>
             </div>
 
-            {isExpanded && (
-                <CommandList className="absolute top-full right-0 left-0 z-50 mt-2 max-h-none rounded-2xl border border-border bg-popover/95 p-1.5 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl">
-                    {matches.map(({ character, index }) => (
+            <CommandList
+                className="absolute top-full right-0 left-0 z-50 mt-2 max-h-none rounded-2xl border border-border bg-popover/95 p-1.5 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl"
+                hidden={!isExpanded}>
+                {isExpanded &&
+                    matches.map(({ character, index }) => (
                         <CommandItem
                             className="gap-3 rounded-xl px-3 py-3 text-[15px] font-medium data-[selected=true]:bg-primary/10 data-[selected=true]:text-primary"
                             key={index}
@@ -81,8 +91,7 @@ export const CharacterSearch = ({
                             </span>
                         </CommandItem>
                     ))}
-                </CommandList>
-            )}
+            </CommandList>
         </Command>
     )
 }
