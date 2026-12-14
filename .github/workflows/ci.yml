@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@aa0ab520c9ea1c228921a6b1c41ef158a1f8f044 # v8.6.0
         with:
             build: false
             node-version-file: .node-version
@@ -81,7 +81,7 @@ jobs:
     lighthouse:
         needs: web-changed
         if: ${{ needs.web-changed.outputs.web == 'true' }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@aa0ab520c9ea1c228921a6b1c41ef158a1f8f044 # v8.6.0
         with:
             node-version-file: .node-version
             app-directory: apps/web
@@ -93,7 +93,7 @@ jobs:
         permissions:
             contents: read
             packages: read
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@aa0ab520c9ea1c228921a6b1c41ef158a1f8f044 # v8.6.0
         with:
             node-version-file: .node-version
             image: ghcr.io/jubstaaa/pixel-guess:${{ needs.image.outputs.tag }}
@@ -113,7 +113,7 @@ jobs:
             packages: write
             id-token: write
             attestations: write
-        uses: Jubstaaa/deploy-actions/.github/workflows/image.yml@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/image.yml@aa0ab520c9ea1c228921a6b1c41ef158a1f8f044 # v8.6.0
         with:
             image: ghcr.io/jubstaaa/pixel-guess
             push: true
@@ -151,7 +151,7 @@ jobs:
             id-token: write
             attestations: write
             issues: write
-        uses: Jubstaaa/deploy-actions/.github/workflows/kamal-deploy.yml@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/kamal-deploy.yml@aa0ab520c9ea1c228921a6b1c41ef158a1f8f044 # v8.6.0
         with:
             image: ghcr.io/jubstaaa/pixel-guess
             url: https://pixelguessgame.com
@@ -171,7 +171,7 @@ jobs:
         if: ${{ !cancelled() && needs.deploy.outputs.deployed == 'true' }}
         permissions:
             contents: read
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@aa0ab520c9ea1c228921a6b1c41ef158a1f8f044 # v8.6.0
         with:
             base-urls: https://pixelguessgame.com
             wait-for-url: 60
@@ -186,7 +186,7 @@ jobs:
             contents: write
             pull-requests: write
         steps:
-            - uses: Jubstaaa/deploy-actions/release-please@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
+            - uses: Jubstaaa/deploy-actions/release-please@aa0ab520c9ea1c228921a6b1c41ef158a1f8f044 # v8.6.0
               with:
                   client-id: ${{ vars.APP_CLIENT_ID }}
                   private-key: ${{ secrets.APP_PRIVATE_KEY }}
