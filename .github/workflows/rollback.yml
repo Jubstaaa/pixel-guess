@@ -19,7 +19,7 @@ jobs:
             id-token: write
             attestations: write
             issues: write
-        uses: Jubstaaa/deploy-actions/.github/workflows/kamal-deploy.yml@c2d64fc49b639925efbf86e91a8be51d53125382 # v8.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/kamal-deploy.yml@aa0ab520c9ea1c228921a6b1c41ef158a1f8f044 # v8.6.0
         with:
             image: ghcr.io/jubstaaa/pixel-guess
             url: https://pixelguessgame.com
