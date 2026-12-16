@@ -65,7 +65,7 @@ Every push to `main` runs the `deploy` job of `ci.yml` once `check` passed for t
 
 Both apps report errors to Sentry in its EU region (projects `pixel-guess-web` and `pixel-guess-mobile`) with the privacy options in `apps/web/src/sentry.ts` and `apps/mobile/lib/sentry.ts`: no IP, user, cookies, request details or breadcrumbs, no sessions or tracing. Without a DSN nothing is sent.
 
-- **Web:** `@sentry/react`, initialised in `apps/web/src/entry.client.tsx` from `VITE_SENTRY_DSN`, which `ci.yml` passes to the image build from the repository variable; `release` is the release id, the content hash the image is tagged with.
+- **Web:** `@sentry/react`, initialised in `apps/web/src/entry.client.tsx` from `VITE_SENTRY_DSN`, which `ci.yml` passes to the image build from the folder `/pixel-guess` of the Infisical project `public-env`; `release` is the release id, the content hash the image is tagged with.
 - **Mobile:** `@sentry/react-native` with its Expo config plugin, initialised in `apps/mobile/app/_layout.tsx` from `EXPO_PUBLIC_SENTRY_DSN`, an EAS environment variable of the `production` environment. The plugin (`app.json`, project `pixel-guess-mobile` at `https://de.sentry.io/`) and `getSentryExpoConfig` in `metro.config.js` make each EAS production build upload the Hermes bundle and its source maps with debug IDs, under the release and dist the app reports at runtime. `release-ios.yml` copies the `SENTRY_AUTH_TOKEN` repository secret into the EAS `production` environment as a secret variable before the build starts.
 - The store privacy answers list crash data and diagnostics (App Store privacy label, Play Data safety); keep them in step when what is sent changes.
 
