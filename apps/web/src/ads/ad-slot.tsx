@@ -1,11 +1,10 @@
 import { Adsense } from '@ctrl/react-adsense'
+import { Suspense, use } from 'react'
 import { useInView } from 'react-intersection-observer'
 import { useLocation } from 'react-router'
 
+import { AD_CLIENT, loadAdScript } from './ad-script'
 import { useFirstInteraction } from './use-first-interaction'
-
-const AD_CLIENT = 'ca-pub-5250650495212334'
-const AD_SCRIPT = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`
 
 const adSizes = {
     banner: { box: 'w-117 h-15', height: 60, width: 468 },
@@ -60,16 +59,28 @@ const AdBox = ({ size, slot }: { size: AdSize; slot: string }) => {
     return (
         <div ref={ref} className={box} data-ad-box>
             {interacted && inView && (
-                <>
-                    <script async crossOrigin="anonymous" src={AD_SCRIPT} />
-                    <Adsense
-                        client={AD_CLIENT}
-                        format=""
-                        slot={slot}
-                        style={{ display: 'inline-block', height, width }}
-                    />
-                </>
+                <Suspense fallback={null}>
+                    <Ad height={height} slot={slot} width={width} />
+                </Suspense>
             )}
         </div>
     )
 }
+
+const Ad = ({
+    height,
+    slot,
+    width,
+}: {
+    height: number
+    slot: string
+    width: number
+}) =>
+    use(loadAdScript()) && (
+        <Adsense
+            client={AD_CLIENT}
+            format=""
+            slot={slot}
+            style={{ display: 'inline-block', height, width }}
+        />
+    )
