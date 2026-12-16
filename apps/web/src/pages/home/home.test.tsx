@@ -1,9 +1,10 @@
 import { categories } from '@pixel-guess/shared'
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { setMedia } from 'mock-match-media'
-import { mockAllIsIntersecting } from 'react-intersection-observer/test-utils'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
+
+import { finishAdScript, showAdSlots } from '@/ads/ad-script-test-utils'
 
 import HomePage, { AD_EVERY_N_CATEGORIES } from './home'
 
@@ -88,7 +89,8 @@ const requestedSlots = () =>
 
 const loadAds = async () => {
     fireEvent.keyDown(window)
-    act(() => mockAllIsIntersecting(true))
+    await showAdSlots()
+    await finishAdScript()
     await vi.waitFor(() => expect(requestedSlots().length).toBeGreaterThan(0))
 }
 

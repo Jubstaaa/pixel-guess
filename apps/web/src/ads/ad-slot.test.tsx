@@ -7,6 +7,8 @@ import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 import type { AdSize, AdSlot as AdSlotComponent } from './ad-slot'
 
+import { adScript, finishAdScript, showAdSlots } from './ad-script-test-utils'
+
 const html = readFileSync(
     path.resolve(import.meta.dirname, '../root.tsx'),
     'utf8'
@@ -23,6 +25,7 @@ let AdSlot: typeof AdSlotComponent
 beforeEach(async () => {
     vi.resetModules()
     delete window.adsbygoogle
+    adScript()?.remove()
     ;({ AdSlot } = await import('./ad-slot'))
 })
 
@@ -40,8 +43,29 @@ const renderAt = (
 }
 
 const ad = () => document.querySelector('ins.adsbygoogle')
-const adScript = () =>
-    document.querySelector<HTMLScriptElement>('script[src*="adsbygoogle.js"]')
+
+const runAdSense = () => {
+    const errors: string[] = []
+
+    const fill = () => {
+        const empty = document.querySelector(
+            'ins.adsbygoogle:not([data-adsbygoogle-status])'
+        )
+
+        if (empty) {
+            empty.setAttribute('data-adsbygoogle-status', 'done')
+        } else {
+            errors.push('no empty ins')
+        }
+
+        return 0
+    }
+
+    window.adsbygoogle?.forEach(fill)
+    window.adsbygoogle = Object.assign([], { push: fill })
+
+    return errors
+}
 
 describe('AdSlot', () => {
     test('renders nothing until a slot id is configured', () => {
@@ -66,16 +90,17 @@ describe('AdSlot', () => {
             }
 
             fireEvent.keyDown(window)
-            act(() => mockAllIsIntersecting(true))
+            await showAdSlots()
+            await finishAdScript()
             await vi.waitFor(() => expect(ad()).not.toBeNull())
             expect(ad()?.getAttribute('style')).toContain(`width: ${width}px`)
             expect(ad()?.getAttribute('style')).toContain(`height: ${height}px`)
         }
     )
 
-    test('requests no ad and loads no script before the visitor interacts', () => {
+    test('requests no ad and loads no script before the visitor interacts', async () => {
         renderAt('1234567890')
-        act(() => mockAllIsIntersecting(true))
+        await showAdSlots()
         expect(ad()).toBeNull()
         expect(window.adsbygoogle).toBeUndefined()
     })
@@ -90,7 +115,8 @@ describe('AdSlot', () => {
     test('requests a fixed-size ad once visible and the visitor has interacted', async () => {
         renderAt('1234567890')
         fireEvent.keyDown(window)
-        act(() => mockAllIsIntersecting(true))
+        await showAdSlots()
+        await finishAdScript()
         await vi.waitFor(() => expect(ad()).not.toBeNull())
 
         expect(ad()?.getAttribute('data-ad-client')).toBe(
@@ -107,12 +133,13 @@ describe('AdSlot', () => {
         const { router } = renderAt('1234567890')
 
         fireEvent.scroll(window)
-        act(() => mockAllIsIntersecting(true))
+        await showAdSlots()
+        await finishAdScript()
         await vi.waitFor(() => expect(ad()).not.toBeNull())
         const first = ad()
 
         await act(() => router.navigate('/flags/hard'))
-        act(() => mockAllIsIntersecting(true))
+        await showAdSlots()
         await vi.waitFor(() => expect(ad()).not.toBe(first))
 
         expect(ad()).not.toBeNull()
@@ -120,6 +147,40 @@ describe('AdSlot', () => {
         expect(
             document.querySelectorAll('script[src*="adsbygoogle.js"]')
         ).toHaveLength(1)
+    })
+
+    test('leaves no request behind when the visitor moves on before the script loads', async () => {
+        const { router } = renderAt('1234567890')
+
+        fireEvent.pointerDown(window)
+        await showAdSlots()
+        await vi.waitFor(() => expect(adScript()).not.toBeNull())
+
+        await act(() => router.navigate('/flags/hard'))
+        await showAdSlots()
+
+        const errors = runAdSense()
+
+        await finishAdScript()
+        await vi.waitFor(() =>
+            expect(ad()?.getAttribute('data-adsbygoogle-status')).toBe('done')
+        )
+        expect(errors).toEqual([])
+    })
+
+    test('requests no ad when the script is blocked', async () => {
+        renderAt('1234567890')
+        fireEvent.keyDown(window)
+        await showAdSlots()
+        await vi.waitFor(() => expect(adScript()).not.toBeNull())
+
+        await act(async () => {
+            fireEvent.error(adScript()!)
+            await Promise.resolve()
+        })
+
+        expect(ad()).toBeNull()
+        expect(window.adsbygoogle).toBeUndefined()
     })
 })
 
