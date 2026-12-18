@@ -170,7 +170,6 @@ jobs:
             cloudflare-purge-hosts: pixelguessgame.com
         secrets:
             KAMAL_SSH_KEY: ${{ secrets.KAMAL_SSH_KEY }}
-            CLOUDFLARE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
 
     production-smoke:
         needs: deploy
