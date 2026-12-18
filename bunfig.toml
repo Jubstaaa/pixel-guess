@@ -1,4 +1,4 @@
 [install]
 minimumReleaseAge = 604800
-minimumReleaseAgeExcludes = ["@jubstaa/config"]
+minimumReleaseAgeExcludes = ["@jubstaa/config", "@jubstaa/sentry-config"]
 linker = "hoisted"
