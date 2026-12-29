@@ -29,6 +29,10 @@
         "typecheck": "turbo run type-check",
         "verify": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run knip && bun run jscpd && bun run depcruise && bun run build"
     },
+    "overrides": {
+        "domutils": "^4.1.2",
+        "parse5": "^8.1.1"
+    },
     "devDependencies": {
         "@jubstaa/config": "^5.4.0",
         "@typescript/native": "npm:typescript@^7.0.2",
