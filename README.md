@@ -51,7 +51,7 @@ Only the data scripts need keys. Copy `packages/shared/.env.example` to `package
 docker compose run --rm dev bun run verify
 ```
 
-Lighthouse and the Playwright smoke test (every page in Chromium, Firefox and WebKit at desktop and mobile sizes) need browsers and run in CI on pull requests that change the web app.
+The Playwright smoke test (every page in Chromium, Firefox and WebKit at desktop and mobile sizes) needs browsers and runs in CI on pull requests that change the web app. Lighthouse audits the live site every Monday with the shared score assertions and opens an issue when it fails (`lighthouse.yml`).
 
 To refresh the game data, run `docker compose run --rm dev bun run refresh:data`; it rewrites `packages/shared/src/data` (never edit it by hand) and writes resized WebP images to `apps/web/public/game-images`; commit both, and the next web deploy publishes them.
 
