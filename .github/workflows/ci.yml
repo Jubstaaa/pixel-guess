@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@96e3adcc233c1e3e32a3dbefd11603b5eeecb255 # v8.10.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@be327071b260208ac5b3a3db4d747dfda4cbb86c # v8.11.0
         with:
             build: false
             node-version-file: .node-version
@@ -84,7 +84,7 @@ jobs:
         permissions:
             contents: read
             packages: read
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@96e3adcc233c1e3e32a3dbefd11603b5eeecb255 # v8.10.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@be327071b260208ac5b3a3db4d747dfda4cbb86c # v8.11.0
         with:
             node-version-file: .node-version
             image: ghcr.io/jubstaaa/pixel-guess:${{ needs.image.outputs.tag }}
@@ -104,7 +104,7 @@ jobs:
             packages: write
             id-token: write
             attestations: write
-        uses: Jubstaaa/deploy-actions/.github/workflows/image.yml@96e3adcc233c1e3e32a3dbefd11603b5eeecb255 # v8.10.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/image.yml@be327071b260208ac5b3a3db4d747dfda4cbb86c # v8.11.0
         with:
             image: ghcr.io/jubstaaa/pixel-guess
             push: true
@@ -145,7 +145,7 @@ jobs:
             id-token: write
             attestations: write
             issues: write
-        uses: Jubstaaa/deploy-actions/.github/workflows/kamal-deploy.yml@96e3adcc233c1e3e32a3dbefd11603b5eeecb255 # v8.10.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/kamal-deploy.yml@be327071b260208ac5b3a3db4d747dfda4cbb86c # v8.11.0
         with:
             image: ghcr.io/jubstaaa/pixel-guess
             url: https://pixelguessgame.com
@@ -167,7 +167,7 @@ jobs:
         if: ${{ !cancelled() && needs.deploy.outputs.deployed == 'true' }}
         permissions:
             contents: read
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@96e3adcc233c1e3e32a3dbefd11603b5eeecb255 # v8.10.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@be327071b260208ac5b3a3db4d747dfda4cbb86c # v8.11.0
         with:
             base-urls: https://pixelguessgame.com
             wait-for-url: 60
@@ -182,7 +182,7 @@ jobs:
             contents: write
             pull-requests: write
         steps:
-            - uses: Jubstaaa/deploy-actions/release-please@96e3adcc233c1e3e32a3dbefd11603b5eeecb255 # v8.10.1
+            - uses: Jubstaaa/deploy-actions/release-please@be327071b260208ac5b3a3db4d747dfda4cbb86c # v8.11.0
               with:
                   client-id: ${{ vars.APP_CLIENT_ID }}
                   private-key: ${{ secrets.APP_PRIVATE_KEY }}
